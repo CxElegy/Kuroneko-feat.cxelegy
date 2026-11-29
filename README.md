@@ -20,7 +20,7 @@
 
 > ### 致敬原版
 >
-> **Kuroneko 是一个个人、非商业项目**，是对原版桌面打字猫 **[LittleOne（小只）](https://xiaozhilittleone.com/)** 的致敬与学习之作。
+> **Kuroneko 是纯粹出于爱好开发、供个人自用的非商业项目**，是对原版桌面打字猫 **[LittleOne（小只）](https://xiaozhilittleone.com/)** 的致敬与学习之作。不售卖、不用于任何商业用途。
 >
 > 原版 LittleOne 是一款完成度很高、持续维护的付费软件（¥20，支持 Mac 与 Windows），功能更完整、体验更成熟。
 >
@@ -69,4 +69,4 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 [three.js](https://threejs.org) · [Electron](https://www.electronjs.org) · [uiohook-napi](https://github.com/SnosMe/uiohook-napi)
 
-<p align="center"><sub>个人非商业项目 · 致敬并请支持原版 <a href="https://xiaozhilittleone.com/">LittleOne（小只）</a> · © 2026 cxelegy</sub></p>
+<p align="center"><sub>纯爱好开发 · 个人自用 · 非商业 · 致敬并请支持原版 <a href="https://xiaozhilittleone.com/">LittleOne（小只）</a> · © 2026 cxelegy</sub></p>
