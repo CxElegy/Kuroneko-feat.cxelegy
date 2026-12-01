@@ -377,7 +377,7 @@ html[lang="ko"] body{ word-break:keep-all; }
   var m=/^(zh|ja|ko)/.exec((navigator.language||'en').toLowerCase());   // 中 / 日 / 韩跟系统语言，其余一律英语
   var lang=m?m[1]:'en';
   // 链接里带 ?lang=zh|ja|ko|en 时以它为准（从哪种语言的介绍页点过来，就用哪种语言）
-  var q=/[?&]lang=(zh|ja|ko|en)/.exec(location.search); if(q) lang=q[1];
+  var q=/[?&]lang=(zh|ja|ko|en)(&|$)/.exec(location.search); if(q) lang=q[1];
   applyLang(lang);
   each('.lang button',function(b){ b.addEventListener('click',function(){ applyLang(b.getAttribute('data-lang')); }); });
 })();
