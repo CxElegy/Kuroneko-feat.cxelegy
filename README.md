@@ -40,6 +40,7 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 | **三种特效** | 原版 · 超级赛亚人（手速越快气焰越盛）· 萤火虫 |
 | **可定制** | 11 种毛色、大小、描边、鼠标穿透、置顶、开机启动 |
 | **自由摆放** | 拖动至任意位置，可设为点击穿透 |
+| **四种语言** | 简体中文 · 日本語 · English · 한국어，跟随系统语言（其他语言显示英文） |
 
 ## 隐私
 
@@ -51,12 +52,19 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 ## 下载与安装
 
-前往 [**Releases**](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/latest) 下载 `Kuroneko-Setup-x.x.x.exe`，双击安装。
+当前版本 **v0.2.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
-- **Windows 10 / 11**（64 位）
-- **macOS** —— 即将支持
+| 系统 | 下载 |
+|---|---|
+| **Windows 10 / 11**（64 位） | [Kuroneko-0.2.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Kuroneko-0.2.0.exe) |
+| **macOS · Apple 芯片** | [Kuroneko-0.2.0-arm64.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Kuroneko-0.2.0-arm64.dmg) |
+| **macOS · Intel 芯片** | [Kuroneko-0.2.0-x64.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Kuroneko-0.2.0-x64.dmg) |
 
-> 当前版本尚未进行代码签名，Windows SmartScreen 可能提示「未知发布者」。点击**「更多信息」→「仍要运行」**即可继续。
+Windows 版双击后按安装器提示安装；macOS 版打开 dmg 后拖入「应用程序」。
+
+> 当前版本尚未进行代码签名。Windows SmartScreen 可能提示「未知发布者」，点击**「更多信息」→「仍要运行」**即可继续；macOS 首次打开请在应用上点右键 →**「打开」**。
+>
+> v0.1.0 的 Windows 安装器存在无法正常安装的问题，请使用 v0.2.0。
 
 ## 使用
 
