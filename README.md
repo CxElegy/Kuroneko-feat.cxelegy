@@ -56,9 +56,9 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 | 系统 | 下载 |
 |---|---|
-| **Windows 10 / 11**（64 位） | [Kuroneko-0.2.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Kuroneko-0.2.0.exe) |
-| **macOS · Apple 芯片** | [Kuroneko-0.2.0-arm64.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Kuroneko-0.2.0-arm64.dmg) |
-| **macOS · Intel 芯片** | [Kuroneko-0.2.0-x64.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Kuroneko-0.2.0-x64.dmg) |
+| **Windows 10 / 11**（64 位） | [Windows-Kuroneko-0.2.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Windows-Kuroneko-0.2.0.exe) |
+| **macOS · Apple 芯片** | [macOS-AppleSilicon-Kuroneko-0.2.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/macOS-AppleSilicon-Kuroneko-0.2.0.dmg) |
+| **macOS · Intel 芯片** | [macOS-Intel-Kuroneko-0.2.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/macOS-Intel-Kuroneko-0.2.0.dmg) |
 
 Windows 版双击后按安装器提示安装；macOS 版打开 dmg 后拖入「应用程序」。
 
