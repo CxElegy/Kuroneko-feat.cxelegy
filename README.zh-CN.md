@@ -9,7 +9,7 @@
 <p align="center">透明悬浮在桌面上的 3D 小黑猫。你打字，它跟着敲；你动鼠标，它抬眼看。</p>
 
 <p align="center">
-  <a href="https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/latest"><b>下载最新版</b></a>
+  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh"><b>下载</b></a>
   ·
   <a href="#致敬原版">致敬原版</a>
   ·
@@ -54,7 +54,7 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 ## 下载与安装
 
-当前版本 **v0.2.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[打开下载页](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.2.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
 | 系统 | 下载 |
 |---|---|

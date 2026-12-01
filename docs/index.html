@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kuroneko feat. cxelegy — a 3D black cat desktop pet that types along with you. Offline, no keystroke logging. Download for Windows and macOS.">
+<link rel="icon" href="hero.png">
+<title data-i18n="title">Kuroneko 下载</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 布局：奶油底 + 绿光晕的英雄区，下接下载卡、功能、隐私、致敬原版、页脚。品牌单一浅色（跟安装器一致），刻意不做深色版。 */
+:root{
+  --cream1:#F7F2E8; --cream2:#EFE8D9; --cream3:#E7E9E4;
+  --ink:#17181d; --ink2:#2b2d33; --mut:#6b6d74; --faint:#8a8d94;
+  --line:rgba(23,24,29,.12); --line2:rgba(23,24,29,.08);
+  --green:#aacb3f; --green-d:#8ba63a;
+  --card:rgba(255,255,255,.74); --cardbd:rgba(255,255,255,.8);
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:var(--body); color:var(--ink);
+  background:var(--cream1);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+.wrap{ width:100%; max-width:1020px; margin-inline:auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px)); }
+a{color:inherit}
+
+/* ---------- 英雄区 ---------- */
+.hero{ position:relative; overflow:hidden;
+  background:linear-gradient(135deg,var(--cream1) 0%,var(--cream2) 52%,var(--cream3) 100%);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 30px);
+  padding-bottom:40px; }
+.glow{ position:absolute; width:620px; height:620px; right:-140px; top:-200px; border-radius:50%;
+  background:radial-gradient(circle,rgba(170,203,63,.26),rgba(170,203,63,0) 62%); pointer-events:none; }
+.glow2{ position:absolute; width:420px; height:420px; left:-170px; bottom:-230px; border-radius:50%;
+  background:radial-gradient(circle,rgba(170,203,63,.14),rgba(170,203,63,0) 64%); pointer-events:none; }
+.nav{ position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; font-weight:700; }
+.nav .mark,.nav .feat,.nav .gh,.nav .lang button{ white-space:nowrap; }
+.nav .mark{ font-family:var(--display); letter-spacing:-.01em; }
+.nav .feat{ font-weight:600; color:var(--mut); font-size:13px; }
+.nav .sp{flex:1}
+.nav .gh{ font-size:13px; font-weight:600; color:var(--ink2); text-decoration:none; border:1.5px solid var(--line);
+  padding:7px 14px; border-radius:9px; background:rgba(255,255,255,.55); }
+.nav .lang{ display:inline-flex; align-items:center; gap:1px; font-size:12.5px; font-weight:500; color:var(--faint); }
+.nav .lang button{ font:inherit; color:var(--mut); background:none; border:0; padding:4px 5px; cursor:pointer; border-radius:6px; }
+.nav .lang button:hover{ color:var(--ink); }
+.nav .lang button[aria-pressed="true"]{ color:var(--ink); font-weight:700; }
+.hero-grid{ position:relative; z-index:2; display:grid; grid-template-columns:1.1fr .9fr; gap:16px; align-items:center;
+  margin-top:26px; }
+.copy{ min-width:0; }
+.word{ font-family:var(--display); font-weight:700; font-size:clamp(52px,10vw,92px); line-height:.96; letter-spacing:-.02em;
+  text-wrap:balance; }
+.feat2{ margin-top:10px; font-size:clamp(15px,2.4vw,18px); font-weight:600; color:var(--mut); }
+.tag{ margin-top:20px; font-size:clamp(17px,2.6vw,21px); color:var(--ink2); }
+.pills{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
+.pill{ font-size:13px; font-weight:600; color:var(--ink2); background:rgba(255,255,255,.66);
+  border:1.5px solid var(--line2); border-radius:999px; padding:7px 14px; }
+.catwrap{ display:flex; justify-content:center; }
+.catwrap img{ width:min(360px,86%); height:auto; filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); }
+
+/* ---------- 下载 ---------- */
+.dl{ position:relative; z-index:2; margin-top:30px; }
+.dl-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.dl-head h2{ font-family:var(--display); font-weight:700; font-size:22px; margin:0; letter-spacing:-.01em; }
+.dl-head .ver{ font-size:13px; font-weight:600; color:var(--faint);
+  border:1.5px solid var(--line2); border-radius:999px; padding:3px 11px; }
+.cards{ margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.card{ background:var(--card); border:1px solid var(--cardbd); border-radius:16px; padding:18px 18px 16px;
+  box-shadow:0 10px 26px rgba(16,18,24,.07); display:flex; flex-direction:column; gap:3px; }
+.card .os{ font-weight:700; font-size:16px; }
+.card .meta{ font-size:12.5px; color:var(--mut); }
+.card .sp{flex:1; min-height:12px}
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+  height:46px; border-radius:12px; font-weight:700; font-size:15px; letter-spacing:.01em; }
+.btn-primary{ background:var(--ink); color:#fff; box-shadow:0 8px 18px rgba(23,24,29,.24); }
+.btn-primary:hover{ background:#000; }
+.btn-ghost{ background:rgba(255,255,255,.6); color:var(--ink); border:1.6px solid var(--ink); }
+.btn-ghost:hover{ background:rgba(255,255,255,.95); }
+.btn svg{ width:17px; height:17px; }
+
+/* ---------- 通用段 ---------- */
+section{ padding-block:40px; }
+.eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green-d); }
+.h2{ font-family:var(--display); font-weight:700; font-size:clamp(24px,4vw,30px); letter-spacing:-.01em; margin:8px 0 0;
+  text-wrap:balance; }
+.lead{ margin-top:10px; color:var(--ink2); max-width:62ch; }
+
+.feat-grid{ margin-top:22px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.f{ background:#fff; border:1px solid var(--line2); border-radius:14px; padding:18px; }
+.f .ic{ width:34px; height:34px; border-radius:9px; background:rgba(170,203,63,.18); display:grid; place-items:center; color:var(--green-d); }
+.f .ic svg{ width:19px; height:19px; }
+.f h3{ margin:12px 0 5px; font-size:16px; font-weight:700; }
+.f p{ margin:0; font-size:14px; color:var(--mut); }
+
+/* 隐私条 */
+.privacy{ background:var(--ink); color:#fff; border-radius:20px; padding:30px clamp(20px,4vw,36px);
+  display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; }
+.privacy .shield{ width:56px; height:56px; border-radius:14px; background:rgba(170,203,63,.2); display:grid; place-items:center; color:var(--green); flex:none; }
+.privacy .shield svg{ width:30px; height:30px; }
+.privacy h3{ margin:0 0 6px; font-family:var(--display); font-size:20px; font-weight:700; }
+.privacy p{ margin:0; color:rgba(255,255,255,.76); font-size:14.5px; }
+.privacy b{ color:#fff; }
+
+/* 致敬原版 */
+.tribute{ background:#fff; border:1px solid var(--line2); border-left:4px solid var(--green); border-radius:14px;
+  padding:22px 24px; }
+.tribute h3{ margin:0 0 6px; font-size:17px; font-weight:700; }
+.tribute p{ margin:0; font-size:14.5px; color:var(--mut); }
+.tribute a{ color:var(--green-d); font-weight:600; }
+
+/* 首次打开提示 */
+.note{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.note .n{ background:rgba(255,255,255,.6); border:1px dashed var(--line); border-radius:12px; padding:16px 18px; }
+.note .n b{ font-size:14px; } .note .n p{ margin:6px 0 0; font-size:13.5px; color:var(--mut); }
+
+/* 页脚 */
+footer{ border-top:1px solid var(--line2); padding-block:28px; color:var(--faint); font-size:13px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+footer .sp{flex:1}
+footer a{ color:var(--mut); text-decoration:none; font-weight:600; }
+footer a:hover{ color:var(--ink); }
+
+@media (max-width:760px){
+  .hero-grid{ grid-template-columns:1fr; gap:6px; }
+  .catwrap{ order:-1; }
+  .catwrap img{ width:min(280px,66%); }
+  .cards{ grid-template-columns:1fr; }
+  .feat-grid{ grid-template-columns:1fr; }
+  .privacy{ grid-template-columns:1fr; gap:14px; text-align:left; }
+  .note{ grid-template-columns:1fr; }
+}
+@media (max-width:560px){
+  .nav .feat{ display:none; }
+  .nav .gh{ padding:6px 10px; }
+  .nav .lang{ font-size:12px; }
+  .nav .lang button{ padding:4px 4px; }
+}
+/* 日文 / 韩文：用各自的系统字体，折行只断在词组之间 */
+html[lang="ja"]{ --body:"Inter","Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif; --display:"Space Grotesk","Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif; }
+html[lang="ko"]{ --body:"Inter","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; --display:"Space Grotesk","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; }
+html[lang="ja"] body{ word-break:auto-phrase; }
+html[lang="ko"] body{ word-break:keep-all; }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+
+<div class="hero">
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <span class="mark">Kuroneko</span><span class="feat">feat. cxelegy</span>
+      <span class="sp"></span>
+      <a class="gh" href="https://github.com/CxElegy/Kuroneko-feat.cxelegy" target="_blank" rel="noopener">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button></span>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="copy">
+        <div class="word">Kuroneko</div>
+        <div class="feat2" data-i18n="heroFeat">feat. cxelegy · 黑猫</div>
+        <div class="tag" data-i18n-html="heroTag">会跟着你打字的桌面小黑猫。<br>透明悬浮在屏幕上，陪着你敲键盘。</div>
+        <div class="pills">
+          <span class="pill" data-i18n="pill1">透明悬浮</span>
+          <span class="pill" data-i18n="pill2">跟打字 / 鼠标动</span>
+          <span class="pill" data-i18n="pill3">不联网</span>
+          <span class="pill" data-i18n="pill4">不记录按键内容</span>
+        </div>
+      </div>
+      <div class="catwrap"><img src="hero.png" alt="趴在键盘上的小黑猫 Kuroneko" data-i18n-alt="heroAlt"></div>
+    </div>
+
+    <div class="dl wrap" style="padding-left:0;padding-right:0">
+      <div class="dl-head"><h2 data-i18n="dlTitle">下载</h2><span class="ver">v0.2.0</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="os">Windows</div>
+          <div class="meta">Windows 10 / 11 · 72 MB · .exe</div>
+          <div class="sp"></div>
+          <a class="btn btn-primary" href="https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Windows-Kuroneko-0.2.0.exe" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM3 12.5h7.5v7.1L3 18.5zM11.5 4.3 21 3v8.5h-9.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+            <span data-i18n="dlWin">下载安装器</span>
+          </a>
+        </div>
+        <div class="card">
+          <div class="os" data-i18n="osArm">macOS · Apple 芯片</div>
+          <div class="meta">M1 / M2 / M3… · 94 MB · .dmg</div>
+          <div class="sp"></div>
+          <a class="btn btn-ghost" href="https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/macOS-AppleSilicon-Kuroneko-0.2.0.dmg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
+            <span data-i18n="dlMac">下载</span>
+          </a>
+        </div>
+        <div class="card">
+          <div class="os" data-i18n="osIntel">macOS · Intel 芯片</div>
+          <div class="meta">Intel Mac · 101 MB · .dmg</div>
+          <div class="sp"></div>
+          <a class="btn btn-ghost" href="https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/macOS-Intel-Kuroneko-0.2.0.dmg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
+            <span data-i18n="dlMac">下载</span>
+          </a>
+        </div>
+      </div>
+      <div class="note">
+        <div class="n"><b data-i18n="noteWinT">Windows 首次打开被拦?</b><p data-i18n="noteWinP">未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。</p></div>
+        <div class="n"><b data-i18n="noteMacT">macOS 首次打开被拦?</b><p data-i18n="noteMacP">未公证。在应用上点右键 →「打开」→ 再确认一次「打开」。</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="eyebrow" data-i18n="whatEyebrow">它是什么</div>
+    <h2 class="h2" data-i18n="whatTitle">像 Bongo Cat 那样陪着你，只是更软、更会动</h2>
+    <p class="lead" data-i18n="whatLead">一只透明悬浮在桌面上的 3D 小黑猫。你敲键盘、动鼠标，它就跟着反应。不占地方，不打扰，安安静静待在角落。</p>
+    <div class="feat-grid">
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M8 14h8"/></svg></div>
+        <h3 data-i18n="f1T">跟着你打字</h3><p data-i18n="f1P">全局监听键盘和鼠标，敲得越快反应越活，停下来它也歇着。</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z" opacity=".3"/><path d="M8 8l8 8M16 8l-8 8"/></svg></div>
+        <h3 data-i18n="f2T">透明悬浮 · 置顶</h3><p data-i18n="f2P">没有窗口边框，背景全透明，始终浮在最上层。可拖动，也能点击穿透。</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <h3 data-i18n="f3T">托盘设置</h3><p data-i18n="f3P">右下角托盘里换毛色、开关特效、调大小、去白边、改穿透——都在一个小面板。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="privacy">
+      <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div>
+        <h3 data-i18n="privT">它不偷看你打了什么</h3>
+        <p data-i18n-html="privP">全局监听只用来驱动动画。按键只在内存里转成「哪个键位」发给小猫，<b>不落盘、不写日志、不上传</b>。应用<b>完全不联网</b>——连更新检查都没有。打字内容它一个字都留不下。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="tribute">
+      <h3 data-i18n="tribT">致敬原版</h3>
+      <p data-i18n-html="tribP">Kuroneko 是<b>纯爱好开发、个人自用的非商业项目</b>，灵感来自桌面宠物原版 <a href="https://xiaozhilittleone.com/" target="_blank" rel="noopener">LittleOne（小只）</a>。如果你喜欢这类小东西，请支持原版。</p>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <span>Kuroneko <b style="color:var(--ink2)">feat. cxelegy</b> · v0.2.0</span>
+  <span class="sp"></span>
+  <a href="https://github.com/CxElegy/Kuroneko-feat.cxelegy" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases" target="_blank" rel="noopener" data-i18n="allReleases">全部版本</a>
+</footer>
+
+<script>
+(function(){
+  var LINK='<a href="https://xiaozhilittleone.com/" target="_blank" rel="noopener">';
+  var I18N={
+    zh:{
+      title:'Kuroneko 下载',
+      heroFeat:'feat. cxelegy · 黑猫',
+      heroTag:'会跟着你打字的桌面小黑猫。<br>透明悬浮在屏幕上，陪着你敲键盘。',
+      pill1:'透明悬浮', pill2:'跟打字 / 鼠标动', pill3:'不联网', pill4:'不记录按键内容',
+      heroAlt:'趴在键盘上的小黑猫 Kuroneko',
+      dlTitle:'下载', dlWin:'下载安装器', dlMac:'下载',
+      osArm:'macOS · Apple 芯片', osIntel:'macOS · Intel 芯片',
+      noteWinT:'Windows 首次打开被拦?',
+      noteWinP:'未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。',
+      noteMacT:'macOS 首次打开被拦?',
+      noteMacP:'未公证。在应用上点右键 →「打开」→ 再确认一次「打开」。',
+      whatEyebrow:'它是什么',
+      whatTitle:'像 Bongo Cat 那样陪着你，只是更软、更会动',
+      whatLead:'一只透明悬浮在桌面上的 3D 小黑猫。你敲键盘、动鼠标，它就跟着反应。不占地方，不打扰，安安静静待在角落。',
+      f1T:'跟着你打字', f1P:'全局监听键盘和鼠标，敲得越快反应越活，停下来它也歇着。',
+      f2T:'透明悬浮 · 置顶', f2P:'没有窗口边框，背景全透明，始终浮在最上层。可拖动，也能点击穿透。',
+      f3T:'托盘设置', f3P:'右下角托盘里换毛色、开关特效、调大小、去白边、改穿透——都在一个小面板。',
+      privT:'它不偷看你打了什么',
+      privP:'全局监听只用来驱动动画。按键只在内存里转成「哪个键位」发给小猫，<b>不落盘、不写日志、不上传</b>。应用<b>完全不联网</b>——连更新检查都没有。打字内容它一个字都留不下。',
+      tribT:'致敬原版',
+      tribP:'Kuroneko 是<b>纯爱好开发、个人自用的非商业项目</b>，灵感来自桌面宠物原版 '+LINK+'LittleOne（小只）</a>。如果你喜欢这类小东西，请支持原版。',
+      allReleases:'全部版本'
+    },
+    ja:{
+      title:'Kuroneko ダウンロード',
+      heroFeat:'feat. cxelegy · 黒猫',
+      heroTag:'タイピングに合わせて動く、デスクトップの黒猫。<br>画面の上にふわりと浮かんで、キーボードに向かうあなたに寄り添います。',
+      pill1:'透明フローティング', pill2:'タイピング / マウスに反応', pill3:'通信なし', pill4:'キー入力は記録しません',
+      heroAlt:'キーボードの上でくつろぐ黒猫 Kuroneko',
+      dlTitle:'ダウンロード', dlWin:'インストーラーを入手', dlMac:'ダウンロード',
+      osArm:'macOS · Apple シリコン', osIntel:'macOS · Intel',
+      noteWinT:'Windows で初回起動がブロックされたら',
+      noteWinP:'未署名のため SmartScreen の警告が出ます。「詳細情報 → 実行」をクリックしてください。',
+      noteMacT:'macOS で初回起動がブロックされたら',
+      noteMacP:'公証を受けていません。アプリを右クリック →「開く」→ もう一度「開く」で起動できます。',
+      whatEyebrow:'Kuroneko とは',
+      whatTitle:'Bongo Cat のようにそばにいて、もっとやわらかく、よく動く',
+      whatLead:'デスクトップに透明で浮かぶ 3D の黒猫です。キーを打ったりマウスを動かしたりすると、それに合わせて反応します。場所を取らず、邪魔もせず、画面の隅で静かに過ごします。',
+      f1T:'タイピングに合わせて動く', f1P:'キーボードとマウスをシステム全体で検知。速く打つほど元気になり、手を止めると猫もひと休みします。',
+      f2T:'透明フローティング · 最前面', f2P:'ウィンドウ枠なし、背景は完全に透明で、いつも最前面に表示。ドラッグで移動でき、クリック透過にもできます。',
+      f3T:'トレイから設定', f3P:'タスクトレイから、毛色の変更、エフェクトの切り替え、サイズ調整、縁取りのオン / オフ、クリック透過まで。小さなパネルひとつにまとまっています。',
+      privT:'あなたの入力をのぞき見しません',
+      privP:'システム全体の入力検知は、アニメーションを動かすためだけに使います。キー入力はメモリ上で「どの位置のキーか」に変換して猫に渡すだけで、<b>保存もログ記録もアップロードもしません</b>。アプリは<b>一切通信しません</b>。アップデートの確認すら行いません。入力した文字は一文字も残りません。',
+      tribT:'オリジナルへの敬意',
+      tribP:'Kuroneko は<b>趣味で作った、個人利用の非営利プロジェクト</b>で、デスクトップペットのオリジナル '+LINK+'LittleOne</a> に着想を得ています。こういう小さなアプリがお好きなら、ぜひオリジナルを応援してください。',
+      allReleases:'すべてのバージョン'
+    },
+    ko:{
+      title:'Kuroneko 다운로드',
+      heroFeat:'feat. cxelegy · 검은 고양이',
+      heroTag:'타이핑에 맞춰 움직이는 데스크톱 검은 고양이.<br>화면 위에 투명하게 떠서, 키보드 앞의 당신 곁을 지켜요.',
+      pill1:'투명 플로팅', pill2:'타이핑 / 마우스에 반응', pill3:'인터넷 연결 없음', pill4:'키 입력 내용 기록 없음',
+      heroAlt:'키보드 위에 엎드린 검은 고양이 Kuroneko',
+      dlTitle:'다운로드', dlWin:'설치 프로그램 받기', dlMac:'다운로드',
+      osArm:'macOS · Apple 실리콘', osIntel:'macOS · Intel',
+      noteWinT:'Windows에서 처음 실행이 차단되나요?',
+      noteWinP:'서명되지 않은 앱이라 SmartScreen 경고가 떠요. "추가 정보 → 실행"을 누르면 됩니다.',
+      noteMacT:'macOS에서 처음 실행이 차단되나요?',
+      noteMacP:'공증되지 않은 앱이에요. 앱을 우클릭 → "열기" → 한 번 더 "열기"를 누르면 됩니다.',
+      whatEyebrow:'어떤 앱인가요',
+      whatTitle:'Bongo Cat처럼 곁에 있지만, 더 말랑하고 더 잘 움직여요',
+      whatLead:'데스크톱 위에 투명하게 떠 있는 3D 검은 고양이예요. 키보드를 치거나 마우스를 움직이면 그에 맞춰 반응합니다. 자리를 차지하지 않고, 방해하지도 않고, 구석에서 조용히 지내요.',
+      f1T:'타이핑을 따라 해요', f1P:'키보드와 마우스를 시스템 전체에서 감지해요. 빨리 칠수록 더 활발해지고, 멈추면 고양이도 쉬어요.',
+      f2T:'투명 플로팅 · 항상 위', f2P:'창 테두리 없이 배경이 완전히 투명하고, 늘 맨 위에 떠 있어요. 드래그로 옮길 수 있고 클릭 통과도 됩니다.',
+      f3T:'트레이에서 설정', f3P:'시스템 트레이에서 털색 바꾸기, 이펙트 켜고 끄기, 크기 조절, 외곽선 끄기, 클릭 통과까지. 작은 패널 하나에 다 있어요.',
+      privT:'무엇을 입력하는지 엿보지 않아요',
+      privP:'전역 입력 감지는 애니메이션을 움직이는 데만 써요. 키 입력은 메모리 안에서 "어느 위치의 키인지"로만 바뀌어 고양이에게 전달되고, <b>저장하지도, 로그로 남기지도, 업로드하지도 않아요</b>. 앱은 <b>인터넷에 전혀 연결하지 않으며</b> 업데이트 확인조차 하지 않습니다. 입력한 글자는 한 글자도 남지 않아요.',
+      tribT:'원작에 대한 존중',
+      tribP:'Kuroneko는 <b>취미로 만든 개인용 비상업 프로젝트</b>로, 데스크톱 펫 원작 '+LINK+'LittleOne</a>에서 영감을 받았어요. 이런 작은 앱을 좋아하신다면 원작을 응원해 주세요.',
+      allReleases:'모든 버전'
+    },
+    en:{
+      title:'Download Kuroneko',
+      heroFeat:'feat. cxelegy · the black cat',
+      heroTag:'A little black desktop cat that types along with you.<br>It floats transparently on your screen and keeps you company at the keyboard.',
+      pill1:'Transparent overlay', pill2:'Follows typing / mouse', pill3:'Never goes online', pill4:'Never records what you type',
+      heroAlt:'Kuroneko, a little black cat sprawled on a keyboard',
+      dlTitle:'Download', dlWin:'Download installer', dlMac:'Download',
+      osArm:'macOS · Apple Silicon', osIntel:'macOS · Intel',
+      noteWinT:'Blocked on first launch on Windows?',
+      noteWinP:'The app is unsigned, so SmartScreen will warn you. Click "More info → Run anyway".',
+      noteMacT:'Blocked on first launch on macOS?',
+      noteMacP:'The app is unsigned and not notarized. Right-click it → "Open", then confirm "Open" once more.',
+      whatEyebrow:'What it is',
+      whatTitle:'Keeps you company like Bongo Cat, only softer and livelier',
+      whatLead:'A 3D black cat that floats transparently on your desktop. Type or move the mouse and it reacts. It takes up no room, never interrupts, and sits quietly in the corner.',
+      f1T:'Types along with you', f1P:'It listens to keyboard and mouse system-wide. The faster you type, the livelier it gets; when you stop, it rests too.',
+      f2T:'Transparent · always on top', f2P:'No window frame and a fully transparent background, always on the top layer. Drag it anywhere, or let clicks pass through.',
+      f3T:'Tray settings', f3P:'From the system tray: change fur color, toggle effects, resize, remove the white fringe, switch click-through. All in one small panel.',
+      privT:'It never peeks at what you type',
+      privP:'Global input listening only drives the animation. Each keystroke is turned, in memory only, into "which key position" for the cat: <b>nothing is saved to disk, logged, or uploaded</b>. The app <b>never goes online</b>, not even to check for updates. It does not record a single character you type.',
+      tribT:'A tribute to the original',
+      tribP:'Kuroneko is a <b>non-commercial hobby project made for personal use</b>, inspired by the original desktop pet '+LINK+'LittleOne</a>. If you enjoy this kind of thing, please support the original.',
+      allReleases:'All releases'
+    }
+  };
+  function each(sel,fn){ Array.prototype.forEach.call(document.querySelectorAll(sel),fn); }
+  function applyLang(lang){
+    var t=I18N[lang]||I18N.en;
+    if(!I18N[lang]) lang='en';
+    document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+    document.title=t.title;
+    each('[data-i18n]',function(el){ var v=t[el.getAttribute('data-i18n')]; if(v!=null) el.textContent=v; });
+    each('[data-i18n-html]',function(el){ var v=t[el.getAttribute('data-i18n-html')]; if(v!=null) el.innerHTML=v; });
+    each('[data-i18n-alt]',function(el){ var v=t[el.getAttribute('data-i18n-alt')]; if(v!=null) el.alt=v; });
+    each('.lang button',function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lang)); });
+  }
+  var m=/^(zh|ja|ko)/.exec((navigator.language||'en').toLowerCase());   // 中 / 日 / 韩跟系统语言，其余一律英语
+  var lang=m?m[1]:'en';
+  // 链接里带 ?lang=zh|ja|ko|en 时以它为准（从哪种语言的介绍页点过来，就用哪种语言）
+  var q=/[?&]lang=(zh|ja|ko|en)/.exec(location.search); if(q) lang=q[1];
+  applyLang(lang);
+  each('.lang button',function(b){ b.addEventListener('click',function(){ applyLang(b.getAttribute('data-lang')); }); });
+})();
+</script>
+
+</html>

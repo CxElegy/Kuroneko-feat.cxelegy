@@ -9,7 +9,7 @@
 <p align="center">A 3D black cat that floats transparently on your desktop. You type, it types along; you move the mouse, it looks up.</p>
 
 <p align="center">
-  <a href="https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/latest"><b>Download the latest release</b></a>
+  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en"><b>Download</b></a>
   ·
   <a href="#a-tribute-to-the-original">Tribute</a>
   ·
@@ -54,7 +54,7 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 ## Download & install
 
-Current version **v0.2.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.2.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
 | System | Download |
 |---|---|
