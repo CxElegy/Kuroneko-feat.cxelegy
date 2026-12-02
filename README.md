@@ -66,7 +66,7 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 
-> The app is not code-signed yet. Windows SmartScreen may warn about an "unknown publisher": click **More info → Run anyway**. On macOS, right-click the app and choose **Open** the first time.
+> The app is not code-signed yet. Windows SmartScreen may warn about an "unknown publisher": click **More info → Run anyway**. On macOS, the first launch is blocked: click **Done**, then go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and enter your Mac password.
 >
 > The Windows installer in v0.1.0 does not work. Please use the current version.
 
