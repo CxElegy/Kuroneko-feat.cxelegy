@@ -40,8 +40,10 @@ Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](
 | **Follows the mouse** | Its eyes track your pointer |
 | **Head pats** | Hover over its head and it squints |
 | **Three effects** | Original · Super Saiyan (the faster you type, the bigger the aura) · Fireflies |
-| **Customizable** | 11 coats, size, outline, click-through, always on top, launch at login |
+| **Customizable** | 11 coats, any size, outline, click-through, always on top, launch at login |
 | **Put it anywhere** | Drag it wherever you like, or let clicks pass through |
+| **Cat Corner** | Open one card pack a day to meet someone else's cat, collect them in the album, like the ones you drew, and add up to three of your own cats (from the desktop or by scanning a QR code with your phone). Cards level up as they collect likes |
+| **One-click update** | When a new version is out, one click downloads it, installs it and restarts the cat (Windows; on macOS it opens the download page) |
 | **Four languages** | English · 简体中文 · 日本語 · 한국어, following your system language (English for everything else) |
 
 ## Privacy
@@ -49,24 +51,24 @@ Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](
 Keyboard and mouse input is used **only to drive the animation**.
 
 - **Nothing you type is recorded or saved.** The app only knows that "a key at this position was pressed", which decides where the paw lands.
-- **It never goes online.** Every network request inside the app is blocked; it talks to no server.
+- **It goes online for two things only, and both can be turned off in Settings.** Updates: once a day it asks GitHub for the latest version number, and downloads the new installer only when you click Update. Cat Corner: it talks to the author's server when you open the daily pack, like a card, or add your own cat; the only thing uploaded is the cat photo and details you choose to submit. Every other network request is blocked.
 - Only a few preferences and the window position are stored locally.
 
 ## Download & install
 
-**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.2.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
 | System | Download |
 |---|---|
-| **Windows 10 / 11** (64-bit) | [Windows-Kuroneko-0.2.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/Windows-Kuroneko-0.2.0.exe) |
-| **macOS · Apple Silicon** | [macOS-AppleSilicon-Kuroneko-0.2.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/macOS-AppleSilicon-Kuroneko-0.2.0.dmg) |
-| **macOS · Intel** | [macOS-Intel-Kuroneko-0.2.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.2.0/macOS-Intel-Kuroneko-0.2.0.dmg) |
+| **Windows 10 / 11** (64-bit) | [Windows-Kuroneko-0.3.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.0/Windows-Kuroneko-0.3.0.exe) |
+| **macOS · Apple Silicon** | [macOS-AppleSilicon-Kuroneko-0.3.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.0/macOS-AppleSilicon-Kuroneko-0.3.0.dmg) |
+| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.0/macOS-Intel-Kuroneko-0.3.0.dmg) |
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 
 > The app is not code-signed yet. Windows SmartScreen may warn about an "unknown publisher": click **More info → Run anyway**. On macOS, right-click the app and choose **Open** the first time.
 >
-> The Windows installer in v0.1.0 does not work. Please use v0.2.0.
+> The Windows installer in v0.1.0 does not work. Please use the current version.
 
 ## Usage
 
