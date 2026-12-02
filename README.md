@@ -4,7 +4,7 @@
 
 <h1 align="center">Kuroneko <sub>feat. cxelegy</sub></h1>
 
-<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
 <p align="center">A 3D black cat that floats transparently on your desktop. You type, it types along; you move the mouse, it looks up.</p>
 
@@ -73,8 +73,8 @@ On Windows, run the file and follow the installer. On macOS, open the dmg and dr
 ## Usage
 
 - After installing, the cat appears in a corner of your screen, with its icon in the system tray.
-- **Tray icon**: left-click opens settings, right-click opens the menu.
-- **Settings**: effect, coat, size, outline, click-through, always on top, key labels, launch at login.
+- **Tray icon**: left-click opens settings, right-click opens the menu. A small green dot on the icon means today's card pack is still sealed.
+- **Settings**: the Cat Corner sits at the top; then effect, coat, size, outline, click-through, always on top, key labels, launch at login.
 - Press and hold its **head** to pat it; press and hold **anywhere else** to drag it.
 
 ## Built with
