@@ -125,6 +125,10 @@ section{ padding-block:40px; }
 /* 首次打开提示 */
 .note{ margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
 .sums{ margin-top:14px; font-size:13px; color:var(--mut); }
+.sums ol{ margin:8px 0; padding-left:1.4em; } .sums li{ margin:3px 0; }
+.sac-shots{ display:none; gap:10px; margin-top:10px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+html[lang="zh-CN"] .sac-shots{ display:grid; }
+.sac-shots img{ width:100%; height:auto; border-radius:10px; border:1px solid var(--line2); }
 .sums summary{ cursor:pointer; font-weight:600; color:var(--ink, inherit); }
 .sums p{ margin:8px 0; }
 .sums dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; }
@@ -265,6 +269,7 @@ html[lang="ko"] body{ word-break:keep-all; }
         <div class="n"><b data-i18n="noteMacT">macOS 首次打开被拦?</b><p data-i18n="noteMacP">未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。</p></div>
         <div class="n"><b data-i18n="noteAdmT">小猫对某些窗口里的打字没反应?</b><p data-i18n="noteAdmP">在「以管理员身份运行」的程序里（比如任务管理器、部分游戏）打字时，Windows 不让普通程序看到按键，这是系统的安全限制。切回别的窗口就恢复。</p></div>
       </div>
+      <details class="sums"><summary data-i18n="sacT">提示「智能应用控制已阻止可能不安全的应用」，没有「仍要运行」?</summary><p data-i18n="sacP">这是 Windows 11 的「智能应用控制」。它只放行有代码签名的程序，Kuroneko 还没有签名，所以被拦。要安装，只能先把它关掉：</p><div data-i18n-html="sacS"><ol><li>打开「Windows 安全中心」（任务栏右下角的盾牌图标，或在开始菜单里搜索）。</li><li>点「应用和浏览器控制」→「智能应用控制设置」。</li><li>选「关闭」。</li><li>再双击安装包，出现提示时点「更多信息 → 仍要运行」。</li></ol><p>注意：智能应用控制关掉以后不能再打开，除非重装系统。它是 Windows 的一层保护，要不要关请自己决定。</p></div><div class="sac-shots"><img src="sac-1.png" alt="Windows 安全中心：应用和浏览器控制 → 智能应用控制设置" loading="lazy"><img src="sac-2.png" alt="智能应用控制：选「关闭」" loading="lazy"></div></details>
       <details class="sums"><summary data-i18n="shaT">校验值（SHA-256）</summary><p data-i18n="shaP">下载后可以核对文件有没有被改过。Windows：在文件所在的文件夹打开终端，运行 certutil -hashfile 文件名 SHA256；Mac：shasum -a 256 文件名。结果和下面的一致就没问题。</p><dl><dt>Windows-Kuroneko-0.3.9.exe</dt><dd>ac608796c16ad4898aa41bbb63a0ba3c3016f5c437b4c02ca194d1d13affa1b1</dd><dt>macOS-AppleSilicon-Kuroneko-0.3.9.dmg</dt><dd>f9c4ff413caa099af0344d21462fab6de02f03f6de5b9c32fedc043696e18f8f</dd><dt>macOS-Intel-Kuroneko-0.3.9.dmg</dt><dd>69cb12f3b19dcb0f591d32a0a09f53620344d470a659f353225ee1deb0dee6a0</dd></dl></details>
     </div>
   </div>
@@ -334,6 +339,9 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteMacP:'未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。',
       noteAdmT:'小猫对某些窗口里的打字没反应?',
       noteAdmP:'在「以管理员身份运行」的程序里（比如任务管理器、部分游戏）打字时，Windows 不让普通程序看到按键，这是系统的安全限制。切回别的窗口就恢复。',
+      sacT:'提示「智能应用控制已阻止可能不安全的应用」，没有「仍要运行」?',
+      sacP:'这是 Windows 11 的「智能应用控制」。它只放行有代码签名的程序，Kuroneko 还没有签名，所以被拦。要安装，只能先把它关掉：',
+      sacS:'<ol><li>打开「Windows 安全中心」（任务栏右下角的盾牌图标，或在开始菜单里搜索）。</li><li>点「应用和浏览器控制」→「智能应用控制设置」。</li><li>选「关闭」。</li><li>再双击安装包，出现提示时点「更多信息 → 仍要运行」。</li></ol><p>注意：智能应用控制关掉以后不能再打开，除非重装系统。它是 Windows 的一层保护，要不要关请自己决定。</p>',
       shaT:'校验值（SHA-256）',
       shaP:'下载后可以核对文件有没有被改过。Windows：在文件所在的文件夹打开终端，运行 certutil -hashfile 文件名 SHA256；Mac：shasum -a 256 文件名。结果和下面的一致就没问题。',
       whatEyebrow:'它是什么',
@@ -362,6 +370,9 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteMacP:'公証を受けていません。警告が出たら「完了」で閉じ、「システム設定 → プライバシーとセキュリティ」を下までスクロールして「このまま開く」を押し、Mac のパスワードを入れてください。',
       noteAdmT:'一部のウィンドウで入力しても反応しない?',
       noteAdmP:'「管理者として実行」しているアプリ（タスクマネージャー、一部のゲームなど）での入力は、Windows のセキュリティ制限で通常のアプリからは見えません。ほかのウィンドウに戻れば反応します。',
+      sacT:'「スマート アプリ コントロールにより、安全でない可能性のあるアプリがブロックされました」と出て「実行」が選べない?',
+      sacP:'Windows 11 の「スマート アプリ コントロール」です。コード署名のあるアプリだけを通すため、まだ署名のない Kuroneko はブロックされます。インストールするには、先にこれをオフにするしかありません。',
+      sacS:'<ol><li>「Windows セキュリティ」を開きます（タスクバー右下の盾のアイコン、またはスタートメニューで検索）。</li><li>「アプリとブラウザーの制御」→「スマート アプリ コントロールの設定」を開きます。</li><li>「オフ」を選びます。</li><li>もう一度インストーラーを開き、警告が出たら「詳細情報 → 実行」を選びます。</li></ol><p>注意：スマート アプリ コントロールは一度オフにすると、Windows を入れ直さない限りオンに戻せません。Windows の保護機能のひとつなので、オフにするかどうかはご自身で判断してください。</p>',
       shaT:'検証値（SHA-256）',
       shaP:'ダウンロードしたファイルが改ざんされていないか確認できます。Windows：ファイルのあるフォルダーでターミナルを開き certutil -hashfile ファイル名 SHA256、Mac：shasum -a 256 ファイル名。下の値と一致すれば大丈夫です。',
       whatEyebrow:'Kuroneko とは',
@@ -390,6 +401,9 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteMacP:'공증되지 않은 앱이에요. 경고가 뜨면 "완료"로 닫고, "시스템 설정 → 개인정보 보호 및 보안"을 아래로 내려 "그래도 열기"를 누른 뒤 Mac 암호를 입력하세요.',
       noteAdmT:'일부 창에서 타이핑해도 반응이 없나요?',
       noteAdmP:'「관리자 권한으로 실행」한 프로그램(작업 관리자, 일부 게임 등)에서 입력한 키는 Windows 보안 제한 때문에 일반 프로그램이 볼 수 없어요. 다른 창으로 돌아가면 다시 반응합니다.',
+      sacT:'「스마트 앱 컨트롤이 안전하지 않을 수 있는 앱을 차단했습니다」라고 나오고 「실행」 버튼이 없나요?',
+      sacP:'Windows 11의 「스마트 앱 컨트롤」입니다. 코드 서명이 있는 프로그램만 허용하는데, Kuroneko는 아직 서명이 없어서 차단됩니다. 설치하려면 먼저 이 기능을 꺼야 합니다.',
+      sacS:'<ol><li>「Windows 보안」을 엽니다(작업 표시줄 오른쪽 아래의 방패 아이콘, 또는 시작 메뉴에서 검색).</li><li>「앱 및 브라우저 컨트롤」→「스마트 앱 컨트롤 설정」을 엽니다.</li><li>「끄기」를 선택합니다.</li><li>설치 파일을 다시 열고, 경고가 나오면 「추가 정보 → 실행」을 누릅니다.</li></ol><p>주의: 스마트 앱 컨트롤은 한 번 끄면 Windows를 다시 설치하기 전에는 다시 켤 수 없습니다. Windows의 보호 기능 중 하나이므로 끌지 여부는 직접 판단해 주세요.</p>',
       shaT:'검증값 (SHA-256)',
       shaP:'다운로드한 파일이 변조되지 않았는지 확인할 수 있어요. Windows: 파일이 있는 폴더에서 터미널을 열고 certutil -hashfile 파일명 SHA256, Mac: shasum -a 256 파일명. 아래 값과 같으면 됩니다.',
       whatEyebrow:'어떤 앱인가요',
@@ -418,6 +432,9 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteMacP:'The app is not notarized. Click "Done" on the warning, then open System Settings → Privacy & Security, scroll down, click "Open Anyway" and enter your Mac password.',
       noteAdmT:'No reaction while typing in some windows?',
       noteAdmP:'Windows does not let ordinary apps see keys typed into programs running as administrator (Task Manager, some games). It is a system security limit. The cat reacts again when you switch to another window.',
+      sacT:'Smart App Control blocked the installer and there is no “Run anyway”?',
+      sacP:'This is Smart App Control in Windows 11. It only lets code-signed apps run, and Kuroneko is not signed yet, so it is blocked. The only way to install is to turn it off first:',
+      sacS:'<ol><li>Open Windows Security (the shield icon at the right end of the taskbar, or search the Start menu).</li><li>Go to App &amp; browser control → Smart App Control settings.</li><li>Select Off.</li><li>Open the installer again. When the warning appears, click More info → Run anyway.</li></ol><p>Note: once Smart App Control is off, it cannot be turned back on without reinstalling Windows. It is one of the protections in Windows, so whether to turn it off is your call.</p>',
       shaT:'Checksums (SHA-256)',
       shaP:'Check that the file you downloaded has not been altered. Windows: open a terminal in the folder with the file and run certutil -hashfile <file> SHA256. Mac: shasum -a 256 <file>. The result should match the value below.',
       whatEyebrow:'What it is',
