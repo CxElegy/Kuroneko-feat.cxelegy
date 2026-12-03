@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en"><b>Download</b></a>
   ·
+  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/demo/">Try it in your browser</a>
+  ·
   <a href="#a-tribute-to-the-original">Tribute</a>
   ·
   <a href="#privacy">Privacy</a>
@@ -55,6 +57,8 @@ Keyboard and mouse input is used **only to drive the animation**.
 - Only a few preferences and the window position are stored locally.
 
 ## Download & install
+
+**[Try it in your browser](https://cxelegy.github.io/Kuroneko-feat.cxelegy/demo/)** first: no install, the same cat typing along with you (Original, Super Saiyan and Fireflies effects).
 
 **[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.9** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 

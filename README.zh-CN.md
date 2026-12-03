@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh"><b>下载</b></a>
   ·
+  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/demo/">在线试玩</a>
+  ·
   <a href="#致敬原版">致敬原版</a>
   ·
   <a href="#隐私">隐私</a>
@@ -55,6 +57,8 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 - 仅在本地保存少量偏好设置与窗口位置。
 
 ## 下载与安装
+
+可以先 **[在浏览器里试玩](https://cxelegy.github.io/Kuroneko-feat.cxelegy/demo/)**：不用安装，同一只小猫陪你打字（原版、超级赛亚人、萤火虫三种特效）。
 
 **[打开下载页](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.3.9**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
