@@ -60,7 +60,7 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 可以先 **[在浏览器里试玩](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=zh)**：不用安装，同一只小猫陪你打字（原版、超级赛亚人、萤火虫三种特效）。
 
-GitHub 打不开或者下载失败时，可以用 **[国内下载](https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.9/)**：同一个安装包，放在作者自己的服务器上。
+GitHub 打不开或者下载失败时，可以用 **[国内下载](https://elegy.tailc8cfff.ts.net:8443/downloads/index.html)**：同一个安装包，放在作者自己的服务器上。
 
 **[打开下载页](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.3.9**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
