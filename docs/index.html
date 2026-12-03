@@ -123,7 +123,12 @@ section{ padding-block:40px; }
 .tribute a{ color:var(--green-d); font-weight:600; }
 
 /* 首次打开提示 */
-.note{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.note{ margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+.sums{ margin-top:14px; font-size:13px; color:var(--mut); }
+.sums summary{ cursor:pointer; font-weight:600; color:var(--ink, inherit); }
+.sums p{ margin:8px 0; }
+.sums dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; }
+.sums dt{ white-space:nowrap; } .sums dd{ margin:0; font:12px/1.5 ui-monospace, Consolas, monospace; word-break:break-all; user-select:all; }
 .note .n{ background:rgba(255,255,255,.6); border:1px dashed var(--line); border-radius:12px; padding:16px 18px; }
 .note .n b{ font-size:14px; } .note .n p{ margin:6px 0 0; font-size:13.5px; color:var(--mut); }
 
@@ -220,7 +225,9 @@ html[lang="ko"] body{ word-break:keep-all; }
       <div class="note">
         <div class="n"><b data-i18n="noteWinT">Windows 首次打开被拦?</b><p data-i18n="noteWinP">未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。</p></div>
         <div class="n"><b data-i18n="noteMacT">macOS 首次打开被拦?</b><p data-i18n="noteMacP">未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。</p></div>
+        <div class="n"><b data-i18n="noteAdmT">小猫对某些窗口里的打字没反应?</b><p data-i18n="noteAdmP">在「以管理员身份运行」的程序里（比如任务管理器、部分游戏）打字时，Windows 不让普通程序看到按键，这是系统的安全限制。切回别的窗口就恢复。</p></div>
       </div>
+      <details class="sums"><summary data-i18n="shaT">校验值（SHA-256）</summary><p data-i18n="shaP">下载后可以核对文件有没有被改过。Windows：在文件所在的文件夹打开终端，运行 certutil -hashfile 文件名 SHA256；Mac：shasum -a 256 文件名。结果和下面的一致就没问题。</p><dl><dt>Windows-Kuroneko-0.3.9.exe</dt><dd>ac608796c16ad4898aa41bbb63a0ba3c3016f5c437b4c02ca194d1d13affa1b1</dd><dt>macOS-AppleSilicon-Kuroneko-0.3.9.dmg</dt><dd>f9c4ff413caa099af0344d21462fab6de02f03f6de5b9c32fedc043696e18f8f</dd><dt>macOS-Intel-Kuroneko-0.3.9.dmg</dt><dd>69cb12f3b19dcb0f591d32a0a09f53620344d470a659f353225ee1deb0dee6a0</dd></dl></details>
     </div>
   </div>
 </div>
@@ -287,6 +294,10 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteWinP:'未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。',
       noteMacT:'macOS 首次打开被拦?',
       noteMacP:'未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。',
+      noteAdmT:'小猫对某些窗口里的打字没反应?',
+      noteAdmP:'在「以管理员身份运行」的程序里（比如任务管理器、部分游戏）打字时，Windows 不让普通程序看到按键，这是系统的安全限制。切回别的窗口就恢复。',
+      shaT:'校验值（SHA-256）',
+      shaP:'下载后可以核对文件有没有被改过。Windows：在文件所在的文件夹打开终端，运行 certutil -hashfile 文件名 SHA256；Mac：shasum -a 256 文件名。结果和下面的一致就没问题。',
       whatEyebrow:'它是什么',
       whatTitle:'像 Bongo Cat 那样陪着你，只是更软、更会动',
       whatLead:'一只透明悬浮在桌面上的 3D 小黑猫。你敲键盘、动鼠标，它就跟着反应。不占地方，不打扰，安安静静待在角落。',
@@ -311,6 +322,10 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteWinP:'未署名のため SmartScreen の警告が出ます。「詳細情報 → 実行」をクリックしてください。',
       noteMacT:'macOS で初回起動がブロックされたら',
       noteMacP:'公証を受けていません。警告が出たら「完了」で閉じ、「システム設定 → プライバシーとセキュリティ」を下までスクロールして「このまま開く」を押し、Mac のパスワードを入れてください。',
+      noteAdmT:'一部のウィンドウで入力しても反応しない?',
+      noteAdmP:'「管理者として実行」しているアプリ（タスクマネージャー、一部のゲームなど）での入力は、Windows のセキュリティ制限で通常のアプリからは見えません。ほかのウィンドウに戻れば反応します。',
+      shaT:'検証値（SHA-256）',
+      shaP:'ダウンロードしたファイルが改ざんされていないか確認できます。Windows：ファイルのあるフォルダーでターミナルを開き certutil -hashfile ファイル名 SHA256、Mac：shasum -a 256 ファイル名。下の値と一致すれば大丈夫です。',
       whatEyebrow:'Kuroneko とは',
       whatTitle:'Bongo Cat のようにそばにいて、もっとやわらかく、よく動く',
       whatLead:'デスクトップに透明で浮かぶ 3D の黒猫です。キーを打ったりマウスを動かしたりすると、それに合わせて反応します。場所を取らず、邪魔もせず、画面の隅で静かに過ごします。',
@@ -335,6 +350,10 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteWinP:'서명되지 않은 앱이라 SmartScreen 경고가 떠요. "추가 정보 → 실행"을 누르면 됩니다.',
       noteMacT:'macOS에서 처음 실행이 차단되나요?',
       noteMacP:'공증되지 않은 앱이에요. 경고가 뜨면 "완료"로 닫고, "시스템 설정 → 개인정보 보호 및 보안"을 아래로 내려 "그래도 열기"를 누른 뒤 Mac 암호를 입력하세요.',
+      noteAdmT:'일부 창에서 타이핑해도 반응이 없나요?',
+      noteAdmP:'「관리자 권한으로 실행」한 프로그램(작업 관리자, 일부 게임 등)에서 입력한 키는 Windows 보안 제한 때문에 일반 프로그램이 볼 수 없어요. 다른 창으로 돌아가면 다시 반응합니다.',
+      shaT:'검증값 (SHA-256)',
+      shaP:'다운로드한 파일이 변조되지 않았는지 확인할 수 있어요. Windows: 파일이 있는 폴더에서 터미널을 열고 certutil -hashfile 파일명 SHA256, Mac: shasum -a 256 파일명. 아래 값과 같으면 됩니다.',
       whatEyebrow:'어떤 앱인가요',
       whatTitle:'Bongo Cat처럼 곁에 있지만, 더 말랑하고 더 잘 움직여요',
       whatLead:'데스크톱 위에 투명하게 떠 있는 3D 검은 고양이예요. 키보드를 치거나 마우스를 움직이면 그에 맞춰 반응합니다. 자리를 차지하지 않고, 방해하지도 않고, 구석에서 조용히 지내요.',
@@ -359,6 +378,10 @@ html[lang="ko"] body{ word-break:keep-all; }
       noteWinP:'The app is unsigned, so SmartScreen will warn you. Click "More info → Run anyway".',
       noteMacT:'Blocked on first launch on macOS?',
       noteMacP:'The app is not notarized. Click "Done" on the warning, then open System Settings → Privacy & Security, scroll down, click "Open Anyway" and enter your Mac password.',
+      noteAdmT:'No reaction while typing in some windows?',
+      noteAdmP:'Windows does not let ordinary apps see keys typed into programs running as administrator (Task Manager, some games). It is a system security limit. The cat reacts again when you switch to another window.',
+      shaT:'Checksums (SHA-256)',
+      shaP:'Check that the file you downloaded has not been altered. Windows: open a terminal in the folder with the file and run certutil -hashfile <file> SHA256. Mac: shasum -a 256 <file>. The result should match the value below.',
       whatEyebrow:'What it is',
       whatTitle:'Keeps you company like Bongo Cat, only softer and livelier',
       whatLead:'A 3D black cat that floats transparently on your desktop. Type or move the mouse and it reacts. It takes up no room, never interrupts, and sits quietly in the corner.',

@@ -80,6 +80,7 @@ On Windows, run the file and follow the installer. On macOS, open the dmg and dr
 - **Tray icon**: left-click opens settings, right-click opens the menu. A small green dot on the icon means today's card pack is still sealed.
 - **Settings**: the Cat Corner sits at the top; then effect, coat, size, outline, click-through, always on top, key labels, launch at login.
 - Press and hold its **head** to pat it; press and hold **anywhere else** to drag it.
+- If you type in a program running as administrator (Task Manager, some games), the cat doesn't react: Windows does not let ordinary apps see those keys. It reacts again when you switch to another window.
 
 ## Built with
 
