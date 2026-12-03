@@ -60,13 +60,13 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 **[Try it in your browser](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=en)** first: no install, the same cat typing along with you (Original, Super Saiyan and Fireflies effects).
 
-**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.9** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.10** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
 | System | Download |
 |---|---|
-| **Windows 10 / 11** (64-bit) | [Windows-Kuroneko-0.3.9.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.9/Windows-Kuroneko-0.3.9.exe) |
-| **macOS · Apple Silicon** | [macOS-AppleSilicon-Kuroneko-0.3.9.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.9/macOS-AppleSilicon-Kuroneko-0.3.9.dmg) |
-| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.9.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.9/macOS-Intel-Kuroneko-0.3.9.dmg) |
+| **Windows 10 / 11** (64-bit) | [Windows-Kuroneko-0.3.10.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe) |
+| **macOS · Apple Silicon** | [macOS-AppleSilicon-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg) |
+| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg) |
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 

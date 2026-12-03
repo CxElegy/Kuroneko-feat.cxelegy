@@ -62,19 +62,19 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 GitHub 打不开或者下载失败时，在下载页点 **「国内下载」**：同一个安装包，放在作者自己的服务器上。
 
-**[打开下载页](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.3.9**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[打开下载页](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.3.10**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
 | 系统 | 下载 |
 |---|---|
-| **Windows 10 / 11**（64 位） | [Windows-Kuroneko-0.3.9.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.9/Windows-Kuroneko-0.3.9.exe) |
-| **macOS · Apple 芯片** | [macOS-AppleSilicon-Kuroneko-0.3.9.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.9/macOS-AppleSilicon-Kuroneko-0.3.9.dmg) |
-| **macOS · Intel 芯片** | [macOS-Intel-Kuroneko-0.3.9.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.9/macOS-Intel-Kuroneko-0.3.9.dmg) |
+| **Windows 10 / 11**（64 位） | [Windows-Kuroneko-0.3.10.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe) |
+| **macOS · Apple 芯片** | [macOS-AppleSilicon-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg) |
+| **macOS · Intel 芯片** | [macOS-Intel-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg) |
 
 Windows 版双击后按安装器提示安装；macOS 版打开 dmg 后拖入「应用程序」。
 
 > 当前版本尚未进行代码签名。Windows SmartScreen 可能提示「未知发布者」，点击<b>「更多信息」→「仍要运行」</b>即可继续；macOS 首次打开会被拦：先点「完成」，再到<b>「系统设置 → 隐私与安全性」</b>，拉到下面点<b>「仍要打开」</b>，输入开机密码。
 >
-> v0.1.0 的 Windows 安装器存在无法正常安装的问题，请使用 v0.3.9。
+> v0.1.0 的 Windows 安装器存在无法正常安装的问题，请使用 v0.3.10。
 
 ## 使用
 
