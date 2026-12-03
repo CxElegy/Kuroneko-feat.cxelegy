@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en"><b>Download</b></a>
   ·
-  <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html">Try it in your browser</a>
+  <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=en">Try it in your browser</a>
   ·
   <a href="#a-tribute-to-the-original">Tribute</a>
   ·
@@ -58,7 +58,7 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 ## Download & install
 
-**[Try it in your browser](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html)** first: no install, the same cat typing along with you (Original, Super Saiyan and Fireflies effects).
+**[Try it in your browser](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=en)** first: no install, the same cat typing along with you (Original, Super Saiyan and Fireflies effects).
 
 **[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.9** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 

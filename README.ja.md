@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ja"><b>ダウンロード</b></a>
   ·
-  <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html">ブラウザで試す</a>
+  <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ja">ブラウザで試す</a>
   ·
   <a href="#オリジナルへのオマージュ">オリジナルへのオマージュ</a>
   ·
@@ -58,7 +58,7 @@ Kuroneko はデスクトップペットです。[three.js](https://threejs.org) 
 
 ## ダウンロードとインストール
 
-まずは **[ブラウザで試す](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html)** こともできます。インストール不要で、同じ猫がいっしょにタイピングします（オリジナル・スーパーサイヤ人・ホタルの3つのエフェクト）。
+まずは **[ブラウザで試す](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ja)** こともできます。インストール不要で、同じ猫がいっしょにタイピングします（オリジナル・スーパーサイヤ人・ホタルの3つのエフェクト）。
 
 **[ダウンロードページを開く](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ja)** か、下のファイルを直接ダウンロードしてください。現在のバージョンは **v0.3.9**（[すべてのリリース](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）です。
 
