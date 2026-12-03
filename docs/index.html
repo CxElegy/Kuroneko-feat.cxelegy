@@ -85,6 +85,10 @@ a{color:inherit}
 .btn-primary:hover{ background:#000; }
 .btn-ghost{ background:rgba(255,255,255,.6); color:var(--ink); border:1.6px solid var(--ink); }
 .btn-ghost:hover{ background:rgba(255,255,255,.95); }
+/* 国内下载（作者自己的服务器上的同一个文件）：只在中文页显示 */
+.mirror, .mirror-note{ display:none; }
+html[lang="zh-CN"] .mirror{ display:inline-flex; margin-top:8px; }
+html[lang="zh-CN"] .mirror-note{ display:block; margin:10px 2px 0; font-size:12.5px; color:var(--mute, #6b6d74); }
 .btn svg{ width:17px; height:17px; }
 
 /* ---------- 通用段 ---------- */
@@ -188,6 +192,7 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM3 12.5h7.5v7.1L3 18.5zM11.5 4.3 21 3v8.5h-9.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
             <span data-i18n="dlWin">下载安装器</span>
           </a>
+          <a class="btn btn-ghost mirror" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.9/Windows-Kuroneko-0.3.9.exe" download>国内下载</a>
         </div>
         <div class="card">
           <div class="os" data-i18n="osArm">macOS · Apple 芯片</div>
@@ -197,6 +202,7 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
             <span data-i18n="dlMac">下载</span>
           </a>
+          <a class="btn btn-ghost mirror" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.9/macOS-AppleSilicon-Kuroneko-0.3.9.dmg" download>国内下载</a>
         </div>
         <div class="card">
           <div class="os" data-i18n="osIntel">macOS · Intel 芯片</div>
@@ -206,8 +212,10 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
             <span data-i18n="dlMac">下载</span>
           </a>
+          <a class="btn btn-ghost mirror" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.9/macOS-Intel-Kuroneko-0.3.9.dmg" download>国内下载</a>
         </div>
       </div>
+      <p class="mirror-note">GitHub 打不开或者下到一半失败时，点「国内下载」：是同一个安装包，放在作者自己的服务器上（支持断点续传）。</p>
       <div class="note">
         <div class="n"><b data-i18n="noteWinT">Windows 首次打开被拦?</b><p data-i18n="noteWinP">未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。</p></div>
         <div class="n"><b data-i18n="noteMacT">macOS 首次打开被拦?</b><p data-i18n="noteMacP">未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。</p></div>
@@ -272,7 +280,7 @@ html[lang="ko"] body{ word-break:keep-all; }
       heroTag:'会跟着你打字的桌面小黑猫。<br>透明悬浮在屏幕上，陪着你敲键盘。',
       pill1:'透明悬浮', pill2:'跟打字 / 鼠标动', pill3:'每天抽一张猫卡', pill4:'不记录按键内容',
       heroAlt:'趴在键盘上的小黑猫 Kuroneko',
-      dlTitle:'下载', dlWin:'下载安装器', dlMac:'下载',
+      dlTitle:'下载', dlWin:'从 GitHub 下载', dlMac:'从 GitHub 下载',
       osArm:'macOS · Apple 芯片', osIntel:'macOS · Intel 芯片',
       noteWinT:'Windows 首次打开被拦?',
       noteWinP:'未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。',
