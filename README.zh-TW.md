@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Kuroneko feat. cxelegy" width="100%">
+  <img src="assets/hero-tw.png" alt="Kuroneko feat. cxelegy" width="100%">
 </p>
 
 <h1 align="center">Kuroneko <sub><sup>feat. cxelegy</sup></sub></h1>
