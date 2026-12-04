@@ -2,7 +2,7 @@
   <img src="assets/hero.png" alt="Kuroneko feat. cxelegy" width="100%">
 </p>
 
-<h1 align="center">Kuroneko <small>feat. cxelegy</small></h1>
+<h1 align="center">Kuroneko <sub><sup>feat. cxelegy</sup></sub></h1>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
 
