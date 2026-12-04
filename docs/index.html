@@ -90,11 +90,6 @@ a{color:inherit}
 html[lang="zh-CN"] .mirror{ display:inline-flex; margin-top:8px; }
 html[lang="zh-CN"] .mirror-note{ display:block; margin:10px 2px 0; font-size:12.5px; color:var(--mute, #6b6d74); }
 .mirror-note a{ white-space:nowrap; color:inherit; }
-/* 网盘（123云盘，三个安装包都在一个分享里）：只在中文页显示，作为第四张卡 */
-.card.pan{ display:none; }
-html[lang="zh-CN"] .card.pan{ display:flex; }
-html[lang="zh-CN"] .cards{ grid-template-columns:repeat(4,1fr); }
-.card.pan .btn svg{ width:18px; height:18px; }
 .btn svg{ width:17px; height:17px; }
 
 /* ---------- 通用段 ---------- */
@@ -152,7 +147,7 @@ footer a:hover{ color:var(--ink); }
   .hero-grid{ grid-template-columns:1fr; gap:6px; }
   .catwrap{ order:-1; }
   .catwrap img{ width:min(280px,66%); }
-  .cards, html[lang="zh-CN"] .cards{ grid-template-columns:1fr; }
+  .cards{ grid-template-columns:1fr; }
   .feat-grid{ grid-template-columns:1fr; }
   .privacy{ grid-template-columns:1fr; gap:14px; text-align:left; }
   .note{ grid-template-columns:1fr; }
@@ -267,15 +262,8 @@ html[lang="ko"] body{ word-break:keep-all; }
           </a>
           <a class="btn btn-ghost mirror" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
         </div>
-        <div class="card pan">
-          <div class="os">网盘 · 123云盘</div>
-          <div class="meta">三个安装包都在 · 免登录、不限速</div>
-          <div class="sp"></div>
-          <a class="btn btn-ghost" href="https://4007817082.share.123pan.cn/123pan/TBg4wh-OPYlA" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M247.93,124.52C246.11,77.54,207.07,40,160.06,40A88.1,88.1,0,0,0,81.29,88.67h0A87.48,87.48,0,0,0,72,127.73,8.18,8.18,0,0,1,64.57,136,8,8,0,0,1,56,128a103.66,103.66,0,0,1,5.34-32.92,4,4,0,0,0-4.75-5.18A64.09,64.09,0,0,0,8,152c0,35.19,29.75,64,65,64H160A88.09,88.09,0,0,0,247.93,124.52Zm-50.27,25.14-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L152,156.69V96a8,8,0,0,1,16,0v60.69l18.34-18.35a8,8,0,0,1,11.32,11.32Z"/></svg><span>打开网盘</span></a>
-        </div>
       </div>
       <p class="mirror-note">GitHub 打不开或者很慢时，点「国内下载」：打开页面时会自动试几条线路，选你这边能连上、最快的一条（同一个安装包）。想手动换的话，作者自己服务器上的备用地址（比较慢，支持断点续传）：<a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/Windows-Kuroneko-0.3.10.exe" download>Windows</a> · <a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" download>Mac（M 芯片）</a> · <a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" download>Mac（Intel）</a></p>
-      <p class="mirror-note">网盘里进 <code>Kuroneko</code> → 版本号文件夹（现在是 <code>v0.3.10</code>），按电脑选安装包。</p>
       <div class="note">
         <div class="n"><b data-i18n="noteWinT">Windows 首次打开被拦?</b><p data-i18n="noteWinP">未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。</p></div>
         <div class="n"><b data-i18n="noteMacT">macOS 首次打开被拦?</b><p data-i18n="noteMacP">未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。</p></div>
