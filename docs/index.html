@@ -90,6 +90,10 @@ a{color:inherit}
 html[lang="zh-CN"] .mirror{ display:inline-flex; margin-top:8px; }
 html[lang="zh-CN"] .mirror-note{ display:block; margin:10px 2px 0; font-size:12.5px; color:var(--mute, #6b6d74); }
 .mirror-note a{ white-space:nowrap; color:inherit; }
+/* 国内分流：CNB 一个大按钮 + 两条备用线路并排（小一号）。只在中文页显示 */
+.card .alt{ display:none; }
+html[lang="zh-CN"] .card .alt{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.card .alt .btn{ height:38px; font-size:13px; border-width:1.3px; }
 .btn svg{ width:17px; height:17px; }
 
 /* ---------- 通用段 ---------- */
@@ -240,7 +244,8 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM3 12.5h7.5v7.1L3 18.5zM11.5 4.3 21 3v8.5h-9.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
             <span data-i18n="dlWin">下载安装器</span>
           </a>
-          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe" rel="noopener">国内下载</a>
+          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe" rel="noopener">国内下载 · CNB</a>
+          <div class="alt"><a class="btn btn-ghost" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe" rel="noopener">加速线路</a><a class="btn btn-ghost" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/Windows-Kuroneko-0.3.10.exe" download>作者服务器</a></div>
         </div>
         <div class="card">
           <div class="os" data-i18n="osArm">macOS · Apple 芯片</div>
@@ -250,7 +255,8 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
             <span data-i18n="dlMac">下载</span>
           </a>
-          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
+          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" rel="noopener">国内下载 · CNB</a>
+          <div class="alt"><a class="btn btn-ghost" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" rel="noopener">加速线路</a><a class="btn btn-ghost" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" download>作者服务器</a></div>
         </div>
         <div class="card">
           <div class="os" data-i18n="osIntel">macOS · Intel 芯片</div>
@@ -260,10 +266,11 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
             <span data-i18n="dlMac">下载</span>
           </a>
-          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
+          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" rel="noopener">国内下载 · CNB</a>
+          <div class="alt"><a class="btn btn-ghost" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" rel="noopener">加速线路</a><a class="btn btn-ghost" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" download>作者服务器</a></div>
         </div>
       </div>
-      <p class="mirror-note">GitHub 打不开或者很慢时，点「国内下载」：打开页面时会自动试几条线路，选你这边能连上、最快的一条（同一个安装包）。想手动换的话，作者自己服务器上的备用地址（比较慢，支持断点续传）：<a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/Windows-Kuroneko-0.3.10.exe" download>Windows</a> · <a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" download>Mac（M 芯片）</a> · <a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" download>Mac（Intel）</a></p>
+      <p class="mirror-note">GitHub 打不开或者很慢时，用下面的国内线路（三条都是同一个安装包，可以在「校验值」里核对）：<b>CNB</b>（腾讯云，国内服务器，推荐）· <b>加速线路</b>（ghfast 代理 GitHub，第三方免费服务，偶尔会挂）· <b>作者服务器</b>（比较慢，支持断点续传）。</p>
       <div class="note">
         <div class="n"><b data-i18n="noteWinT">Windows 首次打开被拦?</b><p data-i18n="noteWinP">未签名，SmartScreen 会弹窗。点「更多信息 → 仍要运行」即可。</p></div>
         <div class="n"><b data-i18n="noteMacT">macOS 首次打开被拦?</b><p data-i18n="noteMacP">未公证。先点「完成」关掉提示，再打开「系统设置 → 隐私与安全性」，拉到下面点「仍要打开」，输入开机密码即可。</p></div>
@@ -469,40 +476,6 @@ html[lang="ko"] body{ word-break:keep-all; }
   each('.lang button',function(b){ b.addEventListener('click',function(){ applyLang(b.getAttribute('data-lang')); }); });
 })();
 
-// 国内下载：按优先顺序试几条线路，选第一条在几秒内有回应的。只看能不能连上、回应快不快（拿到回应就断开，不会真的下载）。
-// 测的是用户自己的网络，所以某个地方打不开加速代理的人，会自动换到下一条。
-(function () {
-  const GH = 'https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/';
-  const LINES = [   // 优先顺序：CNB（腾讯云原生构建，国内、免登录）→ ghfast → 作者服务器
-    { name: 'cnb', url: (tag, file) => 'https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/' + tag + '/' + file, wait: 5000 },
-    { name: 'ghfast', url: (tag, file) => 'https://ghfast.top/' + GH + tag + '/' + file, wait: 5000 },
-    { name: 'self', url: (tag, file) => 'https://elegy.tailc8cfff.ts.net:8443/downloads/' + tag + '/' + file, wait: 8000 },
-  ];
-  const btns = [...document.querySelectorAll('a.mirror')];
-  if (!btns.length) return;
-  const parse = a => { const m = /\/releases\/download\/(v[\d.]+)\/([^/?#]+)$/.exec(a.closest('.card').querySelector('a[href*="/releases/download/"]:not(.mirror)').href); return m && { tag: m[1], file: m[2] }; };
-  const probe = (url, ms) => new Promise(ok => {
-    const ctl = new AbortController(), t0 = performance.now();
-    const timer = setTimeout(() => { ctl.abort(); ok(null); }, ms);
-    fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
-      .then(() => { clearTimeout(timer); ctl.abort(); ok(performance.now() - t0); }, () => { clearTimeout(timer); ok(null); });
-  });
-  let done = false;
-  async function pick() {
-    if (done || document.documentElement.lang !== 'zh-CN') return;
-    done = true;
-    const first = parse(btns[0]); if (!first) return;
-    const tries = LINES.map(l => probe(l.url(first.tag, first.file), l.wait));   // 同时试，按优先顺序取第一条通的
-    for (let i = 0; i < LINES.length; i++) {
-      if (await tries[i] == null) continue;
-      btns.forEach(a => { const f = parse(a); if (f) a.href = LINES[i].url(f.tag, f.file); a.dataset.line = LINES[i].name; });
-      return;
-    }
-    btns.forEach(a => { const f = parse(a); if (f) a.href = LINES[LINES.length - 1].url(f.tag, f.file); });   // 都没回应：用作者服务器（一直在）
-  }
-  pick();
-  new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-})();
 
 // 动效：入场、滚动渐显、方向感知悬停、视差。只加 class 和 CSS 变量，不改内容和版面；系统设了「减少动态效果」就什么都不做
 (function () {
