@@ -168,11 +168,12 @@ footer a:hover{ color:var(--ink); }
 @media (min-width:900px){
   .pills{ flex-wrap:nowrap; width:max-content; position:relative; z-index:3; }
   .catwrap{ justify-content:flex-end; }
+  .livecat{ left:auto; right:0; transform:translate(var(--px, 0px), calc(-50% + var(--py, 0px))); }   /* 活猫也靠右，和静态图对齐 */
 }
 @media (max-width:760px){
   .hero-grid{ grid-template-columns:1fr; gap:6px; }
   .catwrap{ order:-1; }
-  .catwrap img{ width:min(280px,66%); }
+  .catwrap img, .livecat{ width:min(280px,66%); }   /* 活猫和静态图一样大，换的时候不跳 */
   .cards{ grid-template-columns:1fr; }
   .feat-grid{ grid-template-columns:1fr; }
   .privacy{ grid-template-columns:1fr; gap:14px; text-align:left; }
@@ -600,8 +601,11 @@ html[lang="ko"] body{ word-break:keep-all; }
     var w = null; try { w = fr.contentWindow; } catch (e) { /* 同站，不会发生 */ }
     if (w && w.Cat && w.document.readyState === 'complete') {
       clearInterval(wait); cat = w;
-      // 等它画出头两帧、静态图的入场动画也走完，再一帧里换
-      setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { fr.classList.add('on'); wrap.classList.add('live'); shown = true; }); }); }, Math.max(150, 1400 - performance.now()));
+      // 等静态图的入场动画（上浮 + 放大，约 1.3 秒，从页面脚本跑起来算）真的走完（html 上有 settled）再换，
+      // 不按「打开页面后多少毫秒」算：网慢的时候入场动画起步晚，按时间换会换在动画中途，看起来小猫瞬移一下（店长 2026-12-04）
+      var swap = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { fr.classList.add('on'); wrap.classList.add('live'); shown = true; }); }); };
+      var motion = document.documentElement.hasAttribute('data-motion');
+      (function untilSettled() { if (!motion || document.documentElement.classList.contains('settled')) setTimeout(swap, 120); else setTimeout(untilSettled, 80); })();
     } else if (performance.now() - t0 > 8000) { clearInterval(wait); fr.removeAttribute('src'); fr.hidden = true; }
   }, 80);
   var px = 0, py = 0, queued = false;
