@@ -69,7 +69,9 @@ a{color:inherit}
 /* 活的小猫（作者服务器上的网页版，原版）：连上了才替换静态图；眼睛跟鼠标、爪子跟打字 */
 .catwrap{ position:relative; }
 /* 叠在静态图正上方，不占位置：没连上时静态图一直在原位，不会被挤到中间 */
-.livecat{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(420px,100%); aspect-ratio:8/7; border:0; background:transparent; display:block; opacity:0; pointer-events:none; transition:opacity .6s ease; }
+.livecat{ position:absolute; left:50%; top:50%; transform:translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px))); width:min(360px,86%); aspect-ratio:8/7; border:0; background:transparent; display:block; opacity:0; pointer-events:none;
+  filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); transition:opacity .6s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+/* 大小、位置和静态图完全一样（同宽、同比例、zoom 对齐过），淡入完了再藏静态图，换的时候看不出跳 */
 .livecat[hidden]{ display:none; }
 .livecat.on{ opacity:1; }
 .catwrap.live img{ visibility:hidden; }
@@ -514,10 +516,10 @@ html[lang="ko"] body{ word-break:keep-all; }
   if (hero && img && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     hero.addEventListener('pointermove', function (e) {
       var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      img.style.setProperty('--px', (x * 14).toFixed(1) + 'px'); img.style.setProperty('--py', (y * 10).toFixed(1) + 'px');
+      img.parentNode.style.setProperty('--px', (x * 14).toFixed(1) + 'px'); img.parentNode.style.setProperty('--py', (y * 10).toFixed(1) + 'px');
       glows.forEach(function (g, i) { g.style.setProperty('--gx', (x * (i ? 26 : -34)).toFixed(1) + 'px'); g.style.setProperty('--gy', (y * (i ? 18 : -24)).toFixed(1) + 'px'); });
     });
-    hero.addEventListener('pointerleave', function () { img.style.setProperty('--px', '0px'); img.style.setProperty('--py', '0px'); glows.forEach(function (g) { g.style.setProperty('--gx', '0px'); g.style.setProperty('--gy', '0px'); }); });
+    hero.addEventListener('pointerleave', function () { img.parentNode.style.setProperty('--px', '0px'); img.parentNode.style.setProperty('--py', '0px'); glows.forEach(function (g) { g.style.setProperty('--gx', '0px'); g.style.setProperty('--gy', '0px'); }); });
   }
   // 方向感知悬停：墨色从指针进来的那一边铺进来，从离开的那一边退出去
   var side = function (el, e) { var r = el.getBoundingClientRect(), d = [e.clientX - r.left, r.right - e.clientX, e.clientY - r.top, r.bottom - e.clientY], k = d.indexOf(Math.min.apply(null, d)); return [[-101, 0], [101, 0], [0, -101], [0, 101]][k]; };
@@ -538,7 +540,7 @@ html[lang="ko"] body{ word-break:keep-all; }
   lang = lang === 'zh-tw' ? 'tw' : lang.indexOf('zh') === 0 ? 'zh' : /^(ja|ko|en)$/.test(lang) ? lang : 'en';
   addEventListener('message', function (e) {
     if (e.origin !== ORIGIN || !e.data || e.data.kuroneko !== 'ready' || live) return;
-    live = true; fr.hidden = false; wrap.classList.add('live'); requestAnimationFrame(function () { fr.classList.add('on'); });
+    live = true; fr.hidden = false; setTimeout(function () { requestAnimationFrame(function () { fr.classList.add('on'); setTimeout(function () { wrap.classList.add('live'); }, 650); }); }, Math.max(0, 1400 - performance.now()));   // 等静态图的入场动画走完再换
   });
   fr.src = ORIGIN + '/downloads/embed/cat.html?lang=' + lang;
   setTimeout(function () { if (!live) { fr.removeAttribute('src'); fr.hidden = true; } }, 8000);
