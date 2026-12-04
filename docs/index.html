@@ -68,9 +68,11 @@ a{color:inherit}
 .catwrap img{ width:min(360px,86%); height:auto; filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); }
 /* 活的小猫（作者服务器上的网页版，原版）：连上了才替换静态图；眼睛跟鼠标、爪子跟打字 */
 .catwrap{ position:relative; }
-.livecat{ width:min(420px,96%); aspect-ratio:8/7; border:0; background:transparent; display:block; opacity:0; transition:opacity .6s ease; }
+/* 叠在静态图正上方，不占位置：没连上时静态图一直在原位，不会被挤到中间 */
+.livecat{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(420px,100%); aspect-ratio:8/7; border:0; background:transparent; display:block; opacity:0; pointer-events:none; transition:opacity .6s ease; }
+.livecat[hidden]{ display:none; }
 .livecat.on{ opacity:1; }
-.catwrap.live img{ display:none; }
+.catwrap.live img{ visibility:hidden; }
 
 /* ---------- 下载 ---------- */
 .dl{ position:relative; z-index:2; margin-top:30px; }
