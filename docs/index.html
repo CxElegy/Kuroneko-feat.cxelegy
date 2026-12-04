@@ -530,32 +530,36 @@ html[lang="ko"] body{ word-break:keep-all; }
   });
 })();
 
-// 活的小猫：作者服务器上的网页版（原版，不开特效）。8 秒内连上就换掉静态图；鼠标位置和按键码用 postMessage 递给它
-// （只在浏览器里传给小猫看，不发到任何地方、不记录）。连不上（比如服务器关着）就一直用静态图。
+// 活的小猫：网页版（原版，不开特效）压缩混淆后放在本站 cat/ 里，同站嵌进来，不靠作者服务器。
+// 小猫准备好就在一帧里换掉静态图（不交叉淡入，免得叠出残影）；换之前不给它递鼠标和按键，换上那一刻还是静态图的姿势。
+// 鼠标位置和按键码只在浏览器里交给小猫看，不发到任何地方、不记录。8 秒还没好就一直用静态图。
 (function () {
   var wrap = document.querySelector('.catwrap'), fr = document.querySelector('.livecat');
   if (!wrap || !fr || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ORIGIN = 'https://elegy.tailc8cfff.ts.net:8443', live = false, shown = false;
+  var shown = false, cat = null;
   var lang = (document.documentElement.lang || 'zh').toLowerCase();
-  lang = lang === 'zh-tw' ? 'tw' : lang.indexOf('zh') === 0 ? 'zh' : /^(ja|ko|en)$/.test(lang) ? lang : 'en';
-  addEventListener('message', function (e) {
-    if (e.origin !== ORIGIN || !e.data || e.data.kuroneko !== 'ready' || live) return;
-    // 一帧里换：活猫显示、静态图藏起来同时发生，不交叉淡入（两只姿势不同，叠着会有残影）。
-    // 换之前不给活猫递鼠标和按键，换上去那一刻它还是静态图的姿势
-    live = true; fr.hidden = false;
-    setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { fr.classList.add('on'); wrap.classList.add('live'); shown = true; }); }); }, Math.max(0, 1400 - performance.now()));
-  });
-  fr.src = ORIGIN + '/downloads/embed/cat.html?lang=' + lang;
-  setTimeout(function () { if (!live) { fr.removeAttribute('src'); fr.hidden = true; } }, 8000);
-  var send = function (m) { if (shown && fr.contentWindow) fr.contentWindow.postMessage(m, ORIGIN); };
+  lang = lang.indexOf('zh') === 0 ? 'zh' : /^(ja|ko|en)$/.test(lang) ? lang : 'en';
+  fr.hidden = false;
+  fr.src = 'cat/?auto=0&fx=0&coat=black&zoom=0.86&lang=' + lang;
+  var t0 = performance.now(), wait = setInterval(function () {
+    var w = null; try { w = fr.contentWindow; } catch (e) { /* 同站，不会发生 */ }
+    if (w && w.Cat && w.document.readyState === 'complete') {
+      clearInterval(wait); cat = w;
+      // 等它画出头两帧、静态图的入场动画也走完，再一帧里换
+      setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { fr.classList.add('on'); wrap.classList.add('live'); shown = true; }); }); }, Math.max(150, 1400 - performance.now()));
+    } else if (performance.now() - t0 > 8000) { clearInterval(wait); fr.removeAttribute('src'); fr.hidden = true; }
+  }, 80);
   var px = 0, py = 0, queued = false;
   addEventListener('pointermove', function (e) {
-    px = e.clientX; py = e.clientY; if (queued) return; queued = true;
-    requestAnimationFrame(function () { queued = false; var r = fr.getBoundingClientRect(); send({ kuroneko: 'move', x: px - r.left, y: py - r.top }); });
+    px = e.clientX; py = e.clientY; if (!shown || queued) return; queued = true;
+    requestAnimationFrame(function () {
+      queued = false; var r = fr.getBoundingClientRect();
+      cat.dispatchEvent(new cat.PointerEvent('pointermove', { clientX: px - r.left, clientY: py - r.top, pointerType: 'mouse', bubbles: true }));
+    });
   }, { passive: true });
   var typing = function (e) { var t = e.target; return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); };
-  addEventListener('keydown', function (e) { if (!e.repeat && !typing(e) && e.code) send({ kuroneko: 'key', code: e.code, down: true }); });
-  addEventListener('keyup', function (e) { if (!typing(e) && e.code) send({ kuroneko: 'key', code: e.code, down: false }); });
+  addEventListener('keydown', function (e) { if (shown && !e.repeat && !typing(e) && e.code) cat.Cat.press(e.code); });
+  addEventListener('keyup', function (e) { if (shown && !typing(e) && e.code) cat.Cat.release(e.code); });
 })();
 </script>
 
