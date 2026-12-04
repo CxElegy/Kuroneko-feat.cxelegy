@@ -60,6 +60,8 @@ Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시
 
 먼저 <b><a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ko">브라우저에서 체험</a></b>해 볼 수도 있어요. 설치 없이 같은 고양이가 함께 타이핑해요(오리지널·슈퍼 사이어인·반딧불이 세 가지 효과).
 
+중국 본토에서는 **[CNB 미러](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**(Tencent Cloud, 로그인 없이, 같은 설치 파일)를 쓸 수 있어요.
+
 **[다운로드 페이지 열기](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ko)**, 또는 아래 파일을 바로 받으세요. 현재 버전은 **v0.3.10**([모든 릴리스](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases))이에요.
 
 | 시스템 | 다운로드 |

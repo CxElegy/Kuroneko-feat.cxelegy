@@ -60,6 +60,8 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 **[Try it in your browser](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=en)** first: no install, the same cat typing along with you (Original, Super Saiyan and Fireflies effects).
 
+In mainland China, use the **[CNB mirror](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)** (Tencent Cloud, no login needed; the same installers).
+
 **[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.10** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
 | System | Download |
