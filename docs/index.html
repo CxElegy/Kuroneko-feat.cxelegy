@@ -70,7 +70,7 @@ a{color:inherit}
 .catwrap{ position:relative; }
 /* 叠在静态图正上方，不占位置：没连上时静态图一直在原位，不会被挤到中间 */
 .livecat{ position:absolute; left:50%; top:50%; transform:translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px))); width:min(360px,86%); aspect-ratio:8/7; border:0; background:transparent; display:block; opacity:0; pointer-events:none;
-  filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); transition:opacity .6s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+  filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); transition:transform .5s cubic-bezier(.2,.8,.2,1); }
 /* 大小、位置和静态图完全一样（同宽、同比例、zoom 对齐过），淡入完了再藏静态图，换的时候看不出跳 */
 .livecat[hidden]{ display:none; }
 .livecat.on{ opacity:1; }
@@ -535,16 +535,19 @@ html[lang="ko"] body{ word-break:keep-all; }
 (function () {
   var wrap = document.querySelector('.catwrap'), fr = document.querySelector('.livecat');
   if (!wrap || !fr || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ORIGIN = 'https://elegy.tailc8cfff.ts.net:8443', live = false;
+  var ORIGIN = 'https://elegy.tailc8cfff.ts.net:8443', live = false, shown = false;
   var lang = (document.documentElement.lang || 'zh').toLowerCase();
   lang = lang === 'zh-tw' ? 'tw' : lang.indexOf('zh') === 0 ? 'zh' : /^(ja|ko|en)$/.test(lang) ? lang : 'en';
   addEventListener('message', function (e) {
     if (e.origin !== ORIGIN || !e.data || e.data.kuroneko !== 'ready' || live) return;
-    live = true; fr.hidden = false; setTimeout(function () { requestAnimationFrame(function () { fr.classList.add('on'); setTimeout(function () { wrap.classList.add('live'); }, 650); }); }, Math.max(0, 1400 - performance.now()));   // 等静态图的入场动画走完再换
+    // 一帧里换：活猫显示、静态图藏起来同时发生，不交叉淡入（两只姿势不同，叠着会有残影）。
+    // 换之前不给活猫递鼠标和按键，换上去那一刻它还是静态图的姿势
+    live = true; fr.hidden = false;
+    setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { fr.classList.add('on'); wrap.classList.add('live'); shown = true; }); }); }, Math.max(0, 1400 - performance.now()));
   });
   fr.src = ORIGIN + '/downloads/embed/cat.html?lang=' + lang;
   setTimeout(function () { if (!live) { fr.removeAttribute('src'); fr.hidden = true; } }, 8000);
-  var send = function (m) { if (live && fr.contentWindow) fr.contentWindow.postMessage(m, ORIGIN); };
+  var send = function (m) { if (shown && fr.contentWindow) fr.contentWindow.postMessage(m, ORIGIN); };
   var px = 0, py = 0, queued = false;
   addEventListener('pointermove', function (e) {
     px = e.clientX; py = e.clientY; if (queued) return; queued = true;
