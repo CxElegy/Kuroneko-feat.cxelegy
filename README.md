@@ -4,7 +4,7 @@
 
 <h1 align="center">Kuroneko <sub><sup>feat. cxelegy</sup></sub></h1>
 
-<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
 <p align="center">A 3D black cat that floats transparently on your desktop. You type, it types along; you move the mouse, it looks up.</p>
 
@@ -46,7 +46,7 @@ Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](
 | **Put it anywhere** | Drag it wherever you like, or let clicks pass through |
 | **Cat Corner** | Open one card pack a day to meet someone else's cat, collect them in the album, like the ones you drew, and add up to three of your own cats (from the desktop or by scanning a QR code with your phone). Cards level up as they collect likes |
 | **One-click update** | When a new version is out, one click downloads it, installs it and restarts the cat (Windows; on macOS it opens the download page) |
-| **Four languages** | English · 简体中文 · 日本語 · 한국어, following your system language (English for everything else) |
+| **Five languages** | English · 简体中文 · 繁體中文 · 日本語 · 한국어, following your system language (English for everything else) |
 
 ## Privacy
 
@@ -62,13 +62,13 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 In mainland China, use the **[CNB mirror](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)** (Tencent Cloud, no login needed; the same installers).
 
-**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.10** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.11** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
 | System | Download |
 |---|---|
-| **Windows 10 / 11** (64-bit) | [Windows-Kuroneko-0.3.10.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe) |
-| **macOS · Apple Silicon** | [macOS-AppleSilicon-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg) |
-| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg) |
+| **Windows 10 / 11** (64-bit) | [Windows-Kuroneko-0.3.11.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.11/Windows-Kuroneko-0.3.11.exe) |
+| **macOS · Apple Silicon** | [macOS-AppleSilicon-Kuroneko-0.3.11.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.11/macOS-AppleSilicon-Kuroneko-0.3.11.dmg) |
+| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.11.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.11/macOS-Intel-Kuroneko-0.3.11.dmg) |
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 

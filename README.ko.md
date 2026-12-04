@@ -4,7 +4,7 @@
 
 <h1 align="center">Kuroneko <sub><sup>feat. cxelegy</sup></sub></h1>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
 
 <p align="center">바탕화면 위에 투명하게 떠 있는 3D 검은 고양이. 타이핑하면 같이 두드리고, 마우스를 움직이면 눈으로 따라와요.</p>
 
@@ -46,7 +46,7 @@ Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시
 | **원하는 곳에** | 드래그해서 어디든 둘 수 있고, 클릭이 통과하게 할 수도 있어요 |
 | **고양이 코너** | 하루에 한 팩을 열어 다른 사람 집 고양이를 만나요. 도감에 모으고, 뽑은 고양이에게 좋아요를 누를 수 있어요. 우리 집 고양이도 최대 3마리까지 등록할 수 있어요(PC에서 올리거나 휴대폰으로 QR 코드를 찍어서). 좋아요가 모이면 카드 등급이 올라가요 |
 | **원클릭 업데이트** | 새 버전이 나오면 한 번 클릭으로 다운로드·설치·재시작까지 자동으로 해요(Windows. macOS는 다운로드 페이지를 열어요) |
-| **4개 언어** | English · 简体中文 · 日本語 · 한국어. 시스템 언어를 따라가요(그 밖의 언어는 영어) |
+| **5개 언어** | English · 简体中文 · 繁體中文 · 日本語 · 한국어. 시스템 언어를 따라가요(그 밖의 언어는 영어) |
 
 ## 개인정보
 
@@ -62,13 +62,13 @@ Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시
 
 중국 본토에서는 **[CNB 미러](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**(Tencent Cloud, 로그인 없이, 같은 설치 파일)를 쓸 수 있어요.
 
-**[다운로드 페이지 열기](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ko)**, 또는 아래 파일을 바로 받으세요. 현재 버전은 **v0.3.10**([모든 릴리스](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases))이에요.
+**[다운로드 페이지 열기](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ko)**, 또는 아래 파일을 바로 받으세요. 현재 버전은 **v0.3.11**([모든 릴리스](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases))이에요.
 
 | 시스템 | 다운로드 |
 |---|---|
-| **Windows 10 / 11** (64비트) | [Windows-Kuroneko-0.3.10.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe) |
-| **macOS · Apple 실리콘** | [macOS-AppleSilicon-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg) |
-| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.10.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg) |
+| **Windows 10 / 11** (64비트) | [Windows-Kuroneko-0.3.11.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.11/Windows-Kuroneko-0.3.11.exe) |
+| **macOS · Apple 실리콘** | [macOS-AppleSilicon-Kuroneko-0.3.11.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.11/macOS-AppleSilicon-Kuroneko-0.3.11.dmg) |
+| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.11.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.11/macOS-Intel-Kuroneko-0.3.11.dmg) |
 
 Windows는 파일을 실행하고 설치 안내를 따라 주세요. macOS는 dmg를 열고 앱을 "응용 프로그램" 폴더로 끌어다 놓으세요.
 
