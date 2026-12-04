@@ -240,7 +240,7 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM3 12.5h7.5v7.1L3 18.5zM11.5 4.3 21 3v8.5h-9.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
             <span data-i18n="dlWin">下载安装器</span>
           </a>
-          <a class="btn btn-ghost mirror" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe" rel="noopener">国内下载</a>
+          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/Windows-Kuroneko-0.3.10.exe" rel="noopener">国内下载</a>
         </div>
         <div class="card">
           <div class="os" data-i18n="osArm">macOS · Apple 芯片</div>
@@ -250,7 +250,7 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
             <span data-i18n="dlMac">下载</span>
           </a>
-          <a class="btn btn-ghost mirror" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
+          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
         </div>
         <div class="card">
           <div class="os" data-i18n="osIntel">macOS · Intel 芯片</div>
@@ -260,7 +260,7 @@ html[lang="ko"] body{ word-break:keep-all; }
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
             <span data-i18n="dlMac">下载</span>
           </a>
-          <a class="btn btn-ghost mirror" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
+          <a class="btn btn-ghost mirror" href="https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" rel="noopener">国内下载</a>
         </div>
       </div>
       <p class="mirror-note">GitHub 打不开或者很慢时，点「国内下载」：打开页面时会自动试几条线路，选你这边能连上、最快的一条（同一个安装包）。想手动换的话，作者自己服务器上的备用地址（比较慢，支持断点续传）：<a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/Windows-Kuroneko-0.3.10.exe" download>Windows</a> · <a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-AppleSilicon-Kuroneko-0.3.10.dmg" download>Mac（M 芯片）</a> · <a href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.3.10/macOS-Intel-Kuroneko-0.3.10.dmg" download>Mac（Intel）</a></p>
@@ -473,7 +473,8 @@ html[lang="ko"] body{ word-break:keep-all; }
 // 测的是用户自己的网络，所以某个地方打不开加速代理的人，会自动换到下一条。
 (function () {
   const GH = 'https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/';
-  const LINES = [   // 优先顺序。以后加国内服务器（比如 Gitee）放最前面
+  const LINES = [   // 优先顺序：CNB（腾讯云原生构建，国内、免登录）→ ghfast → 作者服务器
+    { name: 'cnb', url: (tag, file) => 'https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/' + tag + '/' + file, wait: 5000 },
     { name: 'ghfast', url: (tag, file) => 'https://ghfast.top/' + GH + tag + '/' + file, wait: 5000 },
     { name: 'self', url: (tag, file) => 'https://elegy.tailc8cfff.ts.net:8443/downloads/' + tag + '/' + file, wait: 8000 },
   ];
