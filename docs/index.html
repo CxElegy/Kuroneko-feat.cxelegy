@@ -156,6 +156,11 @@ footer .sp{flex:1}
 footer a{ color:var(--mut); text-decoration:none; font-weight:600; }
 footer a:hover{ color:var(--ink); }
 
+/* 宽屏：四个标签排成一行（可以伸到小猫那一栏下面），小猫靠右一点（店长 2026-12-04） */
+@media (min-width:900px){
+  .pills{ flex-wrap:nowrap; width:max-content; position:relative; z-index:3; }
+  .catwrap{ justify-content:flex-end; }
+}
 @media (max-width:760px){
   .hero-grid{ grid-template-columns:1fr; gap:6px; }
   .catwrap{ order:-1; }
