@@ -29,7 +29,7 @@ jobs:
       - name: list groups and repos
         env: { T: '${{ secrets.CNB_TOKEN }}' }
         run: |
-          h=(-H "Authorization: Bearer $T" -H "Accept: application/vnd.cnb.api+json")
+          T=$(printf %s "$T" | tr -d '[:space:]'); h=(-H "Authorization: Bearer $T" -H "Accept: application/vnd.cnb.api+json")
           echo "== /user"; curl -s "${h[@]}" https://api.cnb.cool/user | jq '{username, nickname}' || true
           echo "== /user/groups"; curl -s "${h[@]}" "https://api.cnb.cool/user/groups?page_size=50" | jq '[.[]? | {path, name, slug}]' || true
           echo "== /user/repos"; curl -s "${h[@]}" "https://api.cnb.cool/user/repos?page_size=50" | jq '[.[]? | {path, name, visibility_level}]' || true
@@ -48,7 +48,9 @@ jobs:
         env: { T: '${{ secrets.CNB_TOKEN }}', REPO: '${{ inputs.repo }}' }
         run: |
           set -euo pipefail
-          remote="https://cnb:${T}@cnb.cool/${REPO}.git"
+          # 令牌前后可能带着复制时的空格 / 换行，里面也可能有要转义的字符：先去空白再按 URL 转义（2026-12-05 粘贴进公开仓库后 git 报 Malformed URL）
+          T=$(printf %s "$T" | tr -d '[:space:]'); enc=$(jq -rn --arg t "$T" '$t|@uri')
+          remote="https://cnb:${enc}@cnb.cool/${REPO}.git"
           if git ls-remote --heads "$remote" main | grep -q main; then echo "main exists"; exit 0; fi
           mkdir seed && cd seed && git init -q -b main
           {
@@ -67,6 +69,7 @@ jobs:
         env: { T: '${{ secrets.CNB_TOKEN }}', TAG: '${{ inputs.tag }}', REPO: '${{ inputs.repo }}' }
         run: |
           set -euo pipefail
+          T=$(printf %s "$T" | tr -d '[:space:]')
           api=https://api.cnb.cool
           auth=(-H "Authorization: Bearer $T")
           acc=(-H "Accept: application/vnd.cnb.api+json")
