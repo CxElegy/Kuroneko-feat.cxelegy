@@ -1,0 +1,102 @@
+# 把公开仓库某个版本的三个安装包同步到 CNB（cnb.cool，腾讯云原生构建）的 Release，给国内用户免登录下载。
+# 令牌在仓库 Secret CNB_TOKEN 里（店长自己建的，权限 repo-release:rw），这里只用不打印。
+# 手动跑：Actions → cnb-sync → Run workflow；mode=discover 只列出令牌能看到的组织 / 仓库（找仓库名用），mode=publish 才上传。
+name: cnb-sync
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: discover | publish
+        default: discover
+      tag:
+        description: 版本 tag，例如 v0.3.10（publish 用）
+        default: ''
+      repo:
+        description: CNB 仓库，例如 cxelegy/Kuroneko（publish 用）
+        default: ''
+  workflow_call:
+    inputs:
+      tag: { type: string, required: true }
+      repo: { type: string, required: true }
+    secrets:
+      CNB_TOKEN: { required: true }
+
+jobs:
+  discover:
+    if: inputs.mode == 'discover'
+    runs-on: ubuntu-latest
+    steps:
+      - name: list groups and repos
+        env: { T: '${{ secrets.CNB_TOKEN }}' }
+        run: |
+          h=(-H "Authorization: Bearer $T" -H "Accept: application/vnd.cnb.api+json")
+          echo "== /user"; curl -s "${h[@]}" https://api.cnb.cool/user | jq '{username, nickname}' || true
+          echo "== /user/groups"; curl -s "${h[@]}" "https://api.cnb.cool/user/groups?page_size=50" | jq '[.[]? | {path, name, slug}]' || true
+          echo "== /user/repos"; curl -s "${h[@]}" "https://api.cnb.cool/user/repos?page_size=50" | jq '[.[]? | {path, name, visibility_level}]' || true
+
+  publish:
+    if: inputs.mode != 'discover'   # 被 desktop-build 调用时没有 mode（event_name 是调用方的 push），所以只排除 discover
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch installers from the public GitHub release
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
+        run: |
+          mkdir dl && cd dl
+          gh release download "$TAG" --repo CxElegy/Kuroneko-feat.cxelegy --pattern '*.exe' --pattern '*.dmg'
+          ls -la
+      - name: make sure the CNB repo has a main branch
+        env: { T: '${{ secrets.CNB_TOKEN }}', REPO: '${{ inputs.repo }}' }
+        run: |
+          set -euo pipefail
+          remote="https://cnb:${T}@cnb.cool/${REPO}.git"
+          if git ls-remote --heads "$remote" main | grep -q main; then echo "main exists"; exit 0; fi
+          mkdir seed && cd seed && git init -q -b main
+          {
+            echo "# Kuroneko (feat. cxelegy)"
+            echo
+            echo "国内下载镜像：安装包在 Releases 里，免登录下载。"
+            echo
+            echo "源头：https://github.com/CxElegy/Kuroneko-feat.cxelegy"
+            echo "下载页：https://cxelegy.github.io/Kuroneko-feat.cxelegy/"
+          } > README.md
+          git -c user.name=cxelegy -c user.email=noreply@cnb.cool add README.md
+          git -c user.name=cxelegy -c user.email=noreply@cnb.cool commit -q -m "README"
+          git push -q "$remote" main
+          echo "seeded main"
+      - name: create CNB release and upload
+        env: { T: '${{ secrets.CNB_TOKEN }}', TAG: '${{ inputs.tag }}', REPO: '${{ inputs.repo }}' }
+        run: |
+          set -euo pipefail
+          api=https://api.cnb.cool
+          auth=(-H "Authorization: Bearer $T")
+          acc=(-H "Accept: application/vnd.cnb.api+json")
+          # 已有同名 release 就沿用，没有就建（tag 不存在时 CNB 会基于默认分支自动建）
+          rel=$(curl -s "${auth[@]}" "${acc[@]}" "$api/$REPO/-/releases/tags/$TAG" || true)
+          id=$(echo "$rel" | jq -r '.id // empty' 2>/dev/null || true)
+          if [ -z "$id" ]; then
+            body=$(jq -n --arg t "$TAG" '{tag_name:$t, name:("Kuroneko " + $t), body:"Kuroneko 安装包（GitHub Release 的同步镜像）。Windows 选 .exe，Mac M 芯片选 AppleSilicon，Intel Mac 选 Intel。", make_latest:"true", target_commitish:"main"}')
+            rel=$(curl -s "${auth[@]}" "${acc[@]}" -H "Content-Type: application/json" -X POST "$api/$REPO/-/releases" -d "$body")
+            id=$(echo "$rel" | jq -r '.id // empty')
+          fi
+          [ -n "$id" ] || { echo "release create failed: $rel"; exit 1; }
+          echo "release id $id"
+          for f in dl/*; do
+            n=$(basename "$f"); size=$(stat -c %s "$f")
+            up=$(curl -s "${auth[@]}" -H "Accept: application/json" -H "Content-Type: application/json" -X POST "$api/$REPO/-/releases/$id/asset-upload-url" \
+                 -d "$(jq -n --arg n "$n" --argjson s "$size" '{asset_name:$n, size:$s, overwrite:true, ttl:0}')")
+            url=$(echo "$up" | jq -r '.upload_url // empty'); verify=$(echo "$up" | jq -r '.verify_url // empty')
+            [ -n "$url" ] || { echo "upload-url failed for $n: $up"; exit 1; }
+            curl -sf -X PUT -T "$f" "$url" -o /dev/null
+            # 确认：verify_url 是完整地址就直接 POST，否则当作 API 路径
+            case "$verify" in http*) v="$verify" ;; *) v="$api$verify" ;; esac
+            curl -sf "${auth[@]}" "${acc[@]}" -X POST "$v" -o /dev/null || { echo "confirm failed for $n ($verify)"; exit 1; }
+            echo "uploaded $n ($size bytes)"
+          done
+      - name: anonymous download check
+        env: { TAG: '${{ inputs.tag }}', REPO: '${{ inputs.repo }}' }
+        run: |
+          for f in dl/*; do
+            n=$(basename "$f"); want=$(sha256sum "$f" | cut -d' ' -f1)
+            got=$(curl -sfL "https://cnb.cool/$REPO/-/releases/download/$TAG/$n" | sha256sum | cut -d' ' -f1)
+            [ "$got" = "$want" ] && echo "OK  $n" || { echo "MISMATCH $n"; exit 1; }
+          done

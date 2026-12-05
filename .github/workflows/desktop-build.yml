@@ -1,0 +1,159 @@
+# 打 Kuroneko 的安装包（Windows + macOS），在这个公开仓库里跑（2026-12-05 起）。
+# 为什么在这里：公开仓库用 GitHub 的标准构建机免费、不限量；私有仓库每月只有 $12 的额度，Mac 按 10 倍算，几次就用完。
+# 源码还在私有仓库 CxElegy/typing-cat-cxelegy：用只读的部署钥匙（Secret SRC_DEPLOY_KEY）取下来打包，源码不进这个仓库。
+# 只能手动启动（Actions → desktop-build → Run workflow），别人的 fork / PR 拿不到 Secrets：
+#   ref = 私有仓库里要打包的 tag 或分支（例如 v0.3.14）；publish = true 才发布到本仓库的 Releases，并同步到 CNB。
+# 日志是公开的：不要在步骤里打印源码或 Secrets。
+name: desktop-build
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 私有仓库里要打包的 tag 或分支（例如 v0.3.14 / desktop-app）
+        required: true
+      publish:
+        description: 发布到 Releases（true）还是只打包测试（false）
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 两个 Mac 包分开、各在自己的 CPU 上打：字节码和 CPU 绑定，Intel 包以前是在 Apple 芯片机器上用 Rosetta 编 / 测的，
+          # CI 里过了、真 Intel 机器上照样 cachedDataRejected（0.3.11 测试用户）。现在 Intel 包在真 Intel 机器（macos-15-intel）上编、上测。
+          - os: macos-latest
+            args: --mac
+            macarch: arm64
+          - os: macos-15-intel
+            args: --mac
+            macarch: x64
+          - os: windows-latest
+            args: --win
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GH_TOKEN: ${{ github.token }}   # 发布到本仓库的 Releases 用本仓库自己的令牌
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CxElegy/typing-cat-cxelegy
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SRC_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-fund --no-audit
+      - run: node node_modules/electron/install.js
+      # 加固：删注释 + 混淆（build/pack），再把壳编成 V8 字节码（必须在 electron 下跑）
+      - run: node desktop/tools/protect.js
+      - run: npx electron desktop/tools/compile-bytecode.js
+        env:
+          # Intel Mac 包多带一份混淆 JS：字节码被某些 Intel Mac 拒绝时（2015 款 iMac + macOS 12）改用它，保证能打开
+          KURONEKO_FALLBACK: ${{ matrix.macarch == 'x64' && '1' || '' }}
+      # 打 tag 时发布到公开仓库 Releases；手动触发只构建不发布
+      # 冒烟测试（发布之前）：先只打目录版，真的启动一次；主进程字节码加载成功会写标记文件（KURONEKO_SMOKE，见 main.js）
+      - if: runner.os != 'macOS'
+        shell: bash
+        run: |
+          npx electron-builder --win --dir --publish never
+          m="$RUNNER_TEMP/smoke-win.txt"; rm -f "$m"
+          KURONEKO_SMOKE="$m" ./dist/win-unpacked/Kuroneko.exe & pid=$!
+          for i in $(seq 1 60); do [ -f "$m" ] && break; sleep 1; done
+          kill $pid 2>/dev/null || true
+          [ -f "$m" ] && cat "$m" || { echo "SMOKE FAIL: Windows 包启动不了（主进程没跑到）"; exit 1; }
+      - if: runner.os != 'macOS'
+        run: npx electron-builder ${{ matrix.args }} --publish ${{ inputs.publish && 'always' || 'never' }}
+      # macOS：两个架构的 dmg 一起打时 hdiutil detach 会抢磁盘映像失败（v0.2.0 发布时连挂两次），所以一个一个顺序打，失败自动重试
+      - if: runner.os == 'macOS'
+        shell: bash
+        env:
+          PUB: ${{ inputs.publish && 'always' || 'never' }}
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          # 文件名前面标系统（用户 2026-12-01）：macOS-AppleSilicon-… / macOS-Intel-…；Windows 的在 package.json 里（Windows-Kuroneko-版本.exe）
+          set -e
+          arch=${{ matrix.macarch }}
+          label=AppleSilicon; [ "$arch" = x64 ] && label=Intel
+          uname -m
+          # 签名（2026-12-04）：用一张固定的自签证书（Secrets 里的 MAC_CERT_P12），不再是每版都变的 ad-hoc。
+          # 这样 Mac 认得每一版都是同一个 Kuroneko，升级以后「辅助功能」权限还在（mac-tcc 实测：ad-hoc 升级后丢，固定证书保留）。
+          # 证书不要换：换了，用户升级后权限又会失效。备份在作者电脑上。打开时「无法验证开发者」的提示照旧（那要付费的开发者账号）。
+          ID="Kuroneko (cxelegy) Code Signing"; KC="$RUNNER_TEMP/sign.keychain-db"; KP=$(openssl rand -hex 16)
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/sign.p12"
+          security create-keychain -p "$KP" "$KC"; security set-keychain-settings "$KC"; security unlock-keychain -p "$KP" "$KC"
+          security import "$RUNNER_TEMP/sign.p12" -k "$KC" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$KC" >/dev/null
+          openssl pkcs12 -in "$RUNNER_TEMP/sign.p12" -passin env:MAC_CERT_PASSWORD -nokeys -legacy 2>/dev/null > "$RUNNER_TEMP/sign.pem" || openssl pkcs12 -in "$RUNNER_TEMP/sign.p12" -passin env:MAC_CERT_PASSWORD -nokeys > "$RUNNER_TEMP/sign.pem"
+          sudo security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain "$RUNNER_TEMP/sign.pem"
+          rm -f "$RUNNER_TEMP/sign.p12"
+          security find-identity -v -p codesigning "$KC" | grep -q "$ID" || { echo "签名证书没装上"; exit 1; }
+          {
+            # 冒烟测试（发布之前）：先只打 .app，真的启动一次，主进程跑起来会写标记文件
+            npx electron-builder --mac dir:$arch --publish never
+            want=arm64; [ "$arch" = x64 ] && want=x86_64; app=""
+            for a in dist/mac*/Kuroneko.app; do if file "$a/Contents/MacOS/Kuroneko" | grep -q "$want"; then app="$a"; fi; done
+            [ -n "$app" ] || { echo "找不到 $arch 的 Kuroneko.app"; ls -d dist/mac*; exit 1; }
+            codesign --force --deep --sign "$ID" --keychain "$KC" "$app"
+            codesign --verify --deep --strict "$app"
+            codesign -d -r- "$app" 2>&1 | grep designated
+            codesign -d -r- "$app" 2>&1 | grep -qE 'certificate (leaf|root)' || { echo "签名不对：还是 ad-hoc"; exit 1; }
+            m="$RUNNER_TEMP/smoke-$arch.txt"; rm -f "$m"
+            KURONEKO_SMOKE="$m" "$app/Contents/MacOS/Kuroneko" & pid=$!
+            for i in $(seq 1 90); do [ -f "$m" ] && break; sleep 1; done
+            # 截一张桌面（虚拟机有图形界面），上传到这次运行的 Artifacts，能亲眼看到小猫出来没有
+            if [ -f "$m" ]; then sleep 8; mkdir -p dist/shots; screencapture -x "dist/shots/mac-$arch.png" || true; fi
+            kill $pid 2>/dev/null || true
+            [ -f "$m" ] && cat "$m" || { echo "SMOKE FAIL: macOS $label 包启动不了（主进程没跑到，多半是字节码和 CPU 对不上）"; exit 1; }
+            set +e
+            for try in 1 2 3; do
+              npx electron-builder --mac dmg:$arch --prepackaged "$app" --publish "$PUB" "-c.mac.identity=null" "-c.mac.artifactName=macOS-$label-Kuroneko-\${version}.\${ext}" && break
+              [ "$try" = 3 ] && exit 1
+              echo "第 $try 次失败，20 秒后重试"; sleep 20
+            done
+            # dmg 里的 app 也要是这张证书签的（electron-builder 不能把它改回 ad-hoc）
+            set -e
+            dmg=$(ls dist/macOS-$label-Kuroneko-*.dmg | head -1); hdiutil attach -nobrowse -mountpoint /tmp/kdmg "$dmg" >/dev/null
+            codesign -d -r- /tmp/kdmg/Kuroneko.app 2>&1 | grep designated
+            ok=$(codesign -d -r- /tmp/kdmg/Kuroneko.app 2>&1 | grep -cE 'certificate (leaf|root)' || true); hdiutil detach /tmp/kdmg >/dev/null
+            [ "$ok" = 1 ] || { echo "dmg 里的 app 签名不对"; exit 1; }
+          }
+      # 发布后清掉自动更新用的 blockmap / yml，保持 Release 只有安装包（仅打 tag 时）
+      - if: inputs.publish
+        shell: bash
+        env:
+          TAG: ${{ inputs.ref }}
+        run: |
+          repo="CxElegy/Kuroneko-feat.cxelegy"
+          names=$(gh release view "$TAG" --repo "$repo" --json assets --jq '.assets[].name' | grep -E '\.blockmap$|^latest.*\.yml$' || true)
+          for n in $names; do
+            echo "删除 $n"
+            gh release delete-asset "$TAG" "$n" --repo "$repo" --yes || true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kuroneko-${{ matrix.os }}-${{ matrix.macarch || 'win' }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/latest*.yml
+            dist/shots/*.png
+          if-no-files-found: error
+          retention-days: 7
+
+  # 发布完以后，把三个安装包同步到 CNB（国内免登录下载，见 cnb-sync.yml；令牌在 Secret CNB_TOKEN）
+  cnb:
+    if: inputs.publish
+    needs: build
+    uses: ./.github/workflows/cnb-sync.yml
+    with:
+      tag: ${{ inputs.ref }}
+      repo: cxelegy/Kuroneko-feat.cxelegy
+    secrets:
+      CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
