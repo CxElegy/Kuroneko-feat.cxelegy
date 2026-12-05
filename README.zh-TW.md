@@ -36,17 +36,15 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 實�
 
 ## 功能
 
-| | |
-|---|---|
-| **跟隨打字** | 全域性鍵盤監聽，爪子落在對應鍵位，鍵帽彈出鍵名 |
-| **跟隨滑鼠** | 視線隨指標移動 |
-| **摸頭** | 指標移到頭上會眯眼 |
-| **三種特效** | 原版 · 超級賽亞人（手速越快氣焰越盛）· 螢火蟲 |
-| **可定製** | 11 種毛色、大小、描邊、滑鼠穿透、置頂、開機啟動 |
-| **自由擺放** | 拖動至任意位置，可設為點選穿透 |
-| **貓貓角** | 每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚；也可以放上自己家的貓（最多 3 只，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔 |
-| **一鍵更新** | 有新版本時點一下：下載、安裝、重新啟動全自動（Windows；macOS 會開啟下載頁） |
-| **五種語言** | 繁體中文 · 简体中文 · 日本語 · English · 한국어，跟隨系統語言（其他語言顯示英文） |
+- **跟隨打字**：全域性鍵盤監聽，爪子落在對應鍵位，鍵帽彈出鍵名
+- **跟隨滑鼠**：視線隨指標移動
+- **摸頭**：指標移到頭上會眯眼
+- **三種特效**：原版 · 超級賽亞人（手速越快氣焰越盛）· 螢火蟲
+- **可定製**：11 種毛色、大小、描邊、滑鼠穿透、置頂、開機啟動
+- **自由擺放**：拖動至任意位置，可設為點選穿透
+- **貓貓角**：每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚；也可以放上自己家的貓（最多 3 只，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔
+- **一鍵更新**：有新版本時點一下：下載、安裝、重新啟動全自動（Windows；macOS 會開啟下載頁）
+- **五種語言**：繁體中文 · 简体中文 · 日本語 · English · 한국어，跟隨系統語言（其他語言顯示英文）
 
 ## 隱私
 
@@ -64,11 +62,9 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 實�
 
 **[開啟下載頁](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=tw)**，或直接下載下面的檔案。當前版本 **v0.3.13**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
-| 系統 | 下載 |
-|---|---|
-| **Windows 10 / 11**（64 位） | [Windows-Kuroneko-0.3.13.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/Windows-Kuroneko-0.3.13.exe) |
-| **macOS · Apple 晶片** | [macOS-AppleSilicon-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-AppleSilicon-Kuroneko-0.3.13.dmg) |
-| **macOS · Intel 晶片** | [macOS-Intel-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-Intel-Kuroneko-0.3.13.dmg) |
+- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.3.13.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/Windows-Kuroneko-0.3.13.exe)
+- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-AppleSilicon-Kuroneko-0.3.13.dmg)
+- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-Intel-Kuroneko-0.3.13.dmg)
 
 Windows 版雙擊後按安裝器提示安裝；macOS 版開啟 dmg 後拖入「應用程式」。
 

@@ -36,17 +36,15 @@ Kuroneko はデスクトップペットです。[three.js](https://threejs.org) 
 
 ## 機能
 
-| | |
-|---|---|
-| **一緒にタイピング** | システム全体のキー入力に反応し、押したキーの位置に前足を置き、キーキャップに文字が浮かびます |
-| **マウスを目で追う** | ポインターの動きに合わせて視線が動きます |
-| **なでなで** | 頭にポインターを乗せると目を細めます |
-| **3 つのエフェクト** | オリジナル · スーパーサイヤ人（速く打つほどオーラが大きく）· ホタル |
-| **カスタマイズ** | 11 種類の毛色、好きなサイズ、縁取り、クリック透過、最前面表示、ログイン時に起動 |
-| **好きな場所に** | ドラッグでどこにでも置け、クリックを透過させることもできます |
-| **ねこコーナー** | 1 日 1 パック開けて、ほかの人の家の猫に出会えます。図鑑に集めて、引いた猫に「いいね」。自分の猫も最大 3 匹まで登録できます（パソコンから、またはスマホで QR コードを読み取って）。いいねが集まるとカードのランクが上がります |
-| **ワンクリック更新** | 新しいバージョンが出たら、クリック一つでダウンロード・インストール・再起動まで自動で行います（Windows。macOS ではダウンロードページを開きます） |
-| **5 言語** | English · 简体中文 · 繁體中文 · 日本語 · 한국어。システムの言語に合わせて切り替わります（それ以外の言語は英語） |
+- **一緒にタイピング**：システム全体のキー入力に反応し、押したキーの位置に前足を置き、キーキャップに文字が浮かびます
+- **マウスを目で追う**：ポインターの動きに合わせて視線が動きます
+- **なでなで**：頭にポインターを乗せると目を細めます
+- **3 つのエフェクト**：オリジナル · スーパーサイヤ人（速く打つほどオーラが大きく）· ホタル
+- **カスタマイズ**：11 種類の毛色、好きなサイズ、縁取り、クリック透過、最前面表示、ログイン時に起動
+- **好きな場所に**：ドラッグでどこにでも置け、クリックを透過させることもできます
+- **ねこコーナー**：1 日 1 パック開けて、ほかの人の家の猫に出会えます。図鑑に集めて、引いた猫に「いいね」。自分の猫も最大 3 匹まで登録できます（パソコンから、またはスマホで QR コードを読み取って）。いいねが集まるとカードのランクが上がります
+- **ワンクリック更新**：新しいバージョンが出たら、クリック一つでダウンロード・インストール・再起動まで自動で行います（Windows。macOS ではダウンロードページを開きます）
+- **5 言語**：English · 简体中文 · 繁體中文 · 日本語 · 한국어。システムの言語に合わせて切り替わります（それ以外の言語は英語）
 
 ## プライバシー
 
@@ -64,11 +62,9 @@ Kuroneko はデスクトップペットです。[three.js](https://threejs.org) 
 
 **[ダウンロードページを開く](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ja)** か、下のファイルを直接ダウンロードしてください。現在のバージョンは **v0.3.13**（[すべてのリリース](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）です。
 
-| システム | ダウンロード |
-|---|---|
-| **Windows 10 / 11**（64 ビット） | [Windows-Kuroneko-0.3.13.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/Windows-Kuroneko-0.3.13.exe) |
-| **macOS · Apple シリコン** | [macOS-AppleSilicon-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-AppleSilicon-Kuroneko-0.3.13.dmg) |
-| **macOS · Intel** | [macOS-Intel-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-Intel-Kuroneko-0.3.13.dmg) |
+- **Windows 10 / 11**（64 ビット）：[Windows-Kuroneko-0.3.13.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/Windows-Kuroneko-0.3.13.exe)
+- **macOS · Apple シリコン**：[macOS-AppleSilicon-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-AppleSilicon-Kuroneko-0.3.13.dmg)
+- **macOS · Intel**：[macOS-Intel-Kuroneko-0.3.13.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.13/macOS-Intel-Kuroneko-0.3.13.dmg)
 
 Windows はファイルを実行し、インストーラーの案内に従ってください。macOS は dmg を開き、アプリを「アプリケーション」フォルダにドラッグしてください。
 
