@@ -39,7 +39,7 @@ Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](
 - **Types along**: Listens to the keyboard system-wide; paws land on the matching keys and keycaps pop up their labels
 - **Follows the mouse**: Its eyes track your pointer
 - **Head pats**: Hover over its head and it squints
-- **Three effects**: Original · Super Saiyan (the faster you type, the bigger the aura) · Fireflies
+- **Four effects**: Original · Super Saiyan (the faster you type, the bigger the aura) · Fireflies · Metal ASCII (a chrome cat made of characters)
 - **Customizable**: 11 coats, any size, outline, click-through, always on top, launch at login
 - **Put it anywhere**: Drag it wherever you like, or let clicks pass through
 - **Cat Corner**: Open one card pack a day to meet someone else's cat, collect them in the album, like the ones you drew, and add up to three of your own cats (from the desktop or by scanning a QR code with your phone). Cards level up as they collect likes
@@ -60,11 +60,11 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 In mainland China, use the **[CNB mirror](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)** (Tencent Cloud, no login needed; the same installers).
 
-**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.3.14** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.4.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
-- **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.3.14.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.14/Windows-Kuroneko-0.3.14.exe)
-- **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.3.14.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.14/macOS-AppleSilicon-Kuroneko-0.3.14.dmg)
-- **macOS · Intel**: [macOS-Intel-Kuroneko-0.3.14.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.14/macOS-Intel-Kuroneko-0.3.14.dmg)
+- **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
+- **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)
+- **macOS · Intel**: [macOS-Intel-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-Intel-Kuroneko-0.4.0.dmg)
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 

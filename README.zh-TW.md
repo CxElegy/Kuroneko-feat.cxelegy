@@ -39,7 +39,7 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 實�
 - **跟隨打字**：全域性鍵盤監聽，爪子落在對應鍵位，鍵帽彈出鍵名
 - **跟隨滑鼠**：視線隨指標移動
 - **摸頭**：指標移到頭上會眯眼
-- **三種特效**：原版 · 超級賽亞人（手速越快氣焰越盛）· 螢火蟲
+- **四種特效**：原版 · 超級賽亞人（手速越快氣焰越盛）· 螢火蟲 · 金屬字元（鍍鉻字元拼成的小貓）
 - **可定製**：11 種毛色、大小、描邊、滑鼠穿透、置頂、開機啟動
 - **自由擺放**：拖動至任意位置，可設為點選穿透
 - **貓貓角**：每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚；也可以放上自己家的貓（最多 3 只，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔
@@ -60,17 +60,17 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 實�
 
 在中國大陸 GitHub 打不開或者下載失敗時，用大陸鏡像：**[CNB（騰訊雲原生構建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登入直接下載，和 GitHub 上是同一個安裝包。下載頁切到「简」（簡體）時，也有這條線路的按鈕。
 
-**[開啟下載頁](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=tw)**，或直接下載下面的檔案。當前版本 **v0.3.14**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[開啟下載頁](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=tw)**，或直接下載下面的檔案。當前版本 **v0.4.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
-- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.3.14.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.14/Windows-Kuroneko-0.3.14.exe)
-- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.3.14.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.14/macOS-AppleSilicon-Kuroneko-0.3.14.dmg)
-- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.3.14.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.3.14/macOS-Intel-Kuroneko-0.3.14.dmg)
+- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
+- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)
+- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-Intel-Kuroneko-0.4.0.dmg)
 
 Windows 版雙擊後按安裝器提示安裝；macOS 版開啟 dmg 後拖入「應用程式」。
 
 > 當前版本尚未進行程式碼簽名。Windows SmartScreen 可能提示「未知釋出者」，點選<b>「更多資訊」→「仍要執行」</b>即可繼續；macOS 首次開啟會被攔：先點「完成」，再到<b>「系統設定 → 隱私與安全性」</b>，拉到下面點<b>「仍要開啟」</b>，輸入開機密碼。
 >
-> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.3.14。
+> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.4.0。
 
 ## 使用
 
