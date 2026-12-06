@@ -83,12 +83,18 @@ a{color:inherit}
 .dl-head .ver{ font-size:13px; font-weight:600; color:var(--faint);
   border:1.5px solid var(--line2); border-radius:999px; padding:3px 11px; }
 .cards{ margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-/* Windows 占左半边整块，右半边上下两块放两个 Mac 版（店长 2026-12-06：一眼看出点哪个，不做下拉） */
-.cards{ grid-template-columns:1fr 1fr; }
-.card.win{ grid-row:span 2; justify-content:center; padding:28px 28px 26px; }
-.card.win .sp{ flex:0 0 auto; min-height:22px; }
-.card.win .mark{ width:52px; height:52px; color:var(--ink); margin-bottom:14px; }
+/* 一排三格：Windows 占两格宽（左对齐，按钮也靠左），右边两个 Mac 版各一个竖格（店长 2026-12-06：一眼看出点哪个，不做下拉） */
+.cards{ grid-template-columns:2fr 1fr 1fr; }
+.card.win{ padding:24px 26px 22px; }
+.card.win .mark{ width:44px; height:44px; color:var(--ink); margin-bottom:12px; }
 .card.win .os{ font-family:var(--display); font-size:24px; letter-spacing:-.01em; }
+.card.win > .btn, .card.win .alt{ align-self:flex-start; width:min(100%,340px); }
+/* 窗口窄一些时，竖格里的国内线路按钮改成一行一个，字小一号，不挤 */
+@media (max-width:1000px){
+  .cards{ grid-template-columns:1.5fr 1fr 1fr; }
+  html[lang] .card:not(.win) .alt{ grid-template-columns:1fr; }
+  .card:not(.win) .mirror{ font-size:13px; white-space:nowrap; }
+}
 .card .hint{ font-size:13.5px; font-weight:600; color:var(--ink2); margin-top:2px; }
 .card{ background:var(--card); border:1px solid var(--cardbd); border-radius:16px; padding:18px 18px 16px;
   box-shadow:0 10px 26px rgba(16,18,24,.07); display:flex; flex-direction:column; gap:3px; }
@@ -183,9 +189,9 @@ footer a:hover{ color:var(--ink); }
   .catwrap{ order:-1; }
   .catwrap img, .livecat{ width:min(280px,66%); }   /* 活猫和静态图一样大，换的时候不跳 */
   .cards{ grid-template-columns:1fr; }
-  .card.win{ grid-row:auto; padding:18px 18px 16px; }
+  .card.win{ padding:18px 18px 16px; }
   .card.win .mark{ width:36px; height:36px; margin-bottom:8px; }
-  .card.win .sp{ min-height:12px; }
+  .card.win > .btn, .card.win .alt{ align-self:stretch; width:auto; }
   .feat-grid{ grid-template-columns:1fr; }
   .privacy{ grid-template-columns:1fr; gap:14px; text-align:left; }
   .note{ grid-template-columns:1fr; }
