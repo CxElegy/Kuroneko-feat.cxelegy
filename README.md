@@ -40,9 +40,9 @@ Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](
 - **Follows the mouse**: Its eyes track your pointer
 - **Head pats**: Hover over its head and it squints
 - **Four effects**: Original · Super Saiyan (the faster you type, the bigger the aura) · Fireflies · Metal ASCII (a chrome cat made of characters)
-- **Customizable**: 11 coats, any size, outline, click-through, always on top, launch at login
+- **Customizable**: 11 coats, three sizes, outline, click-through, always on top, launch at login
 - **Put it anywhere**: Drag it wherever you like, or let clicks pass through
-- **Cat Corner**: Open one card pack a day to meet someone else's cat, collect them in the album, like the ones you drew, and add up to three of your own cats (from the desktop or by scanning a QR code with your phone). Cards level up as they collect likes
+- **Cat Corner**: Open one card pack a day to meet someone else's cat, collect them in your Cat Index, like the ones you draw, and add up to three of your own cats (from the desktop or by scanning a QR code with your phone). Cards level up as they collect likes
 - **One-click update**: When a new version is out, one click downloads it, installs it and restarts the cat (Windows; on macOS it opens the download page)
 - **Five languages**: English · 简体中文 · 繁體中文 · 日本語 · 한국어, following your system language (English for everything else)
 
