@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></p>
 
-<p align="center">デスクトップに透明に浮かぶ、3D の黒猫。あなたがタイピングすると一緒に打ち、マウスを動かすと目で追います。</p>
+<p align="center">背景なしでデスクトップにちょこんと座る、3D の黒猫。タイピングすると一緒にキーを打ち、マウスを動かすと目で追いかけます。</p>
 
 <p align="center">
   <a href="https://kuroneko.cxelegy.com/?lang=ja"><b>ダウンロード</b></a>
@@ -32,7 +32,7 @@
 
 ## 概要
 
-Kuroneko はデスクトップペットです。[three.js](https://threejs.org) でリアルタイムに描かれる 3D の黒猫が、デスクトップに透明に浮かび、キーボードとマウスの動きにその場で反応します。
+Kuroneko はデスクトップペットです。[three.js](https://threejs.org) でリアルタイムに描かれる 3D の黒猫が背景なしでデスクトップに座り、キーボードやマウスの動きにその場で反応します。
 
 ## 機能
 

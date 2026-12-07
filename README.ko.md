@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
 
-<p align="center">바탕화면 위에 투명하게 떠 있는 3D 검은 고양이. 타이핑하면 같이 두드리고, 마우스를 움직이면 눈으로 따라와요.</p>
+<p align="center">창 없이 바탕화면 위에 그대로 앉아 있는 3D 검은 고양이. 타이핑하면 같이 두드리고, 마우스를 움직이면 눈으로 따라와요.</p>
 
 <p align="center">
   <a href="https://kuroneko.cxelegy.com/?lang=ko"><b>다운로드</b></a>
@@ -32,7 +32,7 @@
 
 ## 소개
 
-Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시간 렌더링되는 3D 검은 고양이가 바탕화면 위에 투명하게 떠서, 키보드와 마우스 움직임에 바로바로 반응해요.
+Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시간 렌더링되는 3D 검은 고양이가 창 테두리 없이 바탕화면 위에 앉아, 키보드와 마우스 움직임에 바로바로 반응해요.
 
 ## 기능
 

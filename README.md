@@ -6,7 +6,7 @@
 
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
-<p align="center">A 3D black cat that floats transparently on your desktop. You type, it types along; you move the mouse, it looks up.</p>
+<p align="center">A 3D black cat that sits right on your desktop, with no window around it. You type, it types along; you move the mouse, it looks up.</p>
 
 <p align="center">
   <a href="https://kuroneko.cxelegy.com/?lang=en"><b>Download</b></a>
@@ -32,7 +32,7 @@
 
 ## About
 
-Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](https://threejs.org). It floats transparently on your desktop and reacts live to your keyboard and mouse.
+Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](https://threejs.org). It sits right on your desktop, with no window around it, and reacts live to your keyboard and mouse.
 
 ## Features
 
