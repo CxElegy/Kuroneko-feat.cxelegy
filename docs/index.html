@@ -60,7 +60,7 @@ a{color:inherit}
 .word{ font-family:var(--display); font-weight:700; font-size:clamp(52px,10vw,92px); line-height:.96; letter-spacing:-.02em;
   text-wrap:balance; }
 .feat2{ margin-top:10px; font-size:clamp(15px,2.4vw,18px); font-weight:600; color:var(--mut); }
-.tag{ margin-top:20px; font-size:clamp(17px,2.6vw,21px); color:var(--ink2); }
+.tag{ margin-top:20px; font-size:clamp(17px,2.6vw,21px); color:var(--ink2); text-wrap:balance; word-break:auto-phrase; }   /* 折行时两行一样长，不留一截短尾巴；日文按词组断（店长 2026-12-07） */
 .pills{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
 .pill{ font-size:13px; font-weight:600; color:var(--ink2); background:rgba(255,255,255,.66);
   border:1.5px solid var(--line2); border-radius:999px; padding:7px 14px; }
@@ -434,7 +434,7 @@ html[lang="ko"] body{ word-break:keep-all; }
     ja:{
       title:'Kuroneko ダウンロード',
       heroFeat:'feat. cxelegy · 黒猫',
-      heroTag:'タイピングに合わせて動く、デスクトップの黒猫。<br>画面の上にふわりと浮かんで、キーボードに向かうあなたに寄り添います。',
+      heroTag:'タイピングに合わせて動く、デスクトップの黒猫。<br>画面にふわりと浮かんで、キーボードのそばにいます。',
       pill1:'透明フローティング', pill2:'タイピング / マウスに反応', pill3:'毎日1枚、ねこカード', pill4:'キー入力は記録しません',
       heroAlt:'キーボードの上でくつろぐ黒猫 Kuroneko',
       dlTitle:'ダウンロード', dlWin:'インストーラーを入手', dlMac:'ダウンロード',
@@ -474,7 +474,7 @@ html[lang="ko"] body{ word-break:keep-all; }
     ko:{
       title:'Kuroneko 다운로드',
       heroFeat:'feat. cxelegy · 검은 고양이',
-      heroTag:'타이핑에 맞춰 움직이는 데스크톱 검은 고양이.<br>화면 위에 투명하게 떠서, 키보드 앞의 당신 곁을 지켜요.',
+      heroTag:'타이핑에 맞춰 움직이는 데스크톱 검은 고양이.<br>화면 위에 살짝 떠서 키보드 곁을 지켜요.',
       pill1:'투명 플로팅', pill2:'타이핑 / 마우스에 반응', pill3:'매일 고양이 카드 한 장', pill4:'키 입력 내용 기록 없음',
       heroAlt:'키보드 위에 엎드린 검은 고양이 Kuroneko',
       dlTitle:'다운로드', dlWin:'설치 프로그램 받기', dlMac:'다운로드',
@@ -514,7 +514,7 @@ html[lang="ko"] body{ word-break:keep-all; }
     en:{
       title:'Download Kuroneko',
       heroFeat:'feat. cxelegy · the black cat',
-      heroTag:'A little black desktop cat that types along with you.<br>It floats transparently on your screen and keeps you company at the keyboard.',
+      heroTag:'A little black desktop cat that types along with you.<br>It floats on your screen and keeps you company.',
       pill1:'Transparent overlay', pill2:'Follows typing / mouse', pill3:'A cat card every day', pill4:'Never records what you type',
       heroAlt:'Kuroneko, a little black cat sprawled on a keyboard',
       dlTitle:'Download', dlWin:'Download installer', dlMac:'Download',
