@@ -86,7 +86,8 @@ a{color:inherit}
 /* 一排三格：Windows 占两格宽（左对齐，按钮也靠左），右边两个 Mac 版各一个竖格（店长 2026-12-06：一眼看出点哪个，不做下拉） */
 .cards{ grid-template-columns:2fr 1fr 1fr; }
 .card.win{ padding:24px 26px 22px; }
-.card.win .mark{ width:44px; height:44px; color:var(--ink); margin-bottom:12px; }
+.card .mark{ width:44px; height:44px; color:var(--ink); margin-bottom:12px; }
+.card:not(.win) .mark{ width:38px; height:38px; margin-bottom:12px; }
 .card.win .os{ font-family:var(--display); font-size:24px; letter-spacing:-.01em; }
 .card.win > .btn, .card.win .alt{ align-self:flex-start; width:min(100%,340px); }
 /* 窗口窄一些时，竖格里的国内线路按钮改成一行一个，字小一号，不挤 */
@@ -190,7 +191,7 @@ footer a:hover{ color:var(--ink); }
   .catwrap img, .livecat{ width:min(280px,66%); }   /* 活猫和静态图一样大，换的时候不跳 */
   .cards{ grid-template-columns:1fr; }
   .card.win{ padding:18px 18px 16px; }
-  .card.win .mark{ width:36px; height:36px; margin-bottom:8px; }
+  .card .mark{ width:36px; height:36px; margin-bottom:8px; }
   .card.win > .btn, .card.win .alt{ align-self:stretch; width:auto; }
   .feat-grid{ grid-template-columns:1fr; }
   .privacy{ grid-template-columns:1fr; gap:14px; text-align:left; }
@@ -291,6 +292,7 @@ html[lang="ko"] body{ word-break:keep-all; }
           <div class="alt"><a class="btn btn-ghost" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe" rel="noopener">ghfast 加速</a><a class="btn btn-ghost" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.4.0/Windows-Kuroneko-0.4.0.exe" download>作者服务器</a></div>
         </div>
         <div class="card">
+          <svg class="mark" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
           <div class="os" data-i18n="osArm">macOS · Apple 芯片</div>
           <div class="hint" data-i18n="hintArm">M1–M4 等 M 系列芯片</div>
           <div class="meta">98 MB · .dmg</div>
@@ -303,6 +305,7 @@ html[lang="ko"] body{ word-break:keep-all; }
           <div class="alt"><a class="btn btn-ghost" href="https://ghfast.top/https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg" rel="noopener">ghfast 加速</a><a class="btn btn-ghost" href="https://elegy.tailc8cfff.ts.net:8443/downloads/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg" download>作者服务器</a></div>
         </div>
         <div class="card">
+          <svg class="mark" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true"><path d="M16.3 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.5 2 1-.1 1.3-.6 2.5-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.7-1 2.4-2 .5-.8.8-1.5.9-1.7-.1 0-1.8-.7-1.8-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg>
           <div class="os" data-i18n="osIntel">macOS · Intel 芯片</div>
           <div class="hint" data-i18n="hintIntel">2020 年及以前的 Intel 芯片</div>
           <div class="meta">104 MB · .dmg</div>
