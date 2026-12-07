@@ -64,8 +64,8 @@ a{color:inherit}
 .pills{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
 .pill{ font-size:13px; font-weight:600; color:var(--ink2); background:rgba(255,255,255,.66);
   border:1.5px solid var(--line2); border-radius:999px; padding:7px 14px; }
-.catwrap{ display:flex; justify-content:center; }
-.catwrap img{ width:min(360px,86%); height:auto; filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); }
+.catwrap{ display:flex; justify-content:center; -webkit-user-select:none; user-select:none; }   /* 小猫不能被选中（拖选 / 全选时不出现蓝底）*/
+.catwrap img{ width:min(360px,86%); height:auto; filter:drop-shadow(0 20px 26px rgba(16,18,24,.16)); -webkit-user-drag:none; }
 /* 活的小猫（作者服务器上的网页版，原版）：连上了才替换静态图；眼睛跟鼠标、爪子跟打字 */
 .catwrap{ position:relative; }
 /* 叠在静态图正上方，不占位置：没连上时静态图一直在原位，不会被挤到中间 */
@@ -272,7 +272,7 @@ html[lang="ko"] body{ word-break:keep-all; }
           <span class="pill" data-i18n="pill4">不记录按键内容</span>
         </div>
       </div>
-      <div class="catwrap"><img src="hero.png" alt="趴在键盘上的小黑猫 Kuroneko" data-i18n-alt="heroAlt"><iframe class="livecat" title="Kuroneko" hidden></iframe></div>
+      <div class="catwrap"><img src="hero.png" draggable="false" alt="趴在键盘上的小黑猫 Kuroneko" data-i18n-alt="heroAlt"><iframe class="livecat" title="Kuroneko" hidden></iframe></div>
     </div>
 
     <div class="dl wrap" style="padding-left:0;padding-right:0">
