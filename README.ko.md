@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://kuroneko.cxelegy.com/?lang=ko"><b>다운로드</b></a>
   ·
-  <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ko">브라우저에서 체험</a>
+  <a href="https://kuroneko.cxelegy.com/demo/?lang=ko">브라우저에서 체험</a>
   ·
   <a href="#원작에-대한-오마주">원작에 대한 오마주</a>
   ·
@@ -56,7 +56,7 @@ Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시
 
 ## 다운로드와 설치
 
-먼저 <b><a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ko">브라우저에서 체험</a></b>해 볼 수도 있어요. 설치 없이 같은 고양이가 함께 타이핑해요(오리지널·슈퍼 사이어인·반딧불이 세 가지 효과).
+먼저 <b><a href="https://kuroneko.cxelegy.com/demo/?lang=ko">브라우저에서 체험</a></b>해 볼 수도 있어요. 설치 없이 같은 고양이가 함께 타이핑해요(오리지널·슈퍼 사이어인·반딧불이·메탈 문자 네 가지 효과).
 
 중국 본토에서는 **[CNB 미러](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**(Tencent Cloud, 로그인 없이, 같은 설치 파일)를 쓸 수 있어요.
 

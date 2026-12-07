@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://kuroneko.cxelegy.com/?lang=zh"><b>下载</b></a>
   ·
-  <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=zh">在线试玩</a>
+  <a href="https://kuroneko.cxelegy.com/demo/?lang=zh">在线试玩</a>
   ·
   <a href="#致敬原版">致敬原版</a>
   ·
@@ -56,7 +56,7 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 
 ## 下载与安装
 
-可以先 **[在浏览器里试玩](https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=zh)**：不用安装，同一只小猫陪你打字（原版、超级赛亚人、萤火虫三种特效）。
+可以先 **[在浏览器里试玩](https://kuroneko.cxelegy.com/demo/?lang=zh)**：不用安装，同一只小猫陪你打字（原版、超级赛亚人、萤火虫、金属字符四种特效）。
 
 GitHub 打不开或者下载失败时，用国内镜像：**[CNB（腾讯云原生构建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登录直接下载，和 GitHub 上是同一个安装包。下载页的「国内下载」也是这条线路，旁边还有「加速线路」和「作者服务器」两条备用。
 
