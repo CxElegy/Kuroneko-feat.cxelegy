@@ -9,7 +9,7 @@
 <p align="center">바탕화면 위에 투명하게 떠 있는 3D 검은 고양이. 타이핑하면 같이 두드리고, 마우스를 움직이면 눈으로 따라와요.</p>
 
 <p align="center">
-  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ko"><b>다운로드</b></a>
+  <a href="https://kuroneko.cxelegy.com/?lang=ko"><b>다운로드</b></a>
   ·
   <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ko">브라우저에서 체험</a>
   ·
@@ -60,7 +60,7 @@ Kuroneko는 데스크톱 펫이에요. [three.js](https://threejs.org)로 실시
 
 중국 본토에서는 **[CNB 미러](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**(Tencent Cloud, 로그인 없이, 같은 설치 파일)를 쓸 수 있어요.
 
-**[다운로드 페이지 열기](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ko)**, 또는 아래 파일을 바로 받으세요. 현재 버전은 **v0.4.0**([모든 릴리스](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases))이에요.
+**[다운로드 페이지 열기](https://kuroneko.cxelegy.com/?lang=ko)**, 또는 아래 파일을 바로 받으세요. 현재 버전은 **v0.4.0**([모든 릴리스](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases))이에요.
 
 - **Windows 10 / 11** (64비트): [Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
 - **macOS · Apple 실리콘**: [macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)

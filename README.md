@@ -9,7 +9,7 @@
 <p align="center">A 3D black cat that floats transparently on your desktop. You type, it types along; you move the mouse, it looks up.</p>
 
 <p align="center">
-  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en"><b>Download</b></a>
+  <a href="https://kuroneko.cxelegy.com/?lang=en"><b>Download</b></a>
   ·
   <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=en">Try it in your browser</a>
   ·
@@ -60,7 +60,7 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 In mainland China, use the **[CNB mirror](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)** (Tencent Cloud, no login needed; the same installers).
 
-**[Open the download page](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=en)** — or grab a file directly. Current version **v0.4.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://kuroneko.cxelegy.com/?lang=en)** — or grab a file directly. Current version **v0.4.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
 - **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
 - **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)

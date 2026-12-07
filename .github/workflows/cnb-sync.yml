@@ -59,7 +59,7 @@ jobs:
             echo "国内下载镜像：安装包在 Releases 里，免登录下载。"
             echo
             echo "源头：https://github.com/CxElegy/Kuroneko-feat.cxelegy"
-            echo "下载页：https://cxelegy.github.io/Kuroneko-feat.cxelegy/"
+            echo "下载页：https://kuroneko.cxelegy.com/"
           } > README.md
           git -c user.name=cxelegy -c user.email=noreply@cnb.cool add README.md
           git -c user.name=cxelegy -c user.email=noreply@cnb.cool commit -q -m "README"

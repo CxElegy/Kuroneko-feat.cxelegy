@@ -9,7 +9,7 @@
 <p align="center">デスクトップに透明に浮かぶ、3D の黒猫。あなたがタイピングすると一緒に打ち、マウスを動かすと目で追います。</p>
 
 <p align="center">
-  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ja"><b>ダウンロード</b></a>
+  <a href="https://kuroneko.cxelegy.com/?lang=ja"><b>ダウンロード</b></a>
   ·
   <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=ja">ブラウザで試す</a>
   ·
@@ -60,7 +60,7 @@ Kuroneko はデスクトップペットです。[three.js](https://threejs.org) 
 
 中国本土からは **[CNB ミラー](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**（Tencent Cloud、ログイン不要・同じインストーラー）が使えます。
 
-**[ダウンロードページを開く](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=ja)** か、下のファイルを直接ダウンロードしてください。現在のバージョンは **v0.4.0**（[すべてのリリース](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）です。
+**[ダウンロードページを開く](https://kuroneko.cxelegy.com/?lang=ja)** か、下のファイルを直接ダウンロードしてください。現在のバージョンは **v0.4.0**（[すべてのリリース](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）です。
 
 - **Windows 10 / 11**（64 ビット）：[Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
 - **macOS · Apple シリコン**：[macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)

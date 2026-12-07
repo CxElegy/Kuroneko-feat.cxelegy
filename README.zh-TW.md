@@ -9,7 +9,7 @@
 <p align="center">透明懸浮在桌面上的 3D 小黑貓。你打字，它跟著敲；你動滑鼠，它抬眼看。</p>
 
 <p align="center">
-  <a href="https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=tw"><b>下載</b></a>
+  <a href="https://kuroneko.cxelegy.com/?lang=tw"><b>下載</b></a>
   ·
   <a href="https://elegy.tailc8cfff.ts.net:8443/demos/typing-cat.html?lang=zh">線上試玩</a>
   ·
@@ -60,7 +60,7 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 實�
 
 在中國大陸 GitHub 打不開或者下載失敗時，用大陸鏡像：**[CNB（騰訊雲原生構建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登入直接下載，和 GitHub 上是同一個安裝包。下載頁切到「简」（簡體）時，也有這條線路的按鈕。
 
-**[開啟下載頁](https://cxelegy.github.io/Kuroneko-feat.cxelegy/?lang=tw)**，或直接下載下面的檔案。當前版本 **v0.4.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[開啟下載頁](https://kuroneko.cxelegy.com/?lang=tw)**，或直接下載下面的檔案。當前版本 **v0.4.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
 - **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
 - **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)
