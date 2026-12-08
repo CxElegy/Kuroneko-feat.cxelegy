@@ -47,16 +47,7 @@ jobs:
           screencapture -x shots/4-privacy-end.png
           osascript -e 'tell application "System Settings" to activate' -e 'delay 1' -e 'tell application "System Events" to tell process "System Settings" to scroll area 1 of group 1 of group 3 of splitter group 1 of group 1 of window 1' 2>&1 || true
           # 兜底：用 UI 脚本把右侧内容滚到底
-          osascript <<'OSA' || true
-          tell application "System Events" to tell process "System Settings"
-            set frontmost to true
-            repeat with sa in (every scroll area of entire contents of window 1)
-              try
-                set value of scroll bar 1 of sa to 1.0
-              end try
-            end repeat
-          end tell
-OSA
+          osascript -e 'tell application "System Events" to tell process "System Settings"' -e 'set frontmost to true' -e 'repeat with sa in (every scroll area of entire contents of window 1)' -e 'try' -e 'set value of scroll bar 1 of sa to 1.0' -e 'end try' -e 'end repeat' -e 'end tell' || true
           sleep 2; screencapture -x shots/5-privacy-scrolled.png
           ls -la shots
       - uses: actions/upload-artifact@v4
