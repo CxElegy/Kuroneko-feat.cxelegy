@@ -57,7 +57,7 @@ jobs:
           # 免费账号每分钟 4 次请求：每次调用前隔 16 秒
           vt() { sleep 16; curl -sS "${h[@]}" "$@"; }
           echo '[]' > vt.json
-          for f in dl/*; do
+          for f in dl/*.exe dl/*.dmg dl/*.zip; do
             [ -f "$f" ] || continue
             name=$(basename "$f"); sha=$(sha256sum "$f" | cut -d' ' -f1); echo "== $name $sha"
             # 以前没扫过（或者上次扫描不完整）才上传
