@@ -1,0 +1,96 @@
+# 用 VirusTotal（70 多家杀毒引擎）扫这次发布的安装包，结果写进 Release 说明（每个文件一个公开报告链接）。
+# - 发布时 desktop-build 自动调用：用这次构建上传的 Artifacts，不从 Release 下载（不抬高下载数）。
+# - 手动补扫：Actions → virustotal → Run workflow，填 tag 和那次 desktop-build 的运行编号（Artifacts 保留 7 天）。
+# - 热更新内容包（tag = content）：run_id 留空，直接扫 content 这个 Release 里的文件（不是安装包，不影响下载数）。
+# 密钥在仓库 Secret VT_API_KEY（店长自己的 VirusTotal 免费账号），这里只用不打印；没有就跳过、不让发布失败。
+name: virustotal
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 版本 tag，例如 v0.5.0
+        required: true
+      run_id:
+        description: 打这个版本的 desktop-build 运行编号（网址 /actions/runs/ 后面那串数字）；扫 content 时留空
+        required: false
+        default: ''
+  workflow_call:
+    inputs:
+      tag: { type: string, required: true }
+    secrets:
+      VT_API_KEY: { required: false }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - if: inputs.tag == 'content'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        # 只取当前版本 content.json 里列出的文件，打成一个 zip 扫一次（VirusTotal 会解开 zip 逐个扫）
+        run: |
+          set -euo pipefail
+          r=CxElegy/Kuroneko-feat.cxelegy; mkdir -p c dl
+          gh release download content --repo $r --pattern content.json --dir c
+          v=$(jq -r .v c/content.json); mkdir -p "c/Kuroneko-content-$v"
+          for h in $(jq -r '.files[].sha256' c/content.json | sort -u); do gh release download content --repo $r --pattern "$h" --dir "c/Kuroneko-content-$v"; done
+          cp c/content.json "c/Kuroneko-content-$v/"
+          (cd c && zip -qr "../dl/Kuroneko-content-$v.zip" "Kuroneko-content-$v")
+          ls -la dl
+      - if: inputs.tag != 'content'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: kuroneko-*
+          merge-multiple: true
+          path: dl
+          run-id: ${{ inputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: scan
+        env:
+          K: ${{ secrets.VT_API_KEY }}
+        run: |
+          set -uo pipefail
+          K=$(printf %s "$K" | tr -d '[:space:]')
+          if [ -z "$K" ]; then echo "::warning::没有 VT_API_KEY，跳过 VirusTotal 扫描"; exit 0; fi
+          api=https://www.virustotal.com/api/v3; h=(-H "x-apikey: $K")
+          # 免费账号每分钟 4 次请求：每次调用前隔 16 秒
+          vt() { sleep 16; curl -sS "${h[@]}" "$@"; }
+          echo '[]' > vt.json
+          for f in dl/*; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f"); sha=$(sha256sum "$f" | cut -d' ' -f1); echo "== $name $sha"
+            # 以前没扫过（或者上次扫描不完整）才上传
+            have=$(vt "$api/files/$sha" | jq -r '.data.attributes.last_analysis_results | length // 0' 2>/dev/null || echo 0)
+            if [ "${have:-0}" -lt 40 ]; then
+              url=$(vt "$api/files/upload_url" | jq -r .data)
+              aid=$(sleep 16; curl -sS "${h[@]}" -F "file=@$f" "$url" | jq -r .data.id)
+              echo "uploaded, analysis $aid"
+              for i in $(seq 1 60); do
+                st=$(vt "$api/analyses/$aid" | jq -r .data.attributes.status); echo "  $st"
+                [ "$st" = completed ] && break; sleep 14
+              done
+            fi
+            s=$(vt "$api/files/$sha" | jq -c '.data.attributes.last_analysis_stats')
+            jq --arg n "$name" --arg s "$sha" --argjson st "${s:-null}" '. + [{name:$n, sha256:$s, stats:$st}]' vt.json > t && mv t vt.json
+          done
+          cat vt.json
+          # 写成 Markdown：报毒数 / 有结论的引擎数
+          jq -r '"### VirusTotal\n\n| 文件 | 报毒 | 报告 |\n|---|---|---|", (.[] | (.stats // {}) as $x | (($x.malicious//0)+($x.suspicious//0)) as $bad | (($x.malicious//0)+($x.suspicious//0)+($x.undetected//0)+($x.harmless//0)) as $tot | "| \(.name) | \($bad) / \($tot) | [查看](https://www.virustotal.com/gui/file/\(.sha256)) |")' vt.json > vt.md
+          cat vt.md >> "$GITHUB_STEP_SUMMARY"
+          bad=$(jq '[.[].stats | (.malicious//0)+(.suspicious//0)] | add // 0' vt.json)
+          [ "$bad" = 0 ] || echo "::warning::有引擎报毒（$bad），去报告里看是哪家，必要时向它提交误报"
+      - name: add to release notes
+        if: hashFiles('vt.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          repo=CxElegy/Kuroneko-feat.cxelegy
+          gh release view "$TAG" --repo "$repo" --json body --jq .body > body.md
+          # 去掉上次写的那段，再接上新的
+          sed -i '/<!-- vt-start -->/,/<!-- vt-end -->/d' body.md
+          { cat body.md; echo; echo '<!-- vt-start -->'; cat vt.md; echo '<!-- vt-end -->'; } > new.md
+          gh release edit "$TAG" --repo "$repo" --notes-file new.md
+          gh release upload "$TAG" vt.json --repo "$repo" --clobber

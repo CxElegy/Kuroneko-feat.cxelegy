@@ -17,6 +17,9 @@ on:
         default: false
 permissions:
   contents: write
+  id-token: write       # 构建证明（attestation）要用 GitHub 的身份令牌签名
+  attestations: write
+  actions: read
 jobs:
   build:
     strategy:
@@ -124,6 +127,14 @@ jobs:
             ok=$(codesign -d -r- /tmp/kdmg/Kuroneko.app 2>&1 | grep -cE 'certificate (leaf|root)' || true); hdiutil detach /tmp/kdmg >/dev/null
             [ "$ok" = 1 ] || { echo "dmg 里的 app 签名不对"; exit 1; }
           }
+      # 构建证明：GitHub 给这次打出来的安装包签一份「由这个仓库的这个工作流构建」的证明，公开可查。
+      # 用户可以用 gh attestation verify 文件名 --repo CxElegy/Kuroneko-feat.cxelegy 核对安装包是不是这里打的、有没有被改过。
+      - if: inputs.publish
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/*.exe
+            dist/*.dmg
       # 发布后清掉自动更新用的 blockmap / yml，保持 Release 只有安装包（仅打 tag 时）
       - if: inputs.publish
         shell: bash
@@ -157,3 +168,13 @@ jobs:
       repo: cxelegy/Kuroneko-feat.cxelegy
     secrets:
       CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+
+  # 发布完以后，用 VirusTotal 扫这次的安装包，结果写进 Release 说明（见 virustotal.yml；密钥在 Secret VT_API_KEY）
+  virustotal:
+    if: inputs.publish
+    needs: build
+    uses: ./.github/workflows/virustotal.yml
+    with:
+      tag: ${{ inputs.ref }}
+    secrets:
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
