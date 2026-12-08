@@ -1,0 +1,45 @@
+# 外部掉线检查：每 15 分钟从 GitHub 的机器上看一次 Kuroneko 的服务器连不连得上。
+# 作者电脑自己也有一套检查，但电脑关机 / 断网时那套发不出提醒，这里补上。
+# 连不上（隔 2 分钟再试一次还是不通）才算断；只在「刚断」和「刚恢复」时往 Discord 发一条，不会每 15 分钟刷屏。
+name: uptime
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check
+        env:
+          WEBHOOK: ${{ secrets.ALERT_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          ok() { curl -fsS -m 20 "https://kuroneko.cxelegy.com/neko/health?uptime=$(date +%s)" | grep -q '"ok":true'; }
+          if ok || { sleep 120; ok; }; then now=up; else now=down; fi
+          # 上一次跑的结果（存在上一次运行的名字里：成功 = 通，失败 = 断）
+          prev=$(gh api "repos/$REPO/actions/workflows/uptime.yml/runs?per_page=5" \
+            --jq "[.workflow_runs[] | select(.id != $RUN_ID and .status == \"completed\")][0].conclusion // \"success\"")
+          [ "$prev" = "failure" ] && was=down || was=up
+          stamp=$(TZ=Asia/Tokyo date '+%m-%d %H:%M')
+          post() { [ -n "$WEBHOOK" ] && curl -fsS -m 10 -H 'Content-Type: application/json' \
+            -d "{\"content\":\"$1\",\"allowed_mentions\":{\"parse\":[]}}" "$WEBHOOK" >/dev/null || true; }
+          if [ "$now" = down ] && [ "$was" = up ]; then
+            post "🛑 外部检查：从外网连不上 Kuroneko 服务器（$stamp 日本时间）\\n如果电脑那边没有发提醒，多半是电脑关机、睡眠或断网了。"
+          elif [ "$now" = up ] && [ "$was" = down ]; then
+            post "✅ 外部检查：Kuroneko 服务器从外网又连得上了（$stamp）"
+          fi
+          echo "now=$now was=$was"
+          [ "$now" = up ]
