@@ -42,7 +42,7 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 即�
 - **四種特效**：原版 · 超級賽亞人（手速越快氣焰越盛）· 螢火蟲 · 金屬字元（鍍鉻字元拼成的小貓）
 - **可自訂**：11 種毛色、大小、描邊、滑鼠穿透、置頂、開機啟動
 - **自由擺放**：拖動至任意位置，可設為點選穿透
-- **貓貓角**：每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚；也可以放上自己家的貓（最多 3 隻，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔
+- **貓貓角**：每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚；也可以放上自己家的貓（最多 3 隻，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔。人氣排行榜列出前 5 名；做一個備份碼，換電腦也能找回自己的貓。
 - **一鍵更新**：有新版本時點一下：下載、安裝、重新啟動全自動（Windows；macOS 會開啟下載頁）
 - **五種語言**：繁體中文 · 简体中文 · 日本語 · English · 한국어，跟隨系統語言（其他語言顯示英文）
 
@@ -60,17 +60,17 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 即�
 
 在中國大陸 GitHub 打不開或者下載失敗時，用大陸鏡像：**[CNB（騰訊雲原生構建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登入直接下載，和 GitHub 上是同一個安裝包。下載頁切到「简」（簡體）時，也有這條線路的按鈕。
 
-**[開啟下載頁](https://kuroneko.cxelegy.com/?lang=tw)**，或直接下載下面的檔案。目前版本 **v0.4.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[開啟下載頁](https://kuroneko.cxelegy.com/?lang=tw)**，或直接下載下面的檔案。目前版本 **v0.5.0**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
-- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.4.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/Windows-Kuroneko-0.4.0.exe)
-- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-AppleSilicon-Kuroneko-0.4.0.dmg)
-- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.4.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.4.0/macOS-Intel-Kuroneko-0.4.0.dmg)
+- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.5.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.0/Windows-Kuroneko-0.5.0.exe)
+- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.5.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.0/macOS-AppleSilicon-Kuroneko-0.5.0.dmg)
+- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.5.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.0/macOS-Intel-Kuroneko-0.5.0.dmg)
 
 Windows 版雙擊後按安裝器提示安裝；macOS 版開啟 dmg 後拖入「應用程式」。
 
 > 目前版本尚未進行程式碼簽章。Windows SmartScreen 可能提示「未知的發行者」，點選<b>「更多資訊」→「仍要執行」</b>即可繼續；macOS 首次開啟會被攔：先點「完成」，再到<b>「系統設定 → 隱私權與安全性」</b>，拉到下面點<b>「強制打開」</b>，輸入登入密碼。
 >
-> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.4.0。
+> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.5.0。
 
 ## 使用
 
