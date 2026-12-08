@@ -1,0 +1,66 @@
+# 下载页 Mac 引导图（真截图）：第一次打开被拦的提示、「隐私与安全性」里的「仍要打开」。推 guide-shots 分支就跑，只截图，不发布。
+name: guide-shots
+on:
+  push:
+    branches: [guide-shots]
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        lang: [zh, tw, ja, ko, en]
+        include:
+          - { lang: zh, apple: zh-Hans, locale: zh_CN }
+          - { lang: tw, apple: zh-Hant, locale: zh_TW }
+          - { lang: ja, apple: ja, locale: ja_JP }
+          - { lang: ko, apple: ko, locale: ko_KR }
+          - { lang: en, apple: en, locale: en_US }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          set -x
+          sw_vers
+          defaults write -g AppleLanguages -array ${{ matrix.apple }}
+          defaults write -g AppleLocale ${{ matrix.locale }}
+          killall cfprefsd || true
+          sudo spctl --master-enable || true; spctl --status || true
+          # 从国内镜像（CNB）下，不从 GitHub Release 下（不抬高下载数）
+          curl -fsSL -o k.dmg https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download/v0.5.0/macOS-AppleSilicon-Kuroneko-0.5.0.dmg
+          hdiutil attach -nobrowse -mountpoint /tmp/k k.dmg >/dev/null; cp -R /tmp/k/Kuroneko.app /Applications/; hdiutil detach /tmp/k >/dev/null
+          # 像从浏览器下载的一样打上隔离标记
+          q="0083;$(printf %x $(date +%s));Safari;$(uuidgen)"
+          xattr -w com.apple.quarantine "$q" /Applications/Kuroneko.app
+          find /Applications/Kuroneko.app -print0 | xargs -0 xattr -w com.apple.quarantine "$q" 2>/dev/null || true
+          mkdir -p shots; sw_vers -productVersion > shots/version.txt
+          open /Applications/Kuroneko.app; sleep 12
+          screencapture -x shots/1-blocked.png
+          osascript -e 'tell application "System Events" to keystroke return' || true; sleep 3
+          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension"; sleep 10
+          screencapture -x shots/2-privacy-top.png
+          for i in 1 2 3 4 5 6; do osascript -e 'tell application "System Events" to key code 121' || true; sleep 1; done
+          sleep 2; screencapture -x shots/3-privacy-pgdn.png
+          osascript -e 'tell application "System Events" to key code 119' || true; sleep 2
+          screencapture -x shots/4-privacy-end.png
+          osascript -e 'tell application "System Settings" to activate' -e 'delay 1' -e 'tell application "System Events" to tell process "System Settings" to scroll area 1 of group 1 of group 3 of splitter group 1 of group 1 of window 1' 2>&1 || true
+          # 兜底：用 UI 脚本把右侧内容滚到底
+          osascript <<'OSA' || true
+          tell application "System Events" to tell process "System Settings"
+            set frontmost to true
+            repeat with sa in (every scroll area of entire contents of window 1)
+              try
+                set value of scroll bar 1 of sa to 1.0
+              end try
+            end repeat
+          end tell
+OSA
+          sleep 2; screencapture -x shots/5-privacy-scrolled.png
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.os }}-${{ matrix.lang }}
+          path: shots
