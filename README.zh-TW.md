@@ -60,17 +60,17 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 即�
 
 在中國大陸 GitHub 打不開或者下載失敗時，用大陸鏡像：**[CNB（騰訊雲原生構建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登入直接下載，和 GitHub 上是同一個安裝包。下載頁切到「简」（簡體）時，也有這條線路的按鈕。
 
-**[開啟下載頁](https://kuroneko.cxelegy.com/?lang=tw)**，或直接下載下面的檔案。目前版本 **v0.5.4**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[開啟下載頁](https://kuroneko.cxelegy.com/?lang=tw)**，或直接下載下面的檔案。目前版本 **v0.5.5**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
-- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.5.4.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.4/Windows-Kuroneko-0.5.4.exe)
-- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.5.4.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.4/macOS-AppleSilicon-Kuroneko-0.5.4.dmg)
-- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.5.4.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.4/macOS-Intel-Kuroneko-0.5.4.dmg)
+- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.5.5.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.5/Windows-Kuroneko-0.5.5.exe)
+- **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.5.5.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.5/macOS-AppleSilicon-Kuroneko-0.5.5.dmg)
+- **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.5.5.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.5/macOS-Intel-Kuroneko-0.5.5.dmg)
 
 Windows 版雙擊後按安裝器提示安裝；macOS 版開啟 dmg 後拖入「應用程式」。
 
 > 目前版本尚未進行程式碼簽章。Windows SmartScreen 可能提示「未知的發行者」，點選<b>「更多資訊」→「仍要執行」</b>即可繼續；macOS 首次開啟會被攔：先點「完成」，再到<b>「系統設定 → 隱私權與安全性」</b>，拉到下面點<b>「強制打開」</b>，輸入登入密碼。
 >
-> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.5.4。
+> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.5.5。
 
 ## 使用
 
