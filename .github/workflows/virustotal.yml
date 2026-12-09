@@ -2,6 +2,7 @@
 # - 发布时 desktop-build 自动调用：用这次构建上传的 Artifacts，不从 Release 下载（不抬高下载数）。
 # - 手动补扫：Actions → virustotal → Run workflow，填 tag 和那次 desktop-build 的运行编号（Artifacts 保留 7 天）。
 # - 热更新内容包（tag = content）：run_id 留空，直接扫 content 这个 Release 里的文件（不是安装包，不影响下载数）。
+# - 上传前先扫（店长 2026-12-10「检测先过了再上传」）：先把新内容包放进预发布 content-staging，tag 填 content-staging 扫，0 报毒才换到 content。
 # 密钥在仓库 Secret VT_API_KEY（店长自己的 VirusTotal 免费账号），这里只用不打印；没有就跳过、不让发布失败。
 name: virustotal
 on:
@@ -26,19 +27,19 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - if: inputs.tag == 'content'
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - if: startsWith(inputs.tag, 'content')
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
         # 只取当前版本 content.json 里列出的文件，打成一个 zip 扫一次（VirusTotal 会解开 zip 逐个扫）
         run: |
           set -euo pipefail
           r=CxElegy/Kuroneko-feat.cxelegy; mkdir -p c dl
-          gh release download content --repo $r --pattern content.json --dir c
+          gh release download "$TAG" --repo $r --pattern content.json --dir c
           v=$(jq -r .v c/content.json); mkdir -p "c/Kuroneko-content-$v"
-          for h in $(jq -r '.files[].sha256' c/content.json | sort -u); do gh release download content --repo $r --pattern "$h" --dir "c/Kuroneko-content-$v"; done
+          for h in $(jq -r '.files[].sha256' c/content.json | sort -u); do gh release download "$TAG" --repo $r --pattern "$h" --dir "c/Kuroneko-content-$v"; done
           cp c/content.json "c/Kuroneko-content-$v/"
           (cd c && zip -qr "../dl/Kuroneko-content-$v.zip" "Kuroneko-content-$v")
           ls -la dl
-      - if: inputs.tag != 'content'
+      - if: ${{ !startsWith(inputs.tag, 'content') }}
         uses: actions/download-artifact@v4
         with:
           pattern: kuroneko-*
