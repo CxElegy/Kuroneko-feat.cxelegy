@@ -299,9 +299,12 @@ html[lang="ko"] body{ word-break:keep-all; }
 .guide .perm-shots{ display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
 .guide .perm-shots figure{ max-width:100%; } .guide .perm-shots img{ width:100%; }
 @media (max-width:760px){ .pics{ grid-template-columns:1fr; } }
+/* 公告（店长 2026-12-11）：和 app 读同一个 downloads/notice.json，有就显示在最上面 */
+.notice{ position:relative; z-index:3; width:fit-content; max-width:100%; margin:14px auto 0; padding:9px 18px; border-radius:14px; background:var(--ink); color:#fff; font-size:14px; line-height:1.5; text-align:center; text-wrap:balance; word-break:auto-phrase; }
 </style>
 
 <div class="hero">
+  <div class="wrap" id="ntcWrap" hidden><p class="notice" id="ntc" role="status"></p></div>
   <div class="glow"></div><div class="glow2"></div>
   <div class="wrap">
     <nav class="nav">
@@ -638,6 +641,7 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
     if(!I18N[lang]) lang='en';
     document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang==='tw' ? 'zh-TW' : lang;
     document.title=t.title;
+    if(window.ntcShow) ntcShow(lang);
     each('[data-i18n]',function(el){ var v=t[el.getAttribute('data-i18n')]; if(v!=null) el.textContent=v; });
     each('[data-i18n-html]',function(el){ var v=t[el.getAttribute('data-i18n-html')]; if(v!=null) el.innerHTML=v; });
     each('[data-i18n-alt]',function(el){ var v=t[el.getAttribute('data-i18n-alt')]; if(v!=null) el.alt=v; });
@@ -728,6 +732,19 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
   var typing = function (e) { var t = e.target; return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); };
   addEventListener('keydown', function (e) { if (shown && !e.repeat && !typing(e) && e.code) cat.Cat.press(e.code); });
   addEventListener('keyup', function (e) { if (shown && !typing(e) && e.code) cat.Cat.release(e.code); });
+})();
+</script>
+<script>
+// 公告：作者服务器上的 downloads/notice.json（app 也读它）。字只当纯文本；没有、撤掉了、过期了就不显示
+(function(){
+  var N=null;
+  window.ntcShow=function(lang){
+    var w=document.getElementById('ntcWrap'); if(!w) return;
+    var l=(lang||document.documentElement.lang||'en').toLowerCase(); l=l==='zh-cn'?'zh':l==='zh-tw'?'tw':l;
+    var t=N&&N.id&&!(N.until&&Date.parse(N.until)<Date.now())?(N[l]||N.en||N.zh):'';
+    document.getElementById('ntc').textContent=t||''; w.hidden=!t;
+  };
+  fetch('/downloads/notice.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ N=j; ntcShow(); }).catch(function(){});
 })();
 </script>
 
