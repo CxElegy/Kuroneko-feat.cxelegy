@@ -3,6 +3,8 @@
 # 源码还在私有仓库 CxElegy/typing-cat-cxelegy：用只读的部署钥匙（Secret SRC_DEPLOY_KEY）取下来打包，源码不进这个仓库。
 # 只能手动启动（Actions → desktop-build → Run workflow），别人的 fork / PR 拿不到 Secrets：
 #   ref = 私有仓库里要打包的 tag 或分支（例如 v0.3.14）；publish = true 才发布到本仓库的 Releases，并同步到 CNB。
+# 发布顺序（店长 2026-12-11「VirusTotal 先检测一遍，没有问题了再发布」）：构建（不发布）→ VirusTotal 扫这次的 Artifacts → 0 报毒才 publish → CNB。
+#   扫描没过，Release 和 CNB 都不会出现这一版。
 # 日志是公开的：不要在步骤里打印源码或 Secrets。
 name: desktop-build
 on:
@@ -70,12 +72,12 @@ jobs:
           kill $pid 2>/dev/null || true
           [ -f "$m" ] && cat "$m" || { echo "SMOKE FAIL: Windows 包启动不了（主进程没跑到）"; exit 1; }
       - if: runner.os != 'macOS'
-        run: npx electron-builder ${{ matrix.args }} --publish ${{ inputs.publish && 'always' || 'never' }}
+        run: npx electron-builder ${{ matrix.args }} --publish never
       # macOS：两个架构的 dmg 一起打时 hdiutil detach 会抢磁盘映像失败（v0.2.0 发布时连挂两次），所以一个一个顺序打，失败自动重试
       - if: runner.os == 'macOS'
         shell: bash
         env:
-          PUB: ${{ inputs.publish && 'always' || 'never' }}
+          PUB: never   # 发布交给后面的 publish（扫过毒才发）
           MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
           MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
         run: |
@@ -135,18 +137,6 @@ jobs:
           subject-path: |
             dist/*.exe
             dist/*.dmg
-      # 发布后清掉自动更新用的 blockmap / yml，保持 Release 只有安装包（仅打 tag 时）
-      - if: inputs.publish
-        shell: bash
-        env:
-          TAG: ${{ inputs.ref }}
-        run: |
-          repo="CxElegy/Kuroneko-feat.cxelegy"
-          names=$(gh release view "$TAG" --repo "$repo" --json assets --jq '.assets[].name' | grep -E '\.blockmap$|^latest.*\.yml$' || true)
-          for n in $names; do
-            echo "删除 $n"
-            gh release delete-asset "$TAG" "$n" --repo "$repo" --yes || true
-          done
       - uses: actions/upload-artifact@v4
         with:
           name: kuroneko-${{ matrix.os }}-${{ matrix.macarch || 'win' }}
@@ -158,23 +148,63 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # 发布完以后，把三个安装包同步到 CNB（国内免登录下载，见 cnb-sync.yml；令牌在 Secret CNB_TOKEN）
-  cnb:
-    if: inputs.publish
-    needs: build
-    uses: ./.github/workflows/cnb-sync.yml
-    with:
-      tag: ${{ inputs.ref }}
-      repo: cxelegy/Kuroneko-feat.cxelegy
-    secrets:
-      CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
-
-  # 发布完以后，用 VirusTotal 扫这次的安装包，结果写进 Release 说明（见 virustotal.yml；密钥在 Secret VT_API_KEY）
+  # 先扫：VirusTotal 扫这次构建的 Artifacts（还没发布）。没过（有报毒 / 没扫完 / 没密钥）这一步失败，下面的 publish 和 CNB 都不跑
   virustotal:
     if: inputs.publish
     needs: build
     uses: ./.github/workflows/virustotal.yml
     with:
       tag: ${{ inputs.ref }}
+      pre: true
     secrets:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
+
+  # 扫过了才发布：用这次的 Artifacts 建 Release（先建草稿、传完文件再公开，用户不会看到缺文件的版本），说明后面接上 VirusTotal 结果
+  publish:
+    if: inputs.publish
+    needs: [build, virustotal]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.ref }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kuroneko-*
+          merge-multiple: true
+          path: dl
+      - uses: actions/download-artifact@v4
+        with:
+          name: vt-result
+          path: vt
+      - shell: bash
+        run: |
+          set -euo pipefail
+          repo=CxElegy/Kuroneko-feat.cxelegy
+          shopt -s nullglob; files=(dl/*.exe dl/*.dmg); [ "${#files[@]}" = 3 ] || { echo "安装包不是 3 个：${files[*]}"; exit 1; }
+          # VirusTotal 结果里的每个文件都要和要发布的这几个对得上（同名同 SHA-256）
+          for f in "${files[@]}"; do n=$(basename "$f"); s=$(sha256sum "$f" | cut -d' ' -f1)
+            jq -e --arg n "$n" --arg s "$s" 'any(.[]; .name == $n and .sha256 == $s)' vt/vt.json >/dev/null || { echo "$n 没有对应的扫描结果"; exit 1; }; done
+          # 发布说明：我事先建好的草稿有说明就留着，接上 VirusTotal 那段；没有就只放 VirusTotal 那段
+          if gh release view "$TAG" --repo "$repo" >/dev/null 2>&1; then
+            gh release view "$TAG" --repo "$repo" --json body --jq .body > body.md
+            sed -i '/<!-- vt-start -->/,/<!-- vt-end -->/d' body.md
+          else
+            : > body.md
+            gh release create "$TAG" --repo "$repo" --draft --title "${TAG#v}" --notes "" --target main
+          fi
+          { cat body.md; echo; echo '<!-- vt-start -->'; cat vt/vt.md; echo '<!-- vt-end -->'; } > notes.md
+          gh release upload "$TAG" "${files[@]}" vt/vt.json --repo "$repo" --clobber
+          gh release edit "$TAG" --repo "$repo" --notes-file notes.md --draft=false --latest
+          gh release view "$TAG" --repo "$repo" --json isDraft,assets --jq '{draft: .isDraft, assets: [.assets[].name]}'
+
+  # 发布完以后，把三个安装包同步到 CNB（国内免登录下载，见 cnb-sync.yml；令牌在 Secret CNB_TOKEN）
+  cnb:
+    if: inputs.publish
+    needs: publish
+    uses: ./.github/workflows/cnb-sync.yml
+    with:
+      tag: ${{ inputs.ref }}
+      repo: cxelegy/Kuroneko-feat.cxelegy
+    secrets:
+      CNB_TOKEN: ${{ secrets.CNB_TOKEN }}

@@ -3,6 +3,9 @@
 # - 手动补扫：Actions → virustotal → Run workflow，填 tag 和那次 desktop-build 的运行编号（Artifacts 保留 7 天）。
 # - 热更新内容包（tag = content）：run_id 留空，直接扫 content 这个 Release 里的文件（不是安装包，不影响下载数）。
 # - 上传前先扫（店长 2026-12-10「检测先过了再上传」）：先把新内容包放进预发布 content-staging，tag 填 content-staging 扫，0 报毒才换到 content。
+# - 发布前先扫（店长 2026-12-11「VirusTotal 先检测一遍，没有问题了再发布」）：desktop-build 用 pre=true 调这里，
+#   只扫这次构建的 Artifacts、不碰 Release；结果（vt.md / vt.json）放进 Artifact vt-result，0 报毒、每个文件都有 40 家以上的结论才算过，
+#   不过就让这一步失败，desktop-build 的 publish 就不会跑。
 # 密钥在仓库 Secret VT_API_KEY（店长自己的 VirusTotal 免费账号），这里只用不打印；没有就跳过、不让发布失败。
 name: virustotal
 on:
@@ -15,9 +18,14 @@ on:
         description: 打这个版本的 desktop-build 运行编号（网址 /actions/runs/ 后面那串数字）；扫 content 时留空
         required: false
         default: ''
+      pre:
+        description: 发布前预扫（只扫 Artifacts、不改 Release 说明）
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       tag: { type: string, required: true }
+      pre: { type: boolean, required: false, default: false }
     secrets:
       VT_API_KEY: { required: false }
 permissions:
@@ -50,10 +58,14 @@ jobs:
       - name: scan
         env:
           K: ${{ secrets.VT_API_KEY }}
+          PRE: ${{ inputs.pre }}
         run: |
           set -uo pipefail
           K=$(printf %s "$K" | tr -d '[:space:]')
-          if [ -z "$K" ]; then echo "::warning::没有 VT_API_KEY，跳过 VirusTotal 扫描"; exit 0; fi
+          if [ -z "$K" ]; then
+            if [ "$PRE" = true ]; then echo "::error::没有 VT_API_KEY，扫不了，不发布"; exit 1; fi
+            echo "::warning::没有 VT_API_KEY，跳过 VirusTotal 扫描"; exit 0
+          fi
           api=https://www.virustotal.com/api/v3; h=(-H "x-apikey: $K")
           # 免费账号每分钟 4 次请求：每次调用前隔 16 秒
           vt() { sleep 16; curl -sS "${h[@]}" "$@"; }
@@ -80,9 +92,23 @@ jobs:
           jq -r '"### VirusTotal\n\n| 文件 | 报毒 | 报告 |\n|---|---|---|", (.[] | (.stats // {}) as $x | (($x.malicious//0)+($x.suspicious//0)) as $bad | (($x.malicious//0)+($x.suspicious//0)+($x.undetected//0)+($x.harmless//0)) as $tot | "| \(.name) | \($bad) / \($tot) | [查看](https://www.virustotal.com/gui/file/\(.sha256)) |")' vt.json > vt.md
           cat vt.md >> "$GITHUB_STEP_SUMMARY"
           bad=$(jq '[.[].stats | (.malicious//0)+(.suspicious//0)] | add // 0' vt.json)
-          [ "$bad" = 0 ] || echo "::warning::有引擎报毒（$bad），去报告里看是哪家，必要时向它提交误报"
+          # 过不过：一个文件都没扫到、有文件没拿到结论（引擎不到 40 家）、有引擎报毒，都算不过
+          n=$(jq length vt.json); thin=$(jq '[.[] | .stats // {} | (.malicious//0)+(.suspicious//0)+(.harmless//0)+(.undetected//0) | select(. < 40)] | length' vt.json)
+          echo "files=$n bad=$bad thin=$thin" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$n" = 0 ] || [ "$thin" != 0 ] || [ "$bad" != 0 ]; then
+            echo "::error::VirusTotal 没过（文件 $n 个，报毒 $bad，结论不全 $thin）：先不发布，去报告里看是哪家，必要时向它提交误报"; echo fail > vt.fail
+          fi
+      - name: keep result for publish
+        if: inputs.pre && hashFiles('vt.md') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: vt-result
+          path: |
+            vt.md
+            vt.json
+          retention-days: 7
       - name: add to release notes
-        if: hashFiles('vt.md') != ''
+        if: ${{ !inputs.pre && hashFiles('vt.md') != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
@@ -95,3 +121,6 @@ jobs:
           { cat body.md; echo; echo '<!-- vt-start -->'; cat vt.md; echo '<!-- vt-end -->'; } > new.md
           gh release edit "$TAG" --repo "$repo" --notes-file new.md
           gh release upload "$TAG" vt.json --repo "$repo" --clobber
+      # 最后才判：没过就让这个任务失败（扫的结果上面已经留好了）
+      - name: verdict
+        run: '[ ! -f vt.fail ] || exit 1'
