@@ -60,11 +60,11 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 In mainland China, use the **[CNB mirror](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)** (Tencent Cloud, no login needed; the same installers).
 
-**[Open the download page](https://kuroneko.cxelegy.com/?lang=en)** — or grab a file directly. Current version **v0.5.6** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://kuroneko.cxelegy.com/?lang=en)** — or grab a file directly. Current version **v0.5.7** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
-- **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.5.6.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.6/Windows-Kuroneko-0.5.6.exe)
-- **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.5.6.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.6/macOS-AppleSilicon-Kuroneko-0.5.6.dmg)
-- **macOS · Intel**: [macOS-Intel-Kuroneko-0.5.6.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.6/macOS-Intel-Kuroneko-0.5.6.dmg)
+- **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.5.7.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.7/Windows-Kuroneko-0.5.7.exe)
+- **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.5.7.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.7/macOS-AppleSilicon-Kuroneko-0.5.7.dmg)
+- **macOS · Intel**: [macOS-Intel-Kuroneko-0.5.7.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.5.7/macOS-Intel-Kuroneko-0.5.7.dmg)
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 
