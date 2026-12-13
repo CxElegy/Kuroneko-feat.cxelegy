@@ -300,16 +300,13 @@ html[lang="ko"] body{ word-break:keep-all; }
 .guide .perm-shots figure{ max-width:100%; } .guide .perm-shots img{ width:100%; }
 @media (max-width:760px){ .pics{ grid-template-columns:1fr; } }
 /* 公告（店长 2026-12-11）：和 app 读同一个 downloads/notice.json，有就显示在最上面 */
-.ntcbar{ position:relative; z-index:3; border-bottom:1px solid var(--line2); margin:-30px 0 22px; }   /* 贴着页面最上沿（抵掉 .hero 的上边距），下面留出和原来一样的空再接导航 */   /* 公告条（店长 2026-12-14「下载页公告做的太差了」）：不再是浮在导航上面的黑胶囊，而是页面最上面一条细的通栏，和导航同一条左边线；深海时跟着变白字 */
-.ntcbar .wrap{ display:flex; align-items:baseline; gap:12px; padding-top:10px; padding-bottom:10px; font-size:13.5px; line-height:1.55; }
-.ntcbar b{ flex:none; display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--ink); white-space:nowrap; }
-.ntcbar b i{ width:7px; height:7px; border-radius:50%; background:var(--green); transform:translateY(-1px); }
-.ntcbar span{ min-width:0; color:var(--mut); text-wrap:balance; word-break:auto-phrase; }   /* balance：折行时每行差不多长，不留一两个字的短尾巴 */
-.ntcbar button{ flex:none; margin-left:auto; align-self:center; width:26px; height:26px; border:0; border-radius:8px; background:none; color:var(--faint); font-size:17px; line-height:1; cursor:pointer; }
-.ntcbar button:hover{ background:rgba(23,24,29,.06); color:var(--ink); }
-.hero.sea .ntcbar{ border-color:rgba(255,255,255,.12); } .hero.sea .ntcbar b{ color:#fff; } .hero.sea .ntcbar span{ color:rgba(255,255,255,.74); }
-.hero.sea .ntcbar button{ color:rgba(255,255,255,.5); } .hero.sea .ntcbar button:hover{ background:rgba(255,255,255,.1); color:#fff; }
-.ntcbar, .ntcbar b, .ntcbar span{ transition:color .3s, border-color .3s; }
+.ntc{ display:flex; align-items:center; gap:10px; width:max-content; max-width:min(calc(100vw - 40px), 800px);   /* 可以伸出左栏一点（右上角是水面，空着）：电脑上一句话放得下一行，不在第二行留「更新。」这种短尾巴 */ margin:0 0 18px; padding:5px 15px 5px 5px; border-radius:20px;   /* 公告徽章（店长 2026-12-14「去看审美图鉴」：图鉴里「带内嵌小标签的公告徽章（New + 一句话）」）：放在标题上方，和下面的标签同一种材质（.pill） */
+  background:rgba(255,255,255,.66); border:1.5px solid var(--line2); font-size:13px; font-weight:600; line-height:1.45; color:var(--ink2); transition:color .3s, background-color .3s, border-color .3s; }
+.ntc[hidden]{ display:none; }
+.ntc b{ flex:none; padding:3px 10px; border-radius:14px; background:var(--ink); color:#fff; font-size:12px; font-weight:700; transition:color .3s, background-color .3s; }   /* 一次只一个强调：只有这个小标签是实心的 */
+.ntc span{ min-width:0; text-wrap:pretty; word-break:auto-phrase; }   /* 放得下就一行；放不下才折，pretty 避免最后一行只剩一两个字 */
+.hero.sea .ntc{ color:rgba(255,255,255,.9); background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.16); }
+.hero.sea .ntc b{ background:#fff; color:var(--ink); }
 
 /* ===== 0.6 宣传草稿（2026-12-13）：小猫下面一组「原版 / 0.6 深海」二选一；选深海时页面顶上这一段沉进海里 ===== */
 /* 眉题：0.6.0 新版本发布。一个小圆点 + 一行小字，比大标题轻；不描边、不发光 */
@@ -366,7 +363,7 @@ html[lang="ko"] body{ word-break:keep-all; }
 </style>
 
 <div class="hero">
-  <div class="ntcbar" id="ntcWrap" role="status" hidden><div class="wrap"><b><i></i><em id="ntcL" style="font-style:normal">公告</em></b><span id="ntc"></span><button type="button" id="ntcX" aria-label="×">×</button></div></div>
+  
   <div class="glow"></div><div class="glow2"></div>
   <iframe class="livecat" title="Kuroneko" hidden></iframe>
   <div class="wrap">
@@ -379,6 +376,7 @@ html[lang="ko"] body{ word-break:keep-all; }
 
     <div class="hero-grid">
       <div class="copy">
+        <div class="ntc" id="ntcWrap" role="status" hidden><b id="ntcL">公告</b><span id="ntc"></span></div>
         <div class="relnote"><i aria-hidden="true"></i><span data-i18n="relNote">0.6.0 新版本发布 · 新特效「深海」</span></div>
         <div class="word">Kuroneko</div>
         <div class="feat2" data-i18n="heroFeat">feat. cxelegy · 黑猫</div>
@@ -839,12 +837,9 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
     var w=document.getElementById('ntcWrap'); if(!w) return;
     var l=(lang||document.documentElement.lang||'en').toLowerCase(); l=l==='zh-cn'?'zh':l==='zh-tw'?'tw':l;
     var t=N&&N.id&&!(N.until&&Date.parse(N.until)<Date.now())?(N[l]||N.en||N.zh):'';
-    var seen=''; try{ seen=localStorage.getItem('kn.ntcX')||''; }catch(e){}
-    if(N&&N.id&&seen===String(N.id)) t='';   // 点过 × 的这条不再显示（换了新公告会再出来）
     document.getElementById('ntc').textContent=t||''; document.getElementById('ntcL').textContent={zh:'公告',tw:'公告',ja:'お知らせ',ko:'공지',en:'Notice'}[l]||'Notice';
     var was=w.hidden; w.hidden=!t; if(was!==w.hidden) dispatchEvent(new Event('resize'));   // 公告条出现 / 收起会把下面往下推：让深海小猫重新对位
   };
-  document.getElementById('ntcX').addEventListener('click',function(){ try{ if(N&&N.id) localStorage.setItem('kn.ntcX',String(N.id)); }catch(e){} ntcShow(); });
   fetch('/downloads/notice.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ N=j; ntcShow(); }).catch(function(){});
 })();
 </script>
