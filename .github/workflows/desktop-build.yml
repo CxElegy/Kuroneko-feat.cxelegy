@@ -69,6 +69,8 @@ jobs:
         shell: bash
         run: |
           npx electron-builder --win --dir --publish never
+          # 冒烟启动不许连正式的猫猫角，否则每次打包都在管理页多出一台「新电脑」（店长 2026-12-15）
+          printf '\n127.0.0.1 kuroneko.cxelegy.com\n127.0.0.1 elegy.tailc8cfff.ts.net\n' >> /c/Windows/System32/drivers/etc/hosts
           m="$RUNNER_TEMP/smoke-win.txt"; rm -f "$m"
           KURONEKO_SMOKE="$m" ./dist/win-unpacked/Kuroneko.exe & pid=$!
           for i in $(seq 1 60); do [ -f "$m" ] && break; sleep 1; done
@@ -113,6 +115,7 @@ jobs:
             codesign -d -r- "$app" 2>&1 | grep designated
             codesign -d -r- "$app" 2>&1 | grep -qE 'certificate (leaf|root)' || { echo "签名不对：还是 ad-hoc"; exit 1; }
             m="$RUNNER_TEMP/smoke-$arch.txt"; rm -f "$m"
+            grep -q kuroneko.cxelegy.com /etc/hosts || printf '\n127.0.0.1 kuroneko.cxelegy.com\n127.0.0.1 elegy.tailc8cfff.ts.net\n' | sudo tee -a /etc/hosts >/dev/null   # 冒烟不连正式猫猫角
             KURONEKO_SMOKE="$m" "$app/Contents/MacOS/Kuroneko" & pid=$!
             for i in $(seq 1 90); do [ -f "$m" ] && break; sleep 1; done
             # 截一张桌面（虚拟机有图形界面），上传到这次运行的 Artifacts，能亲眼看到小猫出来没有
