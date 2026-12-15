@@ -17,6 +17,9 @@ on:
         description: 发布到 Releases（true）还是只打包测试（false）
         type: boolean
         default: false
+      win_compression:
+        description: Windows 安装包的压缩方式（maximum / normal / store）。被杀毒误报时换一种再打，见私有仓库 docs/ANTIVIRUS.md
+        default: maximum
 permissions:
   contents: write
   id-token: write       # 构建证明（attestation）要用 GitHub 的身份令牌签名
@@ -72,7 +75,7 @@ jobs:
           kill $pid 2>/dev/null || true
           [ -f "$m" ] && cat "$m" || { echo "SMOKE FAIL: Windows 包启动不了（主进程没跑到）"; exit 1; }
       - if: runner.os != 'macOS'
-        run: npx electron-builder ${{ matrix.args }} --publish never
+        run: npx electron-builder ${{ matrix.args }} --publish never "-c.compression=${{ inputs.win_compression || 'maximum' }}"
       # macOS：两个架构的 dmg 一起打时 hdiutil detach 会抢磁盘映像失败（v0.2.0 发布时连挂两次），所以一个一个顺序打，失败自动重试
       - if: runner.os == 'macOS'
         shell: bash
