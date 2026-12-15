@@ -53,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dl
-          gh release download "$TAG" --repo CxElegy/Kuroneko-feat.cxelegy --pattern 'Windows7-Kuroneko-*.exe' --dir dl
+          gh release download "$TAG" --repo CxElegy/Kuroneko-feat.cxelegy --pattern 'Windows7-*' --dir dl
           ls -la dl
       - if: ${{ !startsWith(inputs.tag, 'content') && !startsWith(inputs.tag, 'win7') }}
         uses: actions/download-artifact@v4
