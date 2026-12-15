@@ -47,7 +47,15 @@ jobs:
           cp c/content.json "c/Kuroneko-content-$v/"
           (cd c && zip -qr "../dl/Kuroneko-content-$v.zip" "Kuroneko-content-$v")
           ls -la dl
-      - if: ${{ !startsWith(inputs.tag, 'content') }}
+      # Windows 7 版（本机用 Electron 22 打的，店长 2026-12-15）：先传到预发布 win7-staging，tag 填 win7-staging 扫，0 报毒才放进正式的 Release
+      - if: startsWith(inputs.tag, 'win7')
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          gh release download "$TAG" --repo CxElegy/Kuroneko-feat.cxelegy --pattern 'Windows7-Kuroneko-*.exe' --dir dl
+          ls -la dl
+      - if: ${{ !startsWith(inputs.tag, 'content') && !startsWith(inputs.tag, 'win7') }}
         uses: actions/download-artifact@v4
         with:
           pattern: kuroneko-*
