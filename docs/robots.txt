@@ -1,0 +1,8 @@
+# Kuroneko 下载页
+User-agent: *
+Allow: /
+# 页面里嵌的网页版小猫和 App 用的接口，不需要被收录
+Disallow: /cat/
+Disallow: /neko/
+
+Sitemap: https://kuroneko.cxelegy.com/sitemap.xml
