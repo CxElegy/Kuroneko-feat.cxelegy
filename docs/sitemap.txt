@@ -1,6 +1,6 @@
 https://kuroneko.cxelegy.com/
-https://kuroneko.cxelegy.com/?lang=zh
-https://kuroneko.cxelegy.com/?lang=tw
-https://kuroneko.cxelegy.com/?lang=ja
-https://kuroneko.cxelegy.com/?lang=ko
-https://kuroneko.cxelegy.com/?lang=en
+https://kuroneko.cxelegy.com/zh.html
+https://kuroneko.cxelegy.com/zh-tw.html
+https://kuroneko.cxelegy.com/ja.html
+https://kuroneko.cxelegy.com/ko.html
+https://kuroneko.cxelegy.com/en.html
