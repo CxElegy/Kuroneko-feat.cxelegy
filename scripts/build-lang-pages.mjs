@@ -11,7 +11,7 @@ import { JSDOM } from 'jsdom';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
-const OG_ALT = { zh: 'Kuroneko，坐在键盘前的小黑猫', tw: 'Kuroneko，坐在鍵盤前的小黑貓', ja: 'キーボードの前に座る黒猫の Kuroneko', ko: '키보드 앞에 앉아 있는 검은 고양이 Kuroneko', en: 'Kuroneko, a little black cat sitting at a keyboard' };
+const OG_ALT = { zh: 'Kuroneko，深海光里坐在键盘前的 3D 小黑猫', tw: 'Kuroneko，深海光裡坐在鍵盤前的 3D 小黑貓', ja: '深海の光の中、キーボードの前に座る 3D の黒猫 Kuroneko', ko: '심해 빛 속에서 키보드 앞에 앉은 3D 검은 고양이 Kuroneko', en: 'Kuroneko, a little 3D black cat sitting at a keyboard under deep-sea light' };
 const BASE = 'https://kuroneko.cxelegy.com/';
 const PAGES = { zh: 'zh.html', tw: 'zh-tw.html', ja: 'ja.html', ko: 'ko.html', en: 'en.html' };
 const HTML_LANG = { zh: 'zh-CN', tw: 'zh-TW', ja: 'ja', ko: 'ko', en: 'en' };

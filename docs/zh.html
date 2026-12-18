@@ -21,17 +21,19 @@
 <link rel="alternate" hreflang="ko" href="https://kuroneko.cxelegy.com/ko.html">
 <link rel="alternate" hreflang="en" href="https://kuroneko.cxelegy.com/en.html">
 <link rel="alternate" hreflang="x-default" href="https://kuroneko.cxelegy.com/">
-<link rel="icon" href="hero.png">
-<link rel="apple-touch-icon" href="hero.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kuroneko">
 <meta property="og:url" content="https://kuroneko.cxelegy.com/zh.html">
 <meta property="og:title" content="Kuroneko｜跟着你打字的桌面小黑猫桌宠（本体免费）">
 <meta property="og:description" content="Kuroneko 是一只会跟着你打字的 3D 小黑猫桌面宠物：透明悬浮在屏幕上，你敲键盘、动鼠标它就跟着动，每天还能抽一张猫卡。本体免费，支持 Windows、Win7 和 macOS，不记录按键内容。">
 <meta property="og:image" content="https://kuroneko.cxelegy.com/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kuroneko，坐在键盘前的小黑猫">
+<meta property="og:image:alt" content="Kuroneko，深海光里坐在键盘前的 3D 小黑猫">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -893,6 +895,43 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
   var typing = function (e) { var t = e.target; return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); };
   addEventListener('keydown', function (e) { if (shown && !e.repeat && !typing(e) && e.code) cat.Cat.press(e.code); });
   addEventListener('keyup', function (e) { if (shown && !typing(e) && e.code) cat.Cat.release(e.code); });
+})();
+</script>
+<script>
+// 来源计数（运营 2026-12-18）：链接里的 ?src=（渠道表见运营笔记 OPS.md），没有就用来访网站的域名。
+// 记在本机 30 天，换语言、刷新、过几天回来点下载都还算这个渠道。发给作者服务器的只有：渠道、访问 / 点下载、系统、线路、语言。
+(function(){
+  var API='https://kuroneko.cxelegy.com/neko/hit', KEY='kn-src', SEEN='kn-seen', s=null, ls=null;
+  try{ ls=window.localStorage; }catch(e){}
+  try{
+    var q=/[?&]src=([a-z0-9-]{1,24})(&|$)/i.exec(location.search), ref='';
+    try{ ref=document.referrer?new URL(document.referrer).hostname:''; }catch(e){}
+    if(/(^|\.)cxelegy\.com$|cxelegy\.github\.io$|tailc8cfff\.ts\.net$/.test(ref)) ref='';
+    var saved=null; try{ saved=JSON.parse(ls&&ls.getItem(KEY)||'null'); }catch(e){}
+    if(q) s={src:q[1].toLowerCase(),at:Date.now()};
+    else if(saved&&Date.now()-saved.at<30*864e5) s=saved;
+    else if(ref) s={ref:ref,at:Date.now()};
+    if(s&&ls) ls.setItem(KEY,JSON.stringify(s));
+  }catch(e){}
+  function lang(){ var l=(document.documentElement.lang||'').toLowerCase(); return l==='zh-cn'?'zh':l==='zh-tw'?'tw':l; }
+  function send(o){
+    o.src=s&&s.src||''; o.ref=s&&s.ref||''; o.lang=lang();
+    var body=JSON.stringify(o);
+    try{ if(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([body],{type:'text/plain'}))) return; }catch(e){}
+    try{ fetch(API,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}}); }catch(e){}
+  }
+  // 访问：同一浏览器一天一次（看不到存储的浏览器每次都算）
+  var d=new Date().toISOString().slice(0,10), seen='';
+  try{ seen=ls&&ls.getItem(SEEN)||''; }catch(e){}
+  if(seen!==d){ try{ ls&&ls.setItem(SEEN,d); }catch(e){} setTimeout(function(){ send({kind:'view'}); },300); }
+  // 点下载：安装包链接（GitHub / CNB / ghfast / 作者服务器）
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.href, f=/\/(Windows7?|macOS-AppleSilicon|macOS-Intel)-Kuroneko-[\d.]+\.(exe|dmg)$/.exec(h); if(!f) return;
+    var os={Windows:'win',Windows7:'win7','macOS-AppleSilicon':'arm','macOS-Intel':'intel'}[f[1]];
+    var line=/ghfast\.top/.test(h)?'ghfast':/cnb\.cool/.test(h)?'cnb':/kuroneko\.cxelegy\.com|tailc8cfff\.ts\.net/.test(h)?'author':'github';
+    send({kind:'dl',os:os,line:line});
+  },true);
 })();
 </script>
 <script>
