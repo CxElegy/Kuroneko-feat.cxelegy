@@ -14,7 +14,7 @@ if (!t) { ck('remote debugging port answers', false); fs.writeFileSync(`${out}/c
 res.targets = t.map(x => ({ type: x.type, url: x.url.slice(0, 80), title: x.title }));
 console.log(JSON.stringify(res.targets));
 const pages = t.filter(x => x.type === 'page' && x.webSocketDebuggerUrl);
-const panelT = pages.find(x => /panel/.test(x.url)), catT = pages.find(x => !/panel|gacha|update|install/.test(x.url));
+const panelT = pages.find(x => /panel/.test(x.url)), catT = pages.find(x => /index\.html/.test(x.url));
 ck('cat window exists', catT, catT?.url); ck('panel window exists', panelT, panelT?.url);
 if (catT) {
   const c = await open(catT.webSocketDebuggerUrl);

@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-14, pkg: AppleSilicon, from: '' }
-          - { os: macos-14, pkg: AppleSilicon, from: old }
+          - { os: macos-26, pkg: AppleSilicon, from: '' }
+          - { os: macos-26, pkg: AppleSilicon, from: old }
           - { os: macos-15, pkg: AppleSilicon, from: '' }
           - { os: macos-15, pkg: AppleSilicon, from: old }
           - { os: macos-15-intel, pkg: Intel, from: '' }
