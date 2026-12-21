@@ -1,12 +1,13 @@
 # 把公开仓库某个版本的三个安装包同步到 CNB（cnb.cool，腾讯云原生构建）的 Release，给国内用户免登录下载。
 # 令牌在仓库 Secret CNB_TOKEN 里（店长自己建的，权限 repo-release:rw），这里只用不打印。
 # 手动跑：Actions → cnb-sync → Run workflow；mode=discover 只列出令牌能看到的组织 / 仓库（找仓库名用），mode=publish 才上传。
+# mode=content：把热更新（tag=content）从作者服务器 downloads/content/ 同步到 CNB 的 content Release（不从 GitHub Release 下，免得抬高下载数）。blobs 先传，content.json 和 .sig 最后传；传完匿名读回核对 SHA-256。
 name: cnb-sync
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: discover | publish
+        description: discover | publish | content
         default: discover
       tag:
         description: 版本 tag，例如 v0.3.10（publish 用）
@@ -35,7 +36,7 @@ jobs:
           echo "== /user/repos"; curl -s "${h[@]}" "https://api.cnb.cool/user/repos?page_size=50" | jq '[.[]? | {path, name, visibility_level}]' || true
 
   publish:
-    if: inputs.mode != 'discover'   # 被 desktop-build 调用时没有 mode（event_name 是调用方的 push），所以只排除 discover
+    if: inputs.mode != 'discover' && inputs.mode != 'content'   # 被 desktop-build 调用时没有 mode（event_name 是调用方的 push），所以只排除 discover
     runs-on: ubuntu-latest
     steps:
       - name: fetch installers from the public GitHub release
@@ -103,3 +104,68 @@ jobs:
             got=$(curl -sfL "https://cnb.cool/$REPO/-/releases/download/$TAG/$n" | sha256sum | cut -d' ' -f1)
             [ "$got" = "$want" ] && echo "OK  $n" || { echo "MISMATCH $n"; exit 1; }
           done
+
+  content:
+    if: inputs.mode == 'content'
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch the hot-update files from the author server
+        env: { SRC: 'https://kuroneko.cxelegy.com/downloads/content' }
+        run: |
+          set -euo pipefail
+          mkdir c && cd c
+          curl -sfL "$SRC/content.json" -o content.json
+          curl -sfL "$SRC/content.json.sig" -o content.json.sig
+          echo "version $(jq -r .v content.json), $(jq '.files|length' content.json) files"
+          for h in $(jq -r '.files[].sha256' content.json | sort -u); do
+            curl -sfL "$SRC/$h" -o "$h"
+            [ "$(sha256sum "$h" | cut -d' ' -f1)" = "$h" ] || { echo "bad blob $h"; exit 1; }
+          done
+          ls | wc -l
+      - name: make sure the CNB repo has a main branch
+        env: { T: '${{ secrets.CNB_TOKEN }}', REPO: '${{ inputs.repo }}' }
+        run: |
+          set -euo pipefail
+          T=$(printf %s "$T" | tr -d '[:space:]'); enc=$(jq -rn --arg t "$T" '$t|@uri')
+          git ls-remote --heads "https://cnb:${enc}@cnb.cool/${REPO}.git" main | grep -q main && echo "main exists"
+      - name: create CNB content release and upload (blobs first, manifest last)
+        env: { T: '${{ secrets.CNB_TOKEN }}', REPO: '${{ inputs.repo }}' }
+        run: |
+          set -euo pipefail
+          TAG=content
+          T=$(printf %s "$T" | tr -d '[:space:]')
+          api=https://api.cnb.cool
+          auth=(-H "Authorization: Bearer $T"); acc=(-H "Accept: application/vnd.cnb.api+json")
+          rel=$(curl -s "${auth[@]}" "${acc[@]}" "$api/$REPO/-/releases/tags/$TAG" || true)
+          id=$(echo "$rel" | jq -r '.id // empty' 2>/dev/null || true)
+          if [ -z "$id" ]; then
+            body=$(jq -n --arg t "$TAG" '{tag_name:$t, name:"Kuroneko content (hot update)", body:"Kuroneko 热更新文件（App 自己读取，不用手动下载）。", prerelease:true, make_latest:"false", target_commitish:"main"}')
+            rel=$(curl -s "${auth[@]}" "${acc[@]}" -H "Content-Type: application/json" -X POST "$api/$REPO/-/releases" -d "$body")
+            id=$(echo "$rel" | jq -r '.id // empty')
+          fi
+          [ -n "$id" ] || { echo "release create failed: $rel"; exit 1; }
+          echo "release id $id"
+          up1() {
+            f="c/$1"; n="$1"; size=$(stat -c %s "$f")
+            up=$(curl -s "${auth[@]}" -H "Accept: application/json" -H "Content-Type: application/json" -X POST "$api/$REPO/-/releases/$id/asset-upload-url" \
+                 -d "$(jq -n --arg n "$n" --argjson s "$size" '{asset_name:$n, size:$s, overwrite:true, ttl:0}')")
+            url=$(echo "$up" | jq -r '.upload_url // empty'); verify=$(echo "$up" | jq -r '.verify_url // empty')
+            [ -n "$url" ] || { echo "upload-url failed for $n: $up"; return 1; }
+            curl -sf -X PUT -T "$f" "$url" -o /dev/null
+            case "$verify" in http*) v="$verify" ;; *) v="$api$verify" ;; esac
+            curl -sf "${auth[@]}" "${acc[@]}" -X POST "$v" -o /dev/null || { echo "confirm failed for $n"; return 1; }
+          }
+          for h in $(jq -r '.files[].sha256' c/content.json | sort -u); do up1 "$h"; done
+          echo "blobs done"
+          up1 content.json.sig; up1 content.json
+          echo "manifest done"
+      - name: anonymous download check
+        env: { REPO: '${{ inputs.repo }}' }
+        run: |
+          set -u; bad=0
+          for n in content.json content.json.sig $(jq -r '.files[].sha256' c/content.json | sort -u); do
+            want=$(sha256sum "c/$n" | cut -d' ' -f1)
+            got=$(curl -sfL "https://cnb.cool/$REPO/-/releases/download/content/$n" | sha256sum | cut -d' ' -f1)
+            [ "$got" = "$want" ] || { echo "MISMATCH $n"; bad=1; }
+          done
+          [ $bad = 0 ] && echo "all OK" || exit 1
