@@ -1,0 +1,96 @@
+# 已发布的 Mac 安装包实测（只测，不打包、不发布）：全新安装 / 从旧版覆盖安装 → 打开 → 截屏 + 通过调试口检查猫页面和面板。
+# 安装包不从 GitHub Release 下（会抬高下载数）：从 CNB 取，作者服务器的 SHA256SUMS 核对。
+# 不连正式猫猫角 / 公告 / 内容更新：hosts 把 kuroneko.cxelegy.com 和 elegy.tailc8cfff.ts.net 指到本机（下载在改 hosts 之前做完）。
+# 全局键鼠监听在虚拟机上没有辅助功能权限，测不了，不算在内。
+name: mac-check
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: 要测的版本, default: '0.6.3' }
+      from: { description: 覆盖安装用的旧版, default: '0.6.2' }
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, pkg: AppleSilicon, from: '' }
+          - { os: macos-14, pkg: AppleSilicon, from: old }
+          - { os: macos-15, pkg: AppleSilicon, from: '' }
+          - { os: macos-15, pkg: AppleSilicon, from: old }
+          - { os: macos-15-intel, pkg: Intel, from: '' }
+          - { os: macos-15-intel, pkg: Intel, from: old }
+    runs-on: ${{ matrix.os }}
+    env:
+      V: ${{ inputs.version }}
+      OLDV: ${{ inputs.from }}
+      PKG: ${{ matrix.pkg }}
+      CNB: https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases/download
+      SRV: https://kuroneko.cxelegy.com/downloads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: download and verify installers
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sw_vers; uname -m
+          mkdir -p shots dl
+          for v in "$V" "$OLDV"; do
+            f="macOS-$PKG-Kuroneko-$v.dmg"
+            curl -fsSL "$SRV/v$v/SHA256SUMS.txt" -o "dl/SUMS-$v.txt"
+            want=$(grep "$f" "dl/SUMS-$v.txt" | cut -d' ' -f1)
+            for u in "$CNB/v$v/$f" "$SRV/v$v/$f"; do
+              curl -fsSL --retry 3 -C - -o "dl/$f" "$u" || continue
+              got=$(shasum -a 256 "dl/$f" | cut -d' ' -f1)
+              [ "$got" = "$want" ] && { echo "OK $f from $u"; break; } || { echo "sha mismatch from $u"; rm -f "dl/$f"; }
+            done
+            [ -f "dl/$f" ] || { echo "no verified copy of $f"; exit 1; }
+          done
+      - name: block the production servers
+        shell: bash
+        run: |
+          sudo sh -c 'printf "127.0.0.1 kuroneko.cxelegy.com\n127.0.0.1 elegy.tailc8cfff.ts.net\n" >> /etc/hosts'
+          curl -s -m 5 -o /dev/null -w "kuroneko.cxelegy.com -> %{remote_ip}\n" https://kuroneko.cxelegy.com/ || true
+      - name: install and open like a user
+        shell: bash
+        run: |
+          set -x
+          install() { # $1 = version
+            hdiutil attach -nobrowse -mountpoint /tmp/k "dl/macOS-$PKG-Kuroneko-$1.dmg" >/dev/null
+            rm -rf /Applications/Kuroneko.app.new; cp -R /tmp/k/Kuroneko.app /Applications/Kuroneko.app.new
+            hdiutil detach /tmp/k >/dev/null
+            rm -rf /Applications/Kuroneko.app; mv /Applications/Kuroneko.app.new /Applications/Kuroneko.app
+            echo "installed: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/Kuroneko.app/Contents/Info.plist)"
+            file /Applications/Kuroneko.app/Contents/MacOS/Kuroneko
+          }
+          if [ -n "${{ matrix.from }}" ]; then
+            install "$OLDV"; open -a /Applications/Kuroneko.app; sleep 15
+            screencapture -x "shots/0-old-$OLDV.png" || true
+            install "$V"                      # 旧版开着的时候拖新版覆盖
+            pkill -x Kuroneko || true; sleep 3
+          else
+            install "$V"
+          fi
+          echo "bundle version: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/Kuroneko.app/Contents/Info.plist)" | tee shots/bundle-version.txt
+          open -a /Applications/Kuroneko.app --args --remote-debugging-port=9333 --panel --enable-logging=file --log-file="$PWD/shots/chromium.log"
+          sleep 25
+          screencapture -x "shots/1-screen.png" || true
+          pgrep -x Kuroneko >/dev/null && echo "RESULT ${{ matrix.os }} ${{ matrix.pkg }} ${{ matrix.from || 'fresh' }}: RUNNING" | tee shots/running.txt || { echo "RESULT NOT RUNNING" | tee shots/running.txt; }
+          ps -axo pid,args | grep -i "[K]uroneko" | cut -c1-160 | head -12 > shots/processes.txt
+          node .github/scripts/mac-cdp.mjs shots 9333 "$V" | tee shots/cdp.txt
+          sleep 3; screencapture -x "shots/2-screen-after.png" || true
+          mkdir -p shots/crash; cp ~/Library/Logs/DiagnosticReports/*Kuroneko* shots/crash/ 2>/dev/null || true
+          UD="$HOME/Library/Application Support/Kuroneko"; ls "$UD" > shots/userdata-ls.txt 2>&1 || true
+          cp "$UD/content/log.txt" shots/content-log.txt 2>/dev/null || true
+          grep -iE "preload|Uncaught|ERR_|error" shots/chromium.log 2>/dev/null | grep -v "ERR_NAME_NOT_RESOLVED\|ERR_CONNECTION_REFUSED\|dbus\|GPU process\|ERR_INTERNET" | head -20 > shots/log-errors.txt || true
+          echo "--- log errors:"; cat shots/log-errors.txt
+          ls shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-${{ matrix.os }}-${{ matrix.pkg }}-${{ matrix.from || 'fresh' }}
+          path: shots
