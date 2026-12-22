@@ -3,7 +3,7 @@
 # The log is public: everything goes to files on this machine, only the name of a failed step and its exit code are printed.
 set -u
 T="$RUNNER_TEMP"; L="$T/log"; mkdir -p "$L"; export CSC_IDENTITY_AUTO_DISCOVERY=false
-step() { local n=$1; shift; local s=$SECONDS; ( "$@" ) >"$L/$n.txt" 2>&1; local c=$?; if [ $c != 0 ]; then echo "FAIL build: $n exit=$c"; rm -f "$T/key" "$T/sign.p12"; exit 1; fi; echo "INFO build: $n $((SECONDS - s))s"; }
+step() { local n=$1; shift; local s=$SECONDS; ( "$@" ) >"$L/$n.txt" 2>&1; local c=$?; if [ $c != 0 ]; then echo "FAIL build: $n exit=$c $(grep -aoiE "permission denied|host key verification failed|error in libcrypto|not our ref|could not resolve host|unprotected private key|invalid format|no space left|out of memory|ETIMEDOUT|ECONNRESET" "$L/$n.txt" | sort -u | head -3 | tr "\n" ",")"; rm -f "$T/key" "$T/sign.p12"; exit 1; fi; echo "INFO build: $n $((SECONDS - s))s"; }
 arch=arm64; [ "$(uname -m)" = x86_64 ] && arch=x64
 
 sign_setup() { set -e
@@ -23,8 +23,8 @@ pack() { set -e; cd "$1"; [ "$arch" = x64 ] && export KURONEKO_FALLBACK=1; node 
 builder() { cd "$1" && npx electron-builder --mac dir:$arch --publish never; }
 sign() { set -e; local app; app=$(ls -d "$1"/dist/mac*/Kuroneko.app | head -1); codesign --force --deep --sign "$ID" --keychain "$KC" "$app"; codesign --verify --deep --strict "$app"; codesign -d -r- "$app" 2>&1 | grep -qE 'certificate (leaf|root)'; mkdir -p "$2"; ditto "$app" "$2/Kuroneko.app"; }
 
-umask 077; printf '%s\n' "$KEY" > "$T/key"; umask 022
-echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsABgH5C9okWi0dh2l9GKJl' > "$T/hosts"
+umask 077; printf '%s\n' "$KEY" | tr -d '\r' > "$T/key"; umask 022
+echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$T/hosts"
 step certificate sign_setup
 n=new
 for c in "$@"; do
