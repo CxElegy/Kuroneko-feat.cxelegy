@@ -48,7 +48,7 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 - **跟随打字**：全局键盘监听，爪子落在对应键位，键帽弹出键名
 - **跟随鼠标**：视线随指针移动
 - **摸头**：指针移到头上会眯眼
-- **五种特效**：原版 · 超级赛亚人（手速越快气焰越盛）· 萤火虫 · 金属字符（镀铬字符拼成的小猫）· **深海**（0.6 新增：水面照下来的光，水母、蝠鲼、霓虹鱼）
+- **六种特效**：原版 · 超级赛亚人（手速越快气焰越盛）· 萤火虫 · 金属字符（镀铬字符拼成的小猫）· **深海**（0.6 新增：水面照下来的光，水母、蝠鲼、霓虹鱼）· **圣诞**（测试中，0.6.5 新增：越打字雪越大，还能朝小猫扔雪球）
 - **可定制**：11 种毛色、大小、描边、鼠标穿透、置顶、开机启动
 - **自由摆放**：拖动至任意位置，可设为点击穿透
 - **猫猫角**：每天拆一个卡包，抽到别人家的猫，收进图鉴，给抽到的猫点赞，或者点 16 个心情里的几个（点心情也算赞）；也可以放上自己家的猫（最多 3 只，电脑上传或手机扫码）。卡片收到的赞多了会升档。人气排行榜列出前 5 名；做一个备份码，换电脑也能找回自己的猫。
@@ -60,26 +60,24 @@ Kuroneko 是一个桌面宠物：一只用 [three.js](https://threejs.org) 实�
 键盘与鼠标输入**仅用于驱动动画**。
 
 - **不记录、不保存**任何键入内容——程序只知道「某个键位被按下」，用于决定爪子落点。
-- **只为两件事联网，都可以在设置里关**——更新：每天向 GitHub 问一次最新版本号，点了「更新」才下载新安装包。猫猫角：拆每天的卡包、点赞、投稿自己家的猫时连到作者的服务器；会上传的只有你自己选择投稿的那张猫照片和填的资料。其余网络请求全部禁止。
-- 仅在本地保存少量偏好设置与窗口位置。
 
 ## 下载与安装
 
-可以先 **[在浏览器里试玩](https://kuroneko.cxelegy.com/demo/?lang=zh)**：不用安装，同一只小猫陪你打字（原版、超级赛亚人、萤火虫、金属字符四种特效）。
+可以先 **[在浏览器里试玩](https://kuroneko.cxelegy.com/demo/?lang=zh)**：不用安装，同一只小猫陪你打字（六种特效都有：原版、超级赛亚人、萤火虫、金属字符、深海、圣诞（测试））。
 
 GitHub 打不开或者下载失败时，用国内镜像：**[CNB（腾讯云原生构建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登录直接下载，和 GitHub 上是同一个安装包。下载页的「国内下载」也是这条线路，旁边还有「加速线路」和「作者服务器」两条备用。
 
-**[打开下载页](https://kuroneko.cxelegy.com/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.6.3**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
+**[打开下载页](https://kuroneko.cxelegy.com/?lang=zh)**，或直接下载下面的文件。当前版本 **v0.6.5**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
-- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.6.3.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.3/Windows-Kuroneko-0.6.3.exe)
-- **macOS · Apple 芯片**：[macOS-AppleSilicon-Kuroneko-0.6.3.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.3/macOS-AppleSilicon-Kuroneko-0.6.3.dmg)
-- **macOS · Intel 芯片**：[macOS-Intel-Kuroneko-0.6.3.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.3/macOS-Intel-Kuroneko-0.6.3.dmg)
+- **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.6.5.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/Windows-Kuroneko-0.6.5.exe)
+- **macOS · Apple 芯片**：[macOS-AppleSilicon-Kuroneko-0.6.5.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/macOS-AppleSilicon-Kuroneko-0.6.5.dmg)
+- **macOS · Intel 芯片**：[macOS-Intel-Kuroneko-0.6.5.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/macOS-Intel-Kuroneko-0.6.5.dmg)
 
 Windows 版双击后按安装器提示安装；macOS 版打开 dmg 后拖入「应用程序」。
 
 > 当前版本尚未进行代码签名。Windows SmartScreen 可能提示「未知发布者」，点击<b>「更多信息」→「仍要运行」</b>即可继续；macOS 首次打开会被拦：先点「完成」，再到<b>「系统设置 → 隐私与安全性」</b>，拉到下面点<b>「仍要打开」</b>，输入开机密码。
 >
-> v0.1.0 的 Windows 安装器存在无法正常安装的问题，请使用 v0.6.3。
+> v0.1.0 的 Windows 安装器存在无法正常安装的问题，请使用 v0.6.5。
 
 ## 使用
 
