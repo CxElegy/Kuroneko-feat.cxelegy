@@ -23,7 +23,7 @@
       else if (s.first && !s.runs) { const o = c.getOutputTimestamp(); s.runs = o.contextTime > s.o[0] && o.performanceTime > s.o[1]; } } }, 100);
   // standstills: a 4 ms timer and the drawing, each with the time since it last ran
   let a = at(), b = at(); const gap = (k, from, to) => { if (to - from > 25 && K.gaps.length < 4000) K.gaps.push([k, from, to]); }; setInterval(() => { const n = at(); gap('page', a, n); a = n; }, 4); requestAnimationFrame(function f() { const n = at(); gap('draw', b, n); b = n; requestAnimationFrame(f); });
-  addEventListener('pointerdown', e => { if (e.isTrusted) { K.marks.down = ev(e); K.marks.downSeen = at(); K.x0 = e.clientX; } }, true); addEventListener('pointerup', e => { if (e.isTrusted) K.marks.up = ev(e); }, true);
+  addEventListener('pointerdown', e => { if (e.isTrusted && !K.marks.down) { K.marks.down = ev(e); K.x0 = e.clientX; } }, true); addEventListener('pointerup', e => { if (e.isTrusted) K.marks.up = ev(e); }, true);
   addEventListener('pointermove', e => { if (e.isTrusted && K.marks.down && !K.marks.pull && e.clientX - K.x0 > 14) K.marks.pull = ev(e); if (e.isTrusted && K.marks.down && K.moves.length < 12) K.moves.push(Math.round(e.clientX - K.x0)); }, true);
   K.read = () => ({ marks: K.marks, moves: K.moves, engines: K.engines.map(e => e.log), gaps: K.gaps, sounds: K.sounds.map(({ kind, t, peak, first, heard, real, runs }) => ({ kind, t, peak, first, heard, real, runs: !!runs })) });
   return 'ok'; })()
