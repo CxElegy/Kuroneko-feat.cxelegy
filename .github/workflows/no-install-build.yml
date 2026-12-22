@@ -1,0 +1,70 @@
+# Trial build of the no-install edition: one file, double-click, the cat is there. Nothing is published here;
+# the files stay in this run's artifacts for a few days so that no-install-check.yml can test them.
+name: no-install-build
+on:
+  push:
+    branches: [no-install]
+    paths: [NO_INSTALL_BUILD]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: win, os: windows-latest, ref: no-install-edition }
+          - { name: win7, os: windows-latest, ref: no-install-win7 }
+          - { name: mac-arm64, os: macos-latest, ref: no-install-edition }
+          - { name: mac-x64, os: macos-15-intel, ref: no-install-edition }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CxElegy/typing-cat-cxelegy
+          ref: ${{ matrix.ref }}
+          ssh-key: ${{ secrets.SRC_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-fund --no-audit
+      - run: node node_modules/electron/install.js
+      - if: runner.os == 'Windows'
+        run: node desktop/tools/dist-no-install.js
+      - if: runner.os == 'macOS'
+        run: node desktop/tools/dist-no-install.js --app
+        env:
+          KURONEKO_FALLBACK: ${{ matrix.name == 'mac-x64' && '1' || '' }}
+      - if: runner.os == 'macOS'
+        name: sign and zip
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          set -eu
+          ID="Kuroneko (cxelegy) Code Signing"; KC="$RUNNER_TEMP/sign.keychain-db"; KP=$(openssl rand -hex 16)
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/sign.p12"
+          security create-keychain -p "$KP" "$KC"; security set-keychain-settings "$KC"; security unlock-keychain -p "$KP" "$KC"
+          security import "$RUNNER_TEMP/sign.p12" -k "$KC" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$KC" >/dev/null
+          openssl pkcs12 -in "$RUNNER_TEMP/sign.p12" -passin env:MAC_CERT_PASSWORD -nokeys -legacy 2>/dev/null > "$RUNNER_TEMP/sign.pem" || openssl pkcs12 -in "$RUNNER_TEMP/sign.p12" -passin env:MAC_CERT_PASSWORD -nokeys > "$RUNNER_TEMP/sign.pem"
+          sudo security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain "$RUNNER_TEMP/sign.pem"
+          rm -f "$RUNNER_TEMP/sign.p12"
+          app=dist/no-install/Kuroneko-no-install.app
+          codesign --force --deep --sign "$ID" --keychain "$KC" "$app"
+          codesign --verify --deep --strict "$app"
+          codesign -d -r- "$app" 2>&1 | grep -qE 'certificate (leaf|root)' || { echo "not signed with the fixed certificate"; exit 1; }
+          node desktop/tools/dist-no-install.js --zip
+      - shell: bash
+        run: cd dist/no-install && ls -l *no-install.* && (sha256sum *.exe *.zip 2>/dev/null || shasum -a 256 *.exe *.zip 2>/dev/null || true)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: no-install-${{ matrix.name }}
+          path: |
+            dist/no-install/*-no-install.exe
+            dist/no-install/*-no-install.zip
+          if-no-files-found: error
+          retention-days: 7
