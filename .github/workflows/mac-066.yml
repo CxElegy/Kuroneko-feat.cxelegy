@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15-intel, part: why }
+          - { os: macos-15-intel, part: start }
           - { os: macos-15-intel, part: pack }
           - { os: macos-15, part: pack }
     name: ${{ matrix.part }} (${{ matrix.os }})
