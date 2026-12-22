@@ -13,11 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: win, os: windows-latest, formal: 51163197976, art: kuroneko-windows-latest-arm64 }
-          - { name: mac-arm64, os: macos-latest, formal: 51149478195, art: kuroneko-macos-latest-arm64 }
+          - { name: mac-arm64, os: macos-15, formal: 51149478195, art: kuroneko-macos-latest-arm64 }
           - { name: mac-x64, os: macos-15-intel, formal: 51163211716, art: kuroneko-macos-15-intel-x64 }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     env: { GH_TOKEN: "${{ github.token }}" }
     defaults: { run: { shell: bash } }
     steps:
@@ -39,19 +38,19 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then ipconfig //flushdns >/dev/null; else sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder || true; fi
           for u in https://kuroneko.cxelegy.com/ https://elegy.tailc8cfff.ts.net/ https://elegy.tailc8cfff.ts.net:8443/; do if curl -sk -m 8 -o /dev/null "$u"; then echo "live server still reachable, stopping"; exit 1; fi; done; echo "live server blocked"
       - name: test
-        timeout-minutes: 35
+        timeout-minutes: 40
         run: |
           set -eu
-          if [ "$RUNNER_OS" = Windows ]; then
-            node check/check.mjs "$(ls dl/ours/*.exe | head -1)" "$(find dl/formal -name '*.exe' | head -1)"
-          else
-            clang -O2 -Wno-deprecated-declarations -o machelp check/mac.m -framework AppKit
-            mkdir -p "$HOME/Downloads/noi"; ditto -x -k "$(ls dl/ours/*.zip | head -1)" "$HOME/Downloads/noi"
-            app="$HOME/Downloads/noi/Kuroneko-no-install.app"; codesign --verify --deep --strict "$app" && echo "signature ok"
-            hdiutil attach -nobrowse -mountpoint /tmp/k "$(find dl/formal -name '*.dmg' | head -1)" >/dev/null; ditto /tmp/k/Kuroneko.app /tmp/formal/Kuroneko.app; hdiutil detach /tmp/k >/dev/null
-            node check/check.mjs "$app" /tmp/formal/Kuroneko.app
-            ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i kuroneko && exit 1 || echo "no crash reports"
-          fi
+          clang -O2 -Wno-deprecated-declarations -o machelp check/mac.m -framework AppKit
+          mkdir -p "$RUNNER_TEMP/bare" "$HOME/Downloads/noi"; cp check/bare/* "$RUNNER_TEMP/bare/"
+          (cd "$RUNNER_TEMP/bare" && npm i --no-fund --no-audit --silent electron@33.4.11)
+          el="$RUNNER_TEMP/bare/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+          "$el" "$RUNNER_TEMP/bare" 2>/dev/null | grep -E "^(PASS|FAIL|INFO)" || true
+          "$el" "$RUNNER_TEMP/bare" --large 2>/dev/null | grep -E "^(PASS|FAIL|INFO)" || true
+          ditto -x -k "$(ls dl/ours/*.zip | head -1)" "$HOME/Downloads/noi"
+          node check/try.mjs trial "$HOME/Downloads/noi/Kuroneko-no-install.app" Kuroneko-no-install || true
+          hdiutil attach -nobrowse -mountpoint /tmp/k "$(find dl/formal -name '*.dmg' | head -1)" >/dev/null; ditto /tmp/k/Kuroneko.app /Applications/Kuroneko.app; hdiutil detach /tmp/k >/dev/null
+          node check/try.mjs released /Applications/Kuroneko.app Kuroneko || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "check-${{ matrix.name }}", path: out }

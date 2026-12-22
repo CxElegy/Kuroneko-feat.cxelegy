@@ -11,6 +11,8 @@ int main(void) { @autoreleasepool {
     else if (!strcmp(c, "move")) { at = CGPointMake(a, b); post(CGEventCreateMouseEvent(NULL, held ? kCGEventLeftMouseDragged : kCGEventMouseMoved, at, kCGMouseButtonLeft)); }
     else if (!strcmp(c, "btn")) { held = a == 2; post(CGEventCreateMouseEvent(NULL, a == 2 ? kCGEventLeftMouseDown : a == 4 ? kCGEventLeftMouseUp : a == 8 ? kCGEventRightMouseDown : kCGEventRightMouseUp, at, a > 4 ? kCGMouseButtonRight : kCGMouseButtonLeft)); }
     else if (!strcmp(c, "key")) { post(CGEventCreateKeyboardEvent(NULL, a, true)); usleep(40000); post(CGEventCreateKeyboardEvent(NULL, a, false)); }
+    else if (!strcmp(c, "pos")) { CGEventRef e = CGEventCreate(NULL); CGPoint q = CGEventGetLocation(e); CFRelease(e); r = [NSString stringWithFormat:@"%.0f,%.0f", q.x, q.y]; }
+    else if (!strcmp(c, "screen")) { NSScreen *n = NSScreen.screens[0]; r = [NSString stringWithFormat:@"[%.0f,%.0f,%.0f,%.0f]", n.frame.size.width, n.frame.size.height, n.visibleFrame.size.width, n.visibleFrame.size.height]; }
     else r = @"unknown";
     puts(r.UTF8String); fflush(stdout);
   } } return 0; }
