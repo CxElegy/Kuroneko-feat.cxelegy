@@ -42,10 +42,13 @@ const own = async () => { const m = (await procs()).filter(p => !p.outer).map(p 
 const click = async (x, y) => { await H(`move ${x - 6} ${y}`); await sleep(120); await H(`move ${x} ${y}`); await sleep(250); await H('btn 2'); await sleep(60); await H('btn 4'); };
 const M = WIN ? { first: 39, row: 28, card: 45, last: 62 } : { first: 16, row: 22, card: 33, last: 16 };   // distances inside a menu, measured on screenshots; on Windows the window includes its shadow
 const menu = async (p, name, what, first) => { for (let n = 1; n <= 4; n++) { const c = (await cats()).find(x => x.win), [x, y] = await body(p, c), had = await own(); await reach(p, x, y, name); await H('btn 8'); await sleep(60); await H('btn 16');
-  const fresh = old => until(async () => (await own()).filter(w => !old.includes(w)).map(w => JSON.parse(w)).sort((a, b) => b.h - a.h)[0], 4, 200); let up = (await fresh(had))?.v; await sleep(700); if (up) up = (await fresh(had))?.v || up;   // the pointer may already have opened a submenu: the menu is the taller one
-  await shot(name + (n > 1 ? n : '')); info(name, 'try', n, up ? `menu is up ${up.x},${up.y} ${up.w}x${up.h} ${up.cls}` : 'no menu'); if (!up) continue;
+  const fresh = async () => (await own()).filter(w => !had.includes(w)).map(w => JSON.parse(w)).sort((a, b) => b.h - a.h); await until(async () => (await fresh()).length, 6, 200); await sleep(700);
+  let [up, sub] = await fresh(); await shot(name + (n > 1 ? n : '')); info(name, 'try', n, up ? `menu is up ${up.x},${up.y} ${up.w}x${up.h}` : 'no menu'); if (!up) continue;
   if (what === 'quit') { await first(); await click(up.x + 60, up.y + up.h - M.last); return true; }
-  const extra = await p.ev(`!!document.getElementById('knFault')`) === true; if (extra) info(name, 'a warning card adds a first item to the menu'); const now = await own(); await click(up.x + 60, up.y + M.first + (extra ? M.card : 0)); const sub = (await fresh(now))?.v; await sleep(400); await shot(name + '-sub'); info(name, sub ? `submenu is up ${sub.x},${sub.y} ${sub.w}x${sub.h}` : 'no submenu'); if (!sub) return false;
+  const extra = await p.ev(`!!document.getElementById('knFault')`) === true; if (extra) info(name, 'a warning card adds a first item to the menu');
+  // the pointer may rest on the first item already, then its submenu opens by itself
+  if (!sub) { await click(up.x + 60, up.y + M.first + (extra ? M.card : 0)); await until(async () => (await fresh()).length > 1, 10, 200); await sleep(700); sub = (await fresh())[1]; } await shot(name + '-sub'); info(name, sub ? `submenu is up ${sub.x},${sub.y} ${sub.w}x${sub.h}` : 'no submenu');
+  if (!sub) { if (!WIN) { await H('key 53'); await H('key 53'); } await sleep(1000); continue; }
   await click(sub.x + 60, sub.y + M.first + M.row); return true; } return false; };
 // the warning card covers the belly on machines without a graphics card: read it, then click its x
 // (each kind of warning is its own card: the next one may show up after the first is closed)
@@ -59,12 +62,12 @@ const size = d => { let n = 0; for (const f of fs.readdirSync(d, { recursive: tr
 try {
 info(WIN ? path.basename(FILE) + ' ' + Math.round(fs.statSync(FILE).size / 1048576) + ' MB' : FILE, os.release(), os.arch()); const before = temps();
 // A. first double-click
-let a = await open('first open:'); ok('double-click shows a cat', a.p && a.cat, a.s + 's'); await shot('first');
+let a = await open('first open:'); a.at = []; ok('double-click shows a cat', a.p && a.cat, a.s + 's'); await shot('first');
 ok('only one cat window', (await cats()).filter(c => c.win).length === 1); ok('the page answers', await a.p?.ev('!!window.Cat') === true); const pic = await a.p.ev(`document.querySelector('canvas')?.width||0`); ok('something is drawn', pic > 0, String(pic));
 if (WIN) info('unpacked to', a.cat.exe, size(path.dirname(a.cat.exe)) + ' MB');
 // B. drag the cat, then change the effect in the menu (a machine without a graphics card is very slow once the deep sea is on, so drag first)
 await guide(); await card(a.p); const where = async n => { const c = (await cats()).find(x => x.win), s = settings(); info(n, 'window', `${c.win.x},${c.win.y} ${c.win.w}x${c.win.h}`, 'written down', `${s.x},${s.y}`); return c; };
-{ const c = (await cats()).find(x => x.win), [x, y] = await body(a.p, c); await reach(a.p, x, y, 'drag'); await H('btn 2'); await sleep(500); for (let i = 1; i <= 40; i++) { await H(`move ${x - i * 6} ${Math.round(y - i * 2.5)}`); await sleep(40); } await sleep(700); await H('btn 4'); await sleep(2500); const d = await where('after the drag:'); ok('the cat can be dragged', Math.abs(d.win.x - c.win.x + 240) < 30, `${c.win.x},${c.win.y} -> ${d.win.x},${d.win.y}`); await shot('dragged'); }
+{ const c = (await cats()).find(x => x.win), [x, y] = await body(a.p, c); await reach(a.p, x, y, 'drag'); await H('btn 2'); const up = await until(async () => await a.p.ev(`document.documentElement.classList.contains('pet-held')`) === true, 6, 50); info('drag: the cat is picked up', up ? 'after ' + up.s.toFixed(1) + 's' : 'NEVER'); await sleep(300); for (let i = 1; i <= 40; i++) { await H(`move ${x - i * 6} ${Math.round(y - i * 2.5)}`); await sleep(40); } await sleep(700); await H('btn 4'); await sleep(2500); const d = await where('after the drag:'); ok('the cat can be dragged', Math.abs(d.win.x - c.win.x + 240) < 30, `${c.win.x},${c.win.y} -> ${d.win.x},${d.win.y}`); await shot('dragged'); }
 await menu(a.p, 'menu', 'sea'); ok('right-click menu switches to the deep sea', await until(() => settings().fx === 'water', 8), String(settings().fx)); for (const n of [1, 5, 10]) { await sleep(n * 1000); await where('deep sea:'); } await shot('sea');
 // C. quit from the menu
 await menu(a.p, 'menu-quit', 'quit', async () => { const c = await where('before quitting:'); a.at = [c.win.x, c.win.y]; }); ok('quit from the menu: every process is gone', await until(async () => !(await procs()).length, 25)); if (WIN) { await sleep(3000); ok('quit: temp folder is gone', temps().length === before.length, temps().join(' ')); } await killAll();
