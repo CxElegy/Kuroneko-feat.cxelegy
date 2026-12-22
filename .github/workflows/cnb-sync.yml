@@ -114,11 +114,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir c && cd c
-          curl -sfL "$SRC/content.json" -o content.json
-          curl -sfL "$SRC/content.json.sig" -o content.json.sig
+          curl -sfL --http1.1 --retry 12 --retry-all-errors --retry-delay 3 --connect-timeout 10 --max-time 120 "$SRC/content.json" -o content.json
+          curl -sfL --http1.1 --retry 12 --retry-all-errors --retry-delay 3 --connect-timeout 10 --max-time 120 "$SRC/content.json.sig" -o content.json.sig
           echo "version $(jq -r .v content.json), $(jq '.files|length' content.json) files"
           for h in $(jq -r '.files[].sha256' content.json | sort -u); do
-            curl -sfL "$SRC/$h" -o "$h"
+            curl -sfL --http1.1 --retry 12 --retry-all-errors --retry-delay 3 --connect-timeout 10 --max-time 120 "$SRC/$h" -o "$h"
             [ "$(sha256sum "$h" | cut -d' ' -f1)" = "$h" ] || { echo "bad blob $h"; exit 1; }
           done
           ls | wc -l
