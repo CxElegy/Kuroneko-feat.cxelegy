@@ -22,7 +22,7 @@ jobs:
         run: |
           git add docs/zh.html docs/zh-tw.html docs/ja.html docs/ko.html docs/en.html
           if git diff --cached --quiet; then echo "语言页已是最新"; exit 0; fi
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "下载页：重新生成语言页"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Download page: regenerate language pages"
           # 中间有人推过就先 rebase 再推，最多试两次（用 GITHUB_TOKEN 推不会再触发工作流，不会循环）
           for i in 1 2; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
           exit 1

@@ -105,7 +105,7 @@ jobs:
           done
           cat vt.json
           # 写成 Markdown：报毒数 / 有结论的引擎数
-          jq -r '"### VirusTotal\n\n| 文件 | 报毒 | 报告 |\n|---|---|---|", (.[] | (.stats // {}) as $x | (($x.malicious//0)+($x.suspicious//0)) as $bad | (($x.malicious//0)+($x.suspicious//0)+($x.undetected//0)+($x.harmless//0)) as $tot | "| \(.name) | \($bad) / \($tot) | [查看](https://www.virustotal.com/gui/file/\(.sha256)) |")' vt.json > vt.md
+          jq -r '"### VirusTotal\n\n| File | Detections | Report |\n|---|---|---|", (.[] | (.stats // {}) as $x | (($x.malicious//0)+($x.suspicious//0)) as $bad | (($x.malicious//0)+($x.suspicious//0)+($x.undetected//0)+($x.harmless//0)) as $tot | "| \(.name) | \($bad) / \($tot) | [View](https://www.virustotal.com/gui/file/\(.sha256)) |")' vt.json > vt.md
           cat vt.md >> "$GITHUB_STEP_SUMMARY"
           bad=$(jq '[.[].stats | (.malicious//0)+(.suspicious//0)] | add // 0' vt.json)
           # 过不过：一个文件都没扫到、有文件没拿到结论（引擎不到 40 家）、有引擎报毒，都算不过
