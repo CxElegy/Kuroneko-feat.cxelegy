@@ -1,0 +1,42 @@
+# Builds the desktop app from one commit and checks it on real Macs. Uploads nothing, prints results only.
+name: mac-066
+on:
+  push:
+    branches: [mac-066]
+permissions:
+  contents: read
+  actions: read
+env:
+  SRC: e9ab5baac7dcf912f337bbf4854ce92260cd85da      # the commit to check: change only this line
+  CONTROL: 39d6435f1aebc13968ee0fbd8317033446358f90  # an older commit that is known to ask for the microphone
+concurrency: { group: mac-066, cancel-in-progress: true }
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15-intel, part: start }
+          - { os: macos-15-intel, part: pack }
+          - { os: macos-15, part: pack }
+    name: ${{ matrix.part }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: build
+        shell: bash
+        env:
+          KEY: ${{ secrets.SRC_DEPLOY_KEY }}
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: bash t/build.sh "$SRC" ${{ matrix.part == 'start' && '"$CONTROL"' || '' }}
+      - name: close the network
+        shell: bash
+        run: bash t/close.sh
+      - name: check
+        shell: bash
+        run: node t/${{ matrix.part }}.mjs
