@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: mac-arm64, os: macos-latest, formal: 51149478195, art: kuroneko-macos-latest-arm64 }
+          - { name: win, os: windows-latest, formal: 51163197976, art: kuroneko-windows-latest-arm64 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env: { GH_TOKEN: "${{ github.token }}" }
