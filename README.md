@@ -34,6 +34,15 @@
 
 Kuroneko is a desktop pet: a 3D black cat rendered in real time with [three.js](https://threejs.org). It sits right on your desktop, with no window around it, and reacts live to your keyboard and mouse.
 
+## The story
+
+I saw a typing black cat and loved it, so I made one to my own taste.<br>
+I gave it a Super Saiyan effect. The faster you type, the stronger it gets.<br>
+Making effects is too much fun, so now there are fireflies, metal letters and a deep sea too.<br>
+Typing alone got a bit boring, so I added cat cards.<br>
+People who love cats can share their own, and meet someone else's cat every day.<br>
+It's all free.
+
 ## Features
 
 - **Types along**: Listens to the keyboard system-wide; paws land on the matching keys and keycaps pop up their labels
