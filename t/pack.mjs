@@ -9,7 +9,7 @@ async function round(name, { how, rarity, sound = true, seed, toggle }) {
   // the card window waits in the background; a second start of the app opens the panel
   if (!await until(() => target('index'), 60000)) throw fail('no cat window'); const G = await page('gacha', 90000); await until(async () => (await G.engines()) !== null && await G.ev('document.fonts.status') === 'loaded', 20000); await sleep(8000);
   open(); const P = await page('panel');
-  const box = q => P.ev(`(()=>{const e=document.querySelector(${JSON.stringify(q)});if(!e||!e.getClientRects().length)return null;const r=e.getBoundingClientRect();return [screenX+r.left,screenY+r.top,r.width,r.height]})()`), mid = b => [b[0] + b[2] / 2, b[1] + b[3] / 2];
+  const box = q => P.ev(`(()=>{const e=document.querySelector(${JSON.stringify(q)});if(!e||!e.getClientRects().length)return null;const r=e.getBoundingClientRect();return [screenX+r.left,screenY+r.top,r.width,r.height]})()`), mid = b => { if (!b) throw fail('an element to click is not there'); return [b[0] + b[2] / 2, b[1] + b[3] / 2]; };
   const own = pids(); if (!await until(async () => { const b = await P.ev('[screenX,screenY,innerWidth,innerHeight]'); return (await wins()).some(w => own.includes(w.pid) && w.alpha > .9 && Math.abs(w.x - b[0]) < 3 && Math.abs(w.y - b[1]) < 3 && Math.abs(w.w - b[2]) < 3); }, 30000)) throw fail('the panel did not open'); await sleep(2500);
   if (toggle) { await click(...mid(await box('[data-t=set]'))); await sleep(1500); await P.ev(`document.querySelector('[data-k=gachaSound]').closest('label').scrollIntoView({block:'center'})`); await sleep(700); await click(...mid(await box('label:has([data-k=gachaSound])'))); await sleep(1500); }
   if (!sound) ok(name + ': pack sounds are off in the settings', settings().gachaSound === false && await P.ev(`document.querySelector('[data-k=gachaSound]').checked`) === false);
@@ -21,8 +21,8 @@ async function round(name, { how, rarity, sound = true, seed, toggle }) {
   // from here on: which programs have the sound output running, as the system sees it
   const out = []; let watch = true; const watching = (async () => { while (watch) { const a = await audio(own); out.push([now(), a ? a.out : null, a ? a.in : null, await asks()]); await sleep(40); } })();
   await P.ev(`document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('#draw'))window.__opened=performance.timeOrigin+e.timeStamp},true)`);
-  await click(...mid(await box('#draw'))); const hit = () => G.ev(`(()=>{const r=document.querySelector('#hit').getBoundingClientRect();return r.width?[screenX+r.left,screenY+r.top,r.width,r.height]:null})()`);
-  const size = await G.ev('[screenX,screenY,innerWidth,innerHeight]'); await glide(...mid(await box('#draw')), size[0] + size[2] / 2, size[1] + size[3] / 2 - 20, 300);
+  const from = mid(await box('#draw')); await click(...from); const hit = () => G.ev(`(()=>{const r=document.querySelector('#hit').getBoundingClientRect();return r.width?[screenX+r.left,screenY+r.top,r.width,r.height]:null})()`);
+  const size = await G.ev('[screenX,screenY,innerWidth,innerHeight]'); if (!size) throw fail('the card window closed'); await glide(...from, size[0] + size[2] / 2, size[1] + size[3] / 2 - 20, 300);
   const r = await until(hit, 20000, 30); if (!r) throw fail('the pack did not fly out'); const opened = await P.ev('window.__opened');
   let asked = 0; if (await asks() > mic0) { asked = 1; info(name, 'opening the pack made macOS ask for the microphone; answered: ' + (answer() ? 'could not press the button' : "Don't Allow")); await sleep(1500); }
   await sleep(120);
