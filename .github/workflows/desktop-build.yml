@@ -33,12 +33,7 @@ jobs:
         include:
           # 两个 Mac 包分开、各在自己的 CPU 上打：字节码和 CPU 绑定，Intel 包以前是在 Apple 芯片机器上用 Rosetta 编 / 测的，
           # CI 里过了、真 Intel 机器上照样 cachedDataRejected（0.3.11 测试用户）。现在 Intel 包在真 Intel 机器（macos-15-intel）上编、上测。
-          - os: macos-latest
-            args: --mac
-            macarch: arm64
-          - os: macos-15-intel
-            args: --mac
-            macarch: x64
+          # Branch for the Windows 7 edition: Windows only, built with the Electron version pinned in that source branch.
           - os: windows-latest
             args: --win
     runs-on: ${{ matrix.os }}
