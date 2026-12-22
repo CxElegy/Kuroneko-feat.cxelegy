@@ -14,7 +14,7 @@ on:
         default: ''
       repo:
         description: CNB 仓库，例如 cxelegy/Kuroneko（publish 用）
-        default: ''
+        default: cxelegy/Kuroneko-feat.cxelegy
   workflow_call:
     inputs:
       tag: { type: string, required: true }
