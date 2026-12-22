@@ -15,10 +15,10 @@ jobs:
         include:
           - { name: win, os: windows-latest, formal: 51163197976, art: kuroneko-windows-latest-arm64 }
           - { name: win7, os: windows-latest, formal: 51164351871, art: kuroneko-windows-latest-win }
-          - { name: mac-arm64, os: macos-latest, formal: 51149478195, art: kuroneko-macos-latest-arm64 }
+          - { name: mac-arm64, os: macos-15, formal: 51149478195, art: kuroneko-macos-latest-arm64 }
           - { name: mac-x64, os: macos-15-intel, formal: 51163211716, art: kuroneko-macos-15-intel-x64 }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 90
     env: { GH_TOKEN: "${{ github.token }}" }
     defaults: { run: { shell: bash } }
     steps:
@@ -28,7 +28,12 @@ jobs:
       - name: get both packages
         run: |
           set -eu
-          run=$(tr -d '\r\n' < check/RUN); echo "no-install build $run"
+          run=$(tr -d '\r\n' < check/RUN); n="no-install-${{ matrix.name }}"
+          # "same" = the trial build started by this very commit: wait for its package
+          if [ "$run" = same ]; then for i in $(seq 1 90); do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/no-install-build.yml/runs?head_sha=$GITHUB_SHA" -q '.workflow_runs[0].id' || true)
+            [ -n "$run" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" -q "[.artifacts[]|select(.name==\"$n\")]|length" || echo 0)" = 1 ] && break; sleep 20; done; fi
+          echo "no-install build $run"
           gh run download "$run" -R "$GITHUB_REPOSITORY" -n "no-install-${{ matrix.name }}" -D dl/ours
           gh run download "${{ matrix.formal }}" -R "$GITHUB_REPOSITORY" -n "${{ matrix.art }}" -D dl/formal
           find dl -type f | sed 's/^/  /'
@@ -40,7 +45,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then ipconfig //flushdns >/dev/null; else sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder || true; fi
           for u in https://kuroneko.cxelegy.com/ https://elegy.tailc8cfff.ts.net/ https://elegy.tailc8cfff.ts.net:8443/; do if curl -sk -m 8 -o /dev/null "$u"; then echo "live server still reachable, stopping"; exit 1; fi; done; echo "live server blocked"
       - name: test
-        timeout-minutes: 35
+        timeout-minutes: 50
         run: |
           set -eu
           if [ "$RUNNER_OS" = Windows ]; then
