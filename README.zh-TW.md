@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://kuroneko.cxelegy.com/?lang=tw"><b>下載</b></a>
   ·
-  <a href="https://kuroneko.cxelegy.com/demo/?lang=zh">線上試玩</a>
+  <a href="https://kuroneko.cxelegy.com/demo/?lang=tw">線上試玩</a>
   ·
   <a href="#致敬原版">致敬原版</a>
   ·
@@ -47,11 +47,11 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 即�
 
 - **跟隨打字**：全域鍵盤監聽，爪子落在對應鍵位，鍵帽彈出鍵名
 - **跟隨滑鼠**：視線隨指標移動
-- **摸頭**：指標移到頭上會眯眼
+- **摸頭**：按住頭會眯眼
 - **六種特效**：原版 · 超級賽亞人（手速越快氣焰越盛）· 螢火蟲 · 金屬字元（鍍鉻字元拼成的小貓）· **深海**（0.6 新增：水面照下來的光，水母、鬼蝠魟、霓虹魚）· **聖誕**（測試中，0.6.5 新增：越打字雪越大，還能朝小貓丟雪球）
-- **可自訂**：11 種毛色、大小、描邊、滑鼠穿透、置頂、開機啟動
+- **可自訂**：14 種造型、飾品、眼睛顏色、大小、描邊、滑鼠穿透、置頂、開機啟動
 - **自由擺放**：拖動至任意位置，可設為點選穿透
-- **貓貓角**：每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚，或者點 16 個心情裡的幾個（點心情也算讚）；也可以放上自己家的貓（最多 3 隻，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔。人氣排行榜列出前 5 名；做一個備份碼，換電腦也能找回自己的貓。
+- **貓貓角**：每天拆一個卡包，抽到別人家的貓，收進圖鑑，給抽到的貓按讚，或者點 16 個心情裡的幾個（點心情也算讚）；也可以放上自己家的貓（幾隻都行，電腦上傳或手機掃碼）。卡片收到的讚多了會升檔。人氣榜列出前 5 名；做一組搬家碼，換電腦也能找回自己的貓。
 - **一鍵更新**：有新版本時點一下：下載、安裝、重新啟動全自動（Windows；macOS 會開啟下載頁）
 - **五種語言**：繁體中文 · 简体中文 · 日本語 · English · 한국어，跟隨系統語言（其他語言顯示英文）
 
@@ -63,28 +63,27 @@ Kuroneko 是一個桌面寵物：一隻用 [three.js](https://threejs.org) 即�
 
 ## 下載與安裝
 
-可以先 **[在瀏覽器裡試玩](https://kuroneko.cxelegy.com/demo/?lang=zh)**：不用安裝，同一隻小貓陪你打字（六種特效都有：原版、超級賽亞人、螢火蟲、金屬字元、深海、聖誕（測試））。
+可以先 **[在瀏覽器裡試玩](https://kuroneko.cxelegy.com/demo/?lang=tw)**：不用安裝，同一隻小貓陪你打字（六種特效都有：原版、超級賽亞人、螢火蟲、金屬字元、深海、聖誕（測試））。
 
 在中國大陸 GitHub 打不開或者下載失敗時，用大陸鏡像：**[CNB（騰訊雲原生構建）](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**，免登入直接下載，和 GitHub 上是同一個安裝包。下載頁切到「简」（簡體）時，也有這條線路的按鈕。
 
 **[開啟下載頁](https://kuroneko.cxelegy.com/?lang=tw)**，或直接下載下面的檔案。目前版本 **v0.6.5**（[全部版本](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）：
 
 - **Windows 10 / 11**（64 位）：[Windows-Kuroneko-0.6.5.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/Windows-Kuroneko-0.6.5.exe)
+- **Windows 7**（64 位）：[Windows7-Kuroneko-0.6.5.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/Windows7-Kuroneko-0.6.5.exe)
 - **macOS · Apple 晶片**：[macOS-AppleSilicon-Kuroneko-0.6.5.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/macOS-AppleSilicon-Kuroneko-0.6.5.dmg)
 - **macOS · Intel 晶片**：[macOS-Intel-Kuroneko-0.6.5.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.5/macOS-Intel-Kuroneko-0.6.5.dmg)
 
 Windows 版雙擊後按安裝器提示安裝；macOS 版開啟 dmg 後拖入「應用程式」。
 
-> 目前版本尚未進行程式碼簽章。Windows SmartScreen 可能提示「未知的發行者」，點選<b>「更多資訊」→「仍要執行」</b>即可繼續；macOS 首次開啟會被攔：先點「完成」，再到<b>「系統設定 → 隱私權與安全性」</b>，拉到下面點<b>「強制打開」</b>，輸入登入密碼。
->
-> v0.1.0 的 Windows 安裝器存在無法正常安裝的問題，請使用 v0.6.5。
+> 目前版本尚未進行程式碼簽章。Windows SmartScreen 可能提示「不明的發行者」，點選<b>「其他資訊」→「仍要執行」</b>即可繼續；macOS 首次開啟會被攔：先點「完成」，再到<b>「系統設定 → 隱私權與安全性」</b>，拉到下面點<b>「強制打開」</b>，輸入登入密碼。
 
 ## 使用
 
 - 安裝後小貓出現在螢幕一角，工作列右下角的系統匣裡可以看到牠的圖示。
 - **系統匣圖示**：左鍵開啟設定，右鍵開啟選單。圖示上有一個綠色小圓點時，表示今天的卡包還沒拆。
-- **設定**：最上面是貓貓角；另有特效、毛色、大小、描邊、滑鼠穿透、置頂、鍵名標籤、開機啟動。
-- 按住**頭部**為摸頭，按住**其他位置**可拖動。
+- **設定**：分「貓貓角」和「設定」兩頁。「設定」頁裡有特效、造型、飾品、眼睛、大小、描邊、滑鼠穿透、置頂、鍵名小標籤、開機啟動。
+- 按住**頭部**為摸頭，按住**其他位置**可拖動。聖誕特效裡按住聖誕樹拖動。
 - 在「以系統管理員身分執行」的程式裡（比如工作管理員、部分遊戲）打字時，小貓沒有反應：Windows 不讓一般程式看到這些按鍵。切回別的視窗就恢復。
 
 ## 技術
