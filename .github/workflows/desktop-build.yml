@@ -17,6 +17,9 @@ on:
         description: 发布到 Releases（true）还是只打包测试（false）
         type: boolean
         default: false
+      os:
+        description: Which runner, one package per run (windows-latest, macos-15-intel, macos-latest, macos-15, macos-26)
+        required: true
       win_compression:
         description: Windows 安装包的压缩方式（maximum / normal / store）。被杀毒误报时换一种再打，见私有仓库 docs/ANTIVIRUS.md
         default: maximum
@@ -31,16 +34,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 两个 Mac 包分开、各在自己的 CPU 上打：字节码和 CPU 绑定，Intel 包以前是在 Apple 芯片机器上用 Rosetta 编 / 测的，
-          # CI 里过了、真 Intel 机器上照样 cachedDataRejected（0.3.11 测试用户）。现在 Intel 包在真 Intel 机器（macos-15-intel）上编、上测。
-          - os: macos-latest
-            args: --mac
-            macarch: arm64
-          - os: macos-15-intel
-            args: --mac
-            macarch: x64
-          - os: windows-latest
-            args: --win
+          # One package per run, so a missing Apple silicon runner never holds back the others
+          - os: ${{ inputs.os }}
+            args: ${{ inputs.os == 'windows-latest' && '--win' || '--mac' }}
+            macarch: ${{ inputs.os == 'windows-latest' && '' || (inputs.os == 'macos-15-intel' && 'x64' || 'arm64') }}
     runs-on: ${{ matrix.os }}
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
