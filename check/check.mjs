@@ -39,7 +39,7 @@ const guide = async () => { if (WIN) return; const at = async () => { const m = 
 // the menu is worked with the mouse: the cat never takes the keyboard focus, so arrow keys go to whatever window is in front
 const own = async () => { const m = (await procs()).filter(p => !p.outer).map(p => p.pid); return JSON.parse(await H('wins')).filter(w => m.includes(w.pid) && (WIN || w.cls === '101')).map(w => JSON.stringify(w)); };
 const click = async (x, y) => { await H(`move ${x - 6} ${y}`); await sleep(120); await H(`move ${x} ${y}`); await sleep(250); await H('btn 2'); await sleep(60); await H('btn 4'); };
-const M = WIN ? { first: 27, row: 28, card: 45, last: 25 } : { first: 16, row: 22, card: 33, last: 16 };   // distances inside a menu, measured on screenshots
+const M = WIN ? { first: 39, row: 28, card: 45, last: 62 } : { first: 16, row: 22, card: 33, last: 16 };   // distances inside a menu, measured on screenshots; on Windows the window includes its shadow
 const menu = async (p, name, what) => { for (let n = 1; n <= 4; n++) { const c = (await cats()).find(x => x.win), [x, y] = await body(p, c), had = await own(); await reach(p, x, y, name); await H('btn 8'); await sleep(60); await H('btn 16');
   const fresh = old => until(async () => (await own()).filter(w => !old.includes(w)).map(w => JSON.parse(w))[0], 4, 200), up = (await fresh(had))?.v; await sleep(400); await shot(name); info(name, 'try', n, up ? `menu is up ${up.x},${up.y} ${up.w}x${up.h}` : 'no menu'); if (!up) continue;
   if (what === 'quit') { await click(up.x + 60, up.y + up.h - M.last); return true; }
