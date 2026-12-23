@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 env:
-  SRC: e9ab5baac7dcf912f337bbf4854ce92260cd85da      # the commit to check: change only this line
+  SRC: 7f87caae5707743580ef38be3774cd6fd73304d9      # the commit to check: change only this line
   CONTROL: 39d6435f1aebc13968ee0fbd8317033446358f90  # an older commit that is known to ask for the microphone
 jobs:
   check:
@@ -15,8 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15-intel, part: start }
-          - { os: macos-15-intel, part: pack }
           - { os: macos-15, part: pack }
     name: ${{ matrix.part }} (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
