@@ -15,10 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15-intel, part: mic pkg }
-          - { os: macos-15-intel, part: mic src }
-          - { os: macos-15-intel, part: mic rel }
-          - { os: macos-15-intel, part: mic cand }
+          - { os: macos-15-intel, part: start }
+          - { os: macos-15-intel, part: pack }
+          - { os: macos-15, part: pack }
     name: ${{ matrix.part }} (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -33,17 +32,10 @@ jobs:
           KEY: ${{ secrets.SRC_DEPLOY_KEY }}
           MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
           MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
-          GH_TOKEN: ${{ matrix.part == 'mic rel' && github.token || '' }}
-        run: |
-          case "${{ matrix.part }}" in
-            start) bash t/build.sh "$SRC" "$CONTROL" ;;
-            "mic src") bash t/build.sh source "$SRC" "$CONTROL" ;;
-            "mic rel") bash t/build.sh released 15bf12a4f2840f499318f2bfe0ddfe8c6c1d97d2db38fbee957e5453c768f8e3 17592520659 17592037864 ;;
-            *) bash t/build.sh "$SRC" ;;
-          esac
+        run: bash t/build.sh "$SRC" ${{ matrix.part == 'start' && '"$CONTROL"' || '' }}
       - name: close the network
         shell: bash
         run: bash t/close.sh
       - name: check
         shell: bash
-        run: set -- ${{ matrix.part }}; node "t/$1.mjs" "${2:-}"
+        run: node t/${{ matrix.part }}.mjs
