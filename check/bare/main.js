@@ -1,7 +1,7 @@
 // A bare window that keeps its place the way the real one does (same options, same sizes, same order of steps): who moves it, and what gets written down?
 //   Electron . [--large]     --large = with enableLargerThanScreen
 const { app, BrowserWindow, screen } = require('electron'), cp = require('child_process'), path = require('path');
-const LARGE = process.argv.includes('--large'), TAG = LARGE ? 'WITH' : 'without', sleep = ms => new Promise(r => setTimeout(r, ms));
+const LARGE = process.argv.includes('--large'), EXACT = process.argv.includes('--exact'), TAG = LARGE ? EXACT ? 'WITH+EXACT' : 'WITH' : EXACT ? 'EXACT only' : 'without', sleep = ms => new Promise(r => setTimeout(r, ms));
 app.on('window-all-closed', () => {});
 const RANGE = { water: [2, 1.5], none: [1, 1] }; let saved = {}, fx = 'none', cat = null, tick = 0, held = false, writes = [];
 function helper(cmd, args) { const h = cp.spawn(cmd, args || []), wait = []; let b = ''; h.stdout.on('data', d => { b += d; for (let i; (i = b.indexOf('\n')) >= 0; b = b.slice(i + 1)) { const f = wait.shift(); if (f) f(b.slice(0, i).trim()); } }); h.on('error', () => {});
@@ -9,7 +9,7 @@ function helper(cmd, args) { const h = cp.spawn(cmd, args || []), wait = []; let
 const box = d => { const w = Math.round(Math.min(900, Math.max(300, d.workArea.height * .45))), h = Math.round(w * .85), wM = Math.round(w * 1.6), hM = Math.round(wM * .85), [rx, ry] = RANGE[fx];
   return { w, h, W: Math.max(Math.round(w * rx), Math.min(Math.round(wM * rx), d.bounds.width)), H: Math.max(Math.round(h * ry), Math.min(Math.round(hM * ry), d.bounds.height)) }; };
 const big = (x, y, o) => ({ x: Math.round(x + o.w / 2 - o.W / 2), y: y + o.h - o.H, width: o.W, height: o.H });
-const stage = b => { const o = box(screen.getDisplayMatching(b)); return { x: Math.round(b.x + b.width / 2 - o.w / 2), y: b.y + b.height - o.h }; };
+const stage = b => { const o = box(screen.getDisplayMatching(b)); const v = b.x + b.width / 2 - o.w / 2; return { x: EXACT ? Math.ceil(v - .5) : Math.round(v), y: b.y + b.height - o.h }; };
 function bounds() { let { x, y } = saved; const o = box(screen.getDisplayNearestPoint({ x, y })), wa = screen.getPrimaryDisplay().workArea;
   if (!screen.getAllDisplays().some(({ bounds: d }) => x + o.w > d.x + 40 && x < d.x + d.width - 40 && y + o.h > d.y + 40 && y < d.y + d.height - 40)) { x = wa.x + wa.width - o.w - 48; y = wa.y + wa.height - o.h - 24; }
   return big(x, y, box(screen.getDisplayMatching({ x, y, width: o.w, height: o.h }))); }
