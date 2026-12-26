@@ -67,12 +67,12 @@ Kuroneko はデスクトップペットです。[three.js](https://threejs.org) 
 
 中国本土からは **[CNB ミラー](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)**（Tencent Cloud、ログイン不要・同じインストーラー）が使えます。
 
-**[ダウンロードページを開く](https://kuroneko.cxelegy.com/?lang=ja)** か、下のファイルを直接ダウンロードしてください。現在のバージョンは **v0.7.0**（[すべてのリリース](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）です。
+**[ダウンロードページを開く](https://kuroneko.cxelegy.com/?lang=ja)** か、下のファイルを直接ダウンロードしてください。現在のバージョンは **v0.7.2**（[すべてのリリース](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)）です。
 
-- **Windows 10 / 11**（64 ビット）：[Windows-Kuroneko-0.7.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.0/Windows-Kuroneko-0.7.0.exe)
-- **Windows 7**（64 ビット）：[Windows7-Kuroneko-0.6.6.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.6/Windows7-Kuroneko-0.6.6.exe)
-- **macOS · Apple シリコン**：[macOS-AppleSilicon-Kuroneko-0.7.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.0/macOS-AppleSilicon-Kuroneko-0.7.0.dmg)
-- **macOS · Intel**：[macOS-Intel-Kuroneko-0.7.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.0/macOS-Intel-Kuroneko-0.7.0.dmg)
+- **Windows 10 / 11**（64 ビット）：[Windows-Kuroneko-0.7.2.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/Windows-Kuroneko-0.7.2.exe)
+- **Windows 7**（64 ビット）：[Windows7-Kuroneko-0.7.2.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/Windows7-Kuroneko-0.7.2.exe)
+- **macOS · Apple シリコン**：[macOS-AppleSilicon-Kuroneko-0.7.2.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/macOS-AppleSilicon-Kuroneko-0.7.2.dmg)
+- **macOS · Intel**：[macOS-Intel-Kuroneko-0.7.2.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/macOS-Intel-Kuroneko-0.7.2.dmg)
 
 Windows はファイルを実行し、インストーラーの案内に従ってください。macOS は dmg を開き、アプリを「アプリケーション」フォルダにドラッグしてください。
 

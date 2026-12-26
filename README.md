@@ -67,12 +67,12 @@ Keyboard and mouse input is used **only to drive the animation**.
 
 In mainland China, use the **[CNB mirror](https://cnb.cool/cxelegy/Kuroneko-feat.cxelegy/-/releases)** (Tencent Cloud, no login needed; the same installers).
 
-**[Open the download page](https://kuroneko.cxelegy.com/?lang=en)** — or grab a file directly. Current version **v0.7.0** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
+**[Open the download page](https://kuroneko.cxelegy.com/?lang=en)** — or grab a file directly. Current version **v0.7.2** ([all releases](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases)):
 
-- **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.7.0.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.0/Windows-Kuroneko-0.7.0.exe)
-- **Windows 7** (64-bit): [Windows7-Kuroneko-0.6.6.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.6.6/Windows7-Kuroneko-0.6.6.exe)
-- **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.7.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.0/macOS-AppleSilicon-Kuroneko-0.7.0.dmg)
-- **macOS · Intel**: [macOS-Intel-Kuroneko-0.7.0.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.0/macOS-Intel-Kuroneko-0.7.0.dmg)
+- **Windows 10 / 11** (64-bit): [Windows-Kuroneko-0.7.2.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/Windows-Kuroneko-0.7.2.exe)
+- **Windows 7** (64-bit): [Windows7-Kuroneko-0.7.2.exe](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/Windows7-Kuroneko-0.7.2.exe)
+- **macOS · Apple Silicon**: [macOS-AppleSilicon-Kuroneko-0.7.2.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/macOS-AppleSilicon-Kuroneko-0.7.2.dmg)
+- **macOS · Intel**: [macOS-Intel-Kuroneko-0.7.2.dmg](https://github.com/CxElegy/Kuroneko-feat.cxelegy/releases/download/v0.7.2/macOS-Intel-Kuroneko-0.7.2.dmg)
 
 On Windows, run the file and follow the installer. On macOS, open the dmg and drag the app into Applications.
 
