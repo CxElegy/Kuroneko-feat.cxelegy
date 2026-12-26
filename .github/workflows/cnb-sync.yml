@@ -36,6 +36,7 @@ jobs:
           echo "== /user/repos"; curl -s "${h[@]}" "https://api.cnb.cool/user/repos?page_size=50" | jq '[.[]? | {path, name, visibility_level}]' || true
 
   publish:
+    permissions: { contents: write }   # so that it can also read a release that is still a draft
     if: inputs.mode != 'discover' && inputs.mode != 'content'   # 被 desktop-build 调用时没有 mode（event_name 是调用方的 push），所以只排除 discover
     runs-on: ubuntu-latest
     steps:
